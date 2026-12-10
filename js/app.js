@@ -92,7 +92,6 @@ let fichaActual = null;
 let fuente = 'bundled';
 
 document.addEventListener('DOMContentLoaded', () => {
-  initMenu();
   initDialogos();
   document.querySelectorAll('[data-anio]').forEach(e => { e.textContent = new Date().getFullYear(); });
   verificarVersion();
@@ -147,7 +146,6 @@ async function initCatalogo() {
   inicializarFiltros();
   pintar();
   actualizarContadores();
-  initFormulario();
   catalogoListo = true;
 
   if (fuente === 'yurnlator') enriquecerEnSegundoPlano();
@@ -897,141 +895,14 @@ function mostrarToast(texto) {
   mostrarToast._t = setTimeout(() => toast.classList.remove('visible'), 2400);
 }
 
-/* ---------- Публикация своего пресета ---------- */
-
-function initFormulario() {
-  const dialogo = document.getElementById('formulario');
-  const form = document.getElementById('form-publicar');
-  const error = document.getElementById('form-error');
-
-  form.addEventListener('submit', ev => {
-    ev.preventDefault();
-    error.hidden = true;
-
-    const datos = new FormData(form);
-    const campo = n => (datos.get(n) || '').toString().trim();
-
-    const juego = campo('juego');
-    const titulo = campo('titulo');
-    const descripcion = campo('descripcion');
-
-    if (!juego || !titulo || !descripcion) {
-      error.textContent = tr('form_error');
-      error.hidden = false;
-      (!juego ? form.elements['juego'] : !titulo ? form.elements['titulo'] : form.elements['descripcion']).focus();
-      return;
-    }
-
-    const ajustes = {};
-    campo('ajustes').split('\n').forEach(linea => {
-      const t = linea.trim();
-      if (!t) return;
-      const i = t.indexOf(':');
-      if (i > 0) {
-        const k = t.slice(0, i).trim();
-        const v = t.slice(i + 1).trim();
-        if (k && v) ajustes[k] = v;
-      } else {
-        ajustes[t] = '—';
-      }
-    });
-
-    const fpsCrudo = campo('fps');
-    const androidCrudo = campo('android');
-    const resolucion = campo('resolucion');
-    const preset = campo('preset');
-    const emulador = campo('emulador') || 'YurNLator';
-    const soc = campo('soc');
-    const gpu = campo('gpu');
-
-    const item = {
-      id: 'local-' + Date.now(),
-      source: 'mine',
-      local: true,
-      stackReady: true,
-      juego,
-      titulo,
-      tipo: campo('tipo') || 'Конфигурация',
-      genero: campo('genero') || 'Без жанра',
-      imagen: '',
-      descripcion,
-      notas: '',
-      fps: fpsCrudo === '' ? null : Number(fpsCrudo),
-      fps_min: null,
-      emulador,
-      emuladorVersion: campo('emuladorVersion'),
-      wine: campo('wine'),
-      dxvk: campo('dxvk'),
-      vkd3d: campo('vkd3d'),
-      turnip: campo('turnip'),
-      box64: campo('box64'),
-      fexcore: campo('fexcore'),
-      android: androidCrudo === '' ? 0 : Number(androidCrudo),
-      soc,
-      gpu,
-      hardware: campo('hardware'),
-      resolucion,
-      preset,
-      etiquetas: [resolucion, preset, soc].filter(Boolean),
-      ajustes,
-      settingsRaw: {},
-      autor: '',
-      fecha: new Date().toISOString().slice(0, 10),
-      likes: 0,
-      comments: 0,
-      issue: null
-    };
-
-    locales.push(item);
-    items.push(item);
-    guardarLocales();
-    dialogo.close();
-    inicializarFiltros();
-    pintar();
-    actualizarContadores();
-    mostrarToast(tr('toast_published'));
-    abrirFicha(item);
-  });
-}
-
 /* ---------- Служебное ---------- */
-
-function initMenu() {
-  const boton = document.querySelector('.menu-boton');
-  const menu = document.querySelector('.menu');
-  if (boton && menu) boton.addEventListener('click', () => {
-    const abierto = menu.classList.toggle('abierto');
-    boton.setAttribute('aria-expanded', String(abierto));
-  });
-}
 
 function initDialogos() {
   const ficha = document.getElementById('ficha');
-  const form = document.getElementById('formulario');
   const cerrarFicha = ficha && ficha.querySelector('.cerrar');
   if (cerrarFicha) cerrarFicha.addEventListener('click', () => ficha.close());
 
-  [ficha, form].forEach(d => {
-    if (!d) return;
-    d.addEventListener('click', ev => { if (ev.target === d) d.close(); });
-  });
-
-  document.querySelectorAll('[data-abrir-form]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (!form) return;
-      const error = document.getElementById('form-error');
-      if (error) error.hidden = true;
-      const f = form.querySelector('form');
-      if (f) f.reset();
-      form.showModal();
-      const primero = document.querySelector('#form-publicar [name="juego"]');
-      if (primero) setTimeout(() => primero.focus(), 40);
-    });
-  });
-
-  document.querySelectorAll('[data-cerrar-form]').forEach(btn => {
-    btn.addEventListener('click', () => { if (form) form.close(); });
-  });
+  if (ficha) ficha.addEventListener('click', ev => { if (ev.target === ficha) ficha.close(); });
 }
 
 function actualizarFuente() {
