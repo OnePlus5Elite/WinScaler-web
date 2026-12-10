@@ -3,9 +3,14 @@
 // резервом в datos/productos.json. Свои пресеты хранятся в localStorage браузера.
 
 const CLAVE_LS = 'winscaler:configs';
+const CACHE_BUST = Date.now();
 const YURN_INDEX = 'https://raw.githubusercontent.com/YurNayt/YurNLator/presets/index.json';
 const YURN_DETAIL = id => `https://raw.githubusercontent.com/YurNayt/YurNLator/presets/p/${encodeURIComponent(id)}.json`;
 const YURN_ISSUE = n => `https://github.com/YurNayt/YurNLator/issues/${n}`;
+
+function sinCache(url) {
+  return url + (url.indexOf('?') === -1 ? '?' : '&') + 'v=' + CACHE_BUST;
+}
 
 function tr(clave, vars) {
   return (window.GPi18n && window.GPi18n.t) ? window.GPi18n.t(clave, vars) : clave;
@@ -90,8 +95,30 @@ document.addEventListener('DOMContentLoaded', () => {
   initMenu();
   initDialogos();
   document.querySelectorAll('[data-anio]').forEach(e => { e.textContent = new Date().getFullYear(); });
+  verificarVersion();
   initCatalogo();
 });
+
+/* Один раз при входе сверяем версию сайта и, если вышло обновление,
+   перезагружаем страницу в обход кэша (не чаще одного раза за сессию). */
+async function verificarVersion() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  try {
+    const r = await fetch('index.html?check=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return;
+    const html = await r.text();
+    const nuevo = (html.match(/js\/app\.js\?v=([\w.-]+)/) || [])[1];
+    const actual = (document.querySelector('script[src*="app.js"]')?.getAttribute('src') || '').match(/[?&]v=([\w.-]+)/);
+    if (!nuevo || !actual || actual[1] === nuevo) return;
+    if (sessionStorage.getItem('gamepresets:recarga') === nuevo) return;
+    sessionStorage.setItem('gamepresets:recarga', nuevo);
+    const url = new URL(location.href);
+    url.searchParams.set('v', nuevo);
+    location.replace(url.toString());
+  } catch (e) {
+    /* без сети или при запрете хранилища просто показываем текущую версию */
+  }
+}
 
 /* ---------- Инициализация ---------- */
 
@@ -129,7 +156,7 @@ async function initCatalogo() {
 async function intentarLive() {
   if (typeof fetch !== 'function') return null;
   try {
-    const peticion = fetch(YURN_INDEX, { cache: 'no-cache' }).then(async r => {
+    const peticion = fetch(sinCache(YURN_INDEX), { cache: 'no-store' }).then(async r => {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const data = await r.json();
       if (!data || !Array.isArray(data.presets) || !data.presets.length) throw new Error('пустой индекс');
@@ -145,7 +172,7 @@ async function intentarLive() {
 
 async function cargarBundled() {
   try {
-    const datos = await (await fetch('datos/productos.json')).json();
+    const datos = await (await fetch(sinCache('datos/productos.json'), { cache: 'no-store' })).json();
     return Array.isArray(datos) ? datos.map(normalizarLocal) : [];
   } catch (e) {
     console.error(e);
@@ -224,12 +251,9 @@ async function enriquecerEnSegundoPlano() {
 async function cargarDetalle(item) {
   let p = detalleCache.get(item.id);
   if (!p) {
-    const url = YURN_DETAIL(item.id);
-    let r;
-    try {
-      r = await fetch(url, { cache: 'force-cache' });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-    } catch (e) {
+    const url = sinCache(YURN_DETAIL(item.id));
+    let r = await fetch(url, { cache: 'no-store' });
+    if (!r.ok) {
       await new Promise(res => setTimeout(res, 400));
       r = await fetch(url, { cache: 'reload' });
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -820,7 +844,7 @@ async function descargarJson(p) {
     if (p.source === 'yurnlator') {
       datos = detalleCache.get(p.id);
       if (!datos) {
-        const r = await fetch(YURN_DETAIL(p.id));
+        const r = await fetch(sinCache(YURN_DETAIL(p.id)), { cache: 'no-store' });
         if (!r.ok) throw new Error('HTTP ' + r.status);
         datos = await r.json();
         detalleCache.set(p.id, datos);
