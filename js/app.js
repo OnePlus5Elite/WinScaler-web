@@ -1,4 +1,4 @@
-// WinScaler — каталог пресетов для эмуляторов Winlator/YurNLator.
+// Game Presets — каталог пресетов для эмуляторов игр.
 // Источник: публичная библиотека YurNayt/YurNLator (ветка presets) с локальным
 // резервом в datos/productos.json. Свои пресеты хранятся в localStorage браузера.
 

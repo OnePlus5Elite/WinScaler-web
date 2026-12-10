@@ -16,3 +16,4 @@
 - 2026-12-10 — Las APIs de búsqueda de Steam no permiten CORS, así que el mapa es estático: para una portada nueva hay que añadir el appid en `STEAM_APP`. OpenIV no está en Steam y usa placeholder.
 - 2026-12-10 — Tarjetas y ficha usan aspect-ratio `616/353` para mostrar completa la cápsula de Steam.
 - 2026-12-10 — Publicado en GitHub Pages: repo `OnePlus5Elite/WinScaler-web` (remoto `origin`), rama `main`, raíz `/`. URL: https://oneplus5elite.github.io/WinScaler-web/
+- 2026-12-10 — Decisión del usuario: el sitio se llama «Game Presets» (title, marca, hero, pie). Repo y carpeta siguen como `WinScaler-web`.
