@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" role="img" aria-label="Панель WinScaler с графиком FPS и переключателями настроек графики">
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101a24"/>
+      <stop offset="1" stop-color="#0a1017"/>
+    </linearGradient>
+    <linearGradient id="linea" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6ee787"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6ee787" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#6ee787" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="resplandor" cx="30%" cy="22%" r="70%">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="36" y="36" width="828" height="628" rx="30" fill="url(#panel)" stroke="#22303d" stroke-width="2"/>
+  <rect x="36" y="36" width="828" height="628" rx="30" fill="url(#resplandor)"/>
+
+  <circle cx="74" cy="78" r="7" fill="#ff5f57"/>
+  <circle cx="98" cy="78" r="7" fill="#febc2e"/>
+  <circle cx="122" cy="78" r="7" fill="#28c840"/>
+
+  <rect x="648" y="60" width="176" height="36" rx="18" fill="#13212c" stroke="#22303d"/>
+  <text x="736" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#9fb2c4">1080p · Средние</text>
+
+  <text x="70" y="168" font-family="system-ui, sans-serif" font-size="18" font-weight="700" letter-spacing="3" fill="#5f7488">ПРОИЗВОДИТЕЛЬНОСТЬ</text>
+  <text x="66" y="262" font-family="system-ui, sans-serif" font-size="104" font-weight="800" fill="#e8f1f8">144</text>
+  <text x="270" y="262" font-family="system-ui, sans-serif" font-size="40" font-weight="700" fill="#6ee787">FPS</text>
+  <text x="70" y="296" font-family="system-ui, sans-serif" font-size="17" fill="#7d8ea0">Средний · 1% low — 118 · стабильно</text>
+
+  <rect x="636" y="196" width="188" height="44" rx="22" fill="#13301f" stroke="#2f6b45"/>
+  <text x="730" y="224" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#6ee787">▲ прирост +38%</text>
+
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1.5">
+    <line x1="80" y1="340" x2="820" y2="340"/>
+    <line x1="80" y1="385" x2="820" y2="385"/>
+    <line x1="80" y1="430" x2="820" y2="430"/>
+    <line x1="80" y1="475" x2="820" y2="475"/>
+    <line x1="80" y1="520" x2="820" y2="520"/>
+  </g>
+
+  <polygon fill="url(#area)" points="80,505 190,486 300,496 410,452 520,462 630,414 740,394 820,342 820,520 80,520"/>
+  <polyline fill="none" stroke="url(#linea)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"
+    points="80,505 190,486 300,496 410,452 520,462 630,414 740,394 820,342"/>
+  <circle cx="820" cy="342" r="9" fill="#6ee787"/>
+  <circle cx="820" cy="342" r="18" fill="#6ee787" opacity="0.22"/>
+
+  <g font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#c7d5e2">
+    <text x="80" y="584">Трассировка лучей</text>
+    <text x="80" y="636">DLSS</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="15" fill="#6f8194">
+    <text x="80" y="606">выключена для стабильных кадров</text>
+    <text x="80" y="658">режим «Качество»</text>
+  </g>
+
+  <rect x="702" y="566" width="118" height="36" rx="18" fill="#1a2632" stroke="#2b3a48"/>
+  <circle cx="722" cy="584" r="13" fill="#4a5a6a"/>
+  <text x="770" y="590" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#7d8ea0">Выкл.</text>
+
+  <rect x="702" y="618" width="118" height="36" rx="18" fill="#13301f" stroke="#2f6b45"/>
+  <circle cx="800" cy="636" r="13" fill="#6ee787"/>
+  <text x="744" y="642" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#6ee787">Вкл.</text>
+</svg>

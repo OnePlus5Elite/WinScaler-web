@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Пресеты для WinScaler и YurNLator — готовые конфигурации для эмуляторов с версиями Wine/Proton, DXVK, VKD3D, Turnip, Box64 и FEXCore, обложками игр из Steam и замерами FPS.">
+<title>Пресеты для WinScaler и YurNLator</title>
+<link rel="preconnect" href="https://cdn.cloudflare.steamstatic.com">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<header class="cabecera">
+  <a class="marca" href="index.html"><span class="marca-punto" aria-hidden="true"></span>WinScaler</a>
+  <button class="menu-boton" aria-label="Меню" aria-expanded="false">☰</button>
+  <nav class="menu">
+    <a href="#catalogo">Каталог</a>
+    <a href="#kak-primenyat">Как применить</a>
+    <button class="boton boton-pequeno" type="button" data-abrir-form>Добавить пресет</button>
+  </nav>
+</header>
+
+<main>
+  <section class="portada">
+    <div class="portada-texto">
+      <p class="eyebrow">Библиотека пресетов WinScaler</p>
+      <h1>Пресеты для <span>WinScaler</span> и YurNLator</h1>
+      <p class="portada-sub">Готовые конфигурации под ваш телефон: с версией эмулятора, Wine/Proton, DXVK, VKD3D, Turnip и реальными замерами FPS. Найдите стек, который уже работает на похожем устройстве.</p>
+      <div class="portada-acciones">
+        <a class="boton" href="#catalogo">Смотреть каталог</a>
+        <button class="boton boton-tenue" type="button" data-abrir-form>Опубликовать пресет</button>
+      </div>
+      <dl class="contadores">
+        <div><dt>Пресеты</dt><dd data-total>—</dd></div>
+        <div><dt>Игры</dt><dd data-total-juegos>—</dd></div>
+        <div><dt>Устройства</dt><dd data-total-dispositivos>—</dd></div>
+      </dl>
+    </div>
+    <div class="portada-arte">
+      <img src="imagenes/portada.svg" alt="Панель WinScaler с графиком FPS и компонентами эмулятора" width="900" height="700">
+    </div>
+  </section>
+
+  <section class="bloque" id="catalogo">
+    <div class="bloque-cabeza">
+      <div>
+        <h2>Каталог</h2>
+        <p class="nota">Фильтруйте по устройству и эмулятору, ищите по версиям компонентов.</p>
+      </div>
+      <p class="nota contador-resultados" id="contador" aria-live="polite"></p>
+    </div>
+
+    <div class="barra-busqueda">
+      <input id="busqueda" type="search" placeholder="Игра, Wine, DXVK, Turnip, GPU…" aria-label="Поиск по каталогу" autocomplete="off">
+      <select id="dispositivo" aria-label="Фильтр по устройству"><option value="">Все устройства</option></select>
+      <select id="emulador" aria-label="Фильтр по эмулятору"><option value="">Все эмуляторы</option></select>
+      <select id="tipo" aria-label="Фильтр по типу"><option value="">Все типы</option></select>
+    </div>
+    <p id="fuente" class="fuente" aria-live="polite"></p>
+
+    <div id="catalogo-rejilla" class="rejilla" aria-live="polite"></div>
+    <p id="vacio" class="vacio" hidden>Ничего не найдено. Измените запрос или сбросьте фильтры.</p>
+  </section>
+
+  <section class="bloque bloque-alt" id="kak-primenyat">
+    <div class="info-rejilla">
+      <div class="info-tarjeta">
+        <span class="info-icono" aria-hidden="true">◎</span>
+        <h3>Полный стек компонентов</h3>
+        <p>У каждого пресета указаны эмулятор и его версия, Wine/Proton, DXVK, VKD3D, Turnip, Box64 и FEXCore — видно, на чём именно всё запускалось.</p>
+      </div>
+      <div class="info-tarjeta">
+        <span class="info-icono" aria-hidden="true">▤</span>
+        <h3>Под ваше устройство</h3>
+        <p>Пресеты содержат SoC, GPU, версию Android и разрешение экрана. Сравните со своим телефоном, чтобы понять, чего ожидать по FPS.</p>
+      </div>
+      <div class="info-tarjeta">
+        <span class="info-icono" aria-hidden="true">＋</span>
+        <h3>Как применить</h3>
+        <p>Откройте пресет, скопируйте настройки или скачайте .json и импортируйте их в контейнер YurNLator/Winlator. Свои пресеты тоже можно опубликовать.</p>
+      </div>
+    </div>
+    <p class="nota fuente-enlace">
+      Каталог подтягивает публичную библиотеку пресетов
+      <a href="https://github.com/YurNayt/YurNLator" target="_blank" rel="noopener">YurNayt/YurNLator</a>.
+      Публикация идёт через
+      <a href="https://github.com/YurNayt/YurNLator/actions/workflows/presets.yml" target="_blank" rel="noopener">workflow presets.yml</a>.
+    </p>
+  </section>
+</main>
+
+<footer class="pie">
+  <p>© <span data-anio></span> WinScaler · Пресеты для WinScaler и YurNLator · Обложки: Steam</p>
+</footer>
+
+<dialog id="ficha" class="ficha">
+  <button class="cerrar" type="button" aria-label="Закрыть">✕</button>
+  <div id="ficha-contenido"></div>
+</dialog>
+
+<dialog id="formulario" class="modal-formulario" aria-labelledby="form-titulo">
+  <form id="form-publicar" class="formulario" novalidate>
+    <div class="form-cabeza">
+      <h2 id="form-titulo">Новый пресет</h2>
+      <button class="cerrar" type="button" data-cerrar-form aria-label="Закрыть">✕</button>
+    </div>
+    <p class="nota">Пресет сохранится в этом браузере и сразу появится в каталоге.</p>
+
+    <div class="form-fila-doble">
+      <label>Игра
+        <input name="juego" required maxlength="60" placeholder="Например, Grand Theft Auto V">
+      </label>
+      <label>Жанр
+        <input name="genero" maxlength="30" list="generos" placeholder="Экшн">
+        <datalist id="generos"></datalist>
+      </label>
+    </div>
+
+    <label>Название пресета
+      <input name="titulo" required maxlength="90" placeholder="Стабильные 60 FPS в 720p">
+    </label>
+
+    <div class="form-fila-doble">
+      <label>Тип
+        <select name="tipo">
+          <option>Конфигурация</option>
+          <option>Тест</option>
+        </select>
+      </label>
+      <label>Разрешение
+        <input name="resolucion" maxlength="30" placeholder="1280×720">
+      </label>
+    </div>
+
+    <fieldset class="form-grupo">
+      <legend>Окружение эмулятора</legend>
+      <div class="form-fila-doble">
+        <label>Эмулятор
+          <input name="emulador" maxlength="30" placeholder="YurNLator / Winlator">
+        </label>
+        <label>Версия эмулятора
+          <input name="emuladorVersion" maxlength="30" placeholder="1.1.3">
+        </label>
+      </div>
+      <div class="form-fila-doble">
+        <label>Wine / Proton
+          <input name="wine" maxlength="80" placeholder="Proton 10.0-34 arm64ec">
+        </label>
+        <label>DXVK
+          <input name="dxvk" maxlength="60" placeholder="3.0-1-gplasync-arm64ec">
+        </label>
+      </div>
+      <div class="form-fila-doble">
+        <label>VKD3D
+          <input name="vkd3d" maxlength="60" placeholder="3.0b-2763dd2">
+        </label>
+        <label>Turnip / драйвер
+          <input name="turnip" maxlength="80" placeholder="Turnip 27.0.0 (Vulkan 1.4)">
+        </label>
+      </div>
+      <div class="form-fila-doble">
+        <label>Box64
+          <input name="box64" maxlength="30" placeholder="0.4.2">
+        </label>
+        <label>FEXCore
+          <input name="fexcore" maxlength="40" placeholder="FEXCore-2611">
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="form-grupo">
+      <legend>Устройство</legend>
+      <div class="form-fila-doble">
+        <label>SoC
+          <input name="soc" maxlength="50" placeholder="SM8750 (Snapdragon 8 Elite)">
+        </label>
+        <label>GPU
+          <input name="gpu" maxlength="50" placeholder="Adreno 830">
+        </label>
+      </div>
+      <div class="form-fila-doble">
+        <label>Модель / ОЗУ
+          <input name="hardware" maxlength="80" placeholder="vivo I2401 · 16 ГБ">
+        </label>
+        <label>Android
+          <input name="android" type="number" min="8" max="99" inputmode="numeric" placeholder="36">
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="form-fila-doble">
+      <label>Пресет
+        <input name="preset" maxlength="20" placeholder="Средние">
+      </label>
+      <label>Средний FPS
+        <input name="fps" type="number" min="0" max="2000" inputmode="numeric" placeholder="60">
+      </label>
+    </div>
+
+    <label>Короткое описание
+      <textarea name="descripcion" required maxlength="240" rows="2" placeholder="Кому подойдёт и на каком устройстве проверялся."></textarea>
+    </label>
+
+    <label>Настройки — по одной в строке, формат «Ключ: значение»
+      <textarea name="ajustes" rows="5" placeholder="Бэкенд CPU: FEXCore&#10;Тени: Низкие&#10;Frame Generation: Выкл."></textarea>
+    </label>
+
+    <p class="form-error" id="form-error" role="alert" hidden></p>
+
+    <div class="form-acciones">
+      <button class="boton" type="submit">Опубликовать</button>
+      <button class="boton boton-tenue" type="button" data-cerrar-form>Отмена</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
