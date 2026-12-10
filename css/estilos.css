@@ -130,6 +130,7 @@ h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
 .portada-sub { color: var(--suave); font-size: .97rem; margin: 0; }
 .portada-acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0; }
 .portada-acciones .boton { padding: 12px 14px; font-size: .9rem; }
+.portada-acciones .boton:nth-child(3) { grid-column: 1 / -1; }
 .contadores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; }
 .contadores > div {
   background: var(--tarjeta); -webkit-backdrop-filter: var(--cristal); backdrop-filter: var(--cristal);
@@ -362,8 +363,9 @@ h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
   .info-rejilla { grid-template-columns: repeat(2, 1fr); }
   .ficha-acciones { grid-template-columns: 1fr 1fr; }
   .form-acciones { grid-template-columns: 1fr 1fr; }
-  .portada-acciones { grid-template-columns: auto auto; justify-content: start; }
-  .portada-acciones .boton { padding: 12px 22px; font-size: .95rem; }
+  .portada-acciones { grid-template-columns: auto auto auto; justify-content: start; }
+  .portada-acciones .boton { padding: 12px 20px; font-size: .95rem; }
+  .portada-acciones .boton:nth-child(3) { grid-column: auto; }
   .contadores > div { padding: 12px 16px; }
 }
 
