@@ -225,7 +225,7 @@ function fromTest(t) {
     autor: t.autor || 'WinScaler',
     fecha: t.fecha || '',
     created: t.created || t.published || 0,
-    urlTest: 'tests.html#' + encodeURIComponent(t.id)
+    urlTest: 'tests.html?v=11#' + encodeURIComponent(t.id)
   };
 }
 

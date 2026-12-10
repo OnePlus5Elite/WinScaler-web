@@ -1,115 +1,273 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WinScaler · performance tests</title>
+<title>WinScaler · тесты производительности</title>
 <style>
-:root{--bg:#0a0d12;--panel:#121722;--edge:#1f2837;--text:#e8edf6;--dim:#93a1b8;--accent:#39d98a;--accent2:#3aa0ff;--warn:#ffb03a}
+:root{--bg:#0a0d12;--panel:#121722;--edge:#1f2837;--text:#e8edf6;--dim:#93a1b8;--accent:#39d98a;--accent2:#3aa0ff;--warm:#ffb03a}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#16233a 0,var(--bg) 60%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{padding:28px 22px 10px;max-width:1180px;margin:0 auto}
-header a{color:var(--accent2);text-decoration:none;font-weight:600}
-h1{margin:10px 0 4px;font-size:clamp(24px,4vw,34px);letter-spacing:-.02em}
-header p{margin:0;color:var(--dim)}
-main{max-width:1180px;margin:0 auto;padding:18px 22px 60px;display:grid;gap:18px}
-.card{background:linear-gradient(180deg,#141b28,#10151f);border:1px solid var(--edge);border-radius:20px;padding:20px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.card h2{margin:0;font-size:22px}
+a{color:var(--accent2)}
+.topbar{max-width:1180px;margin:0 auto;padding:20px 22px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{color:var(--text);text-decoration:none;font-weight:700;letter-spacing:-.02em}
+.back{color:var(--accent2);text-decoration:none;font-size:14px;font-weight:600;padding:7px 12px;border:1px solid var(--edge);border-radius:999px;background:#0d131d}
+.back:hover{border-color:var(--accent2)}
+.hero{max-width:1180px;margin:0 auto;padding:22px 22px 10px}
+.hero h1{margin:0 0 5px;font-size:clamp(26px,4vw,38px);letter-spacing:-.025em;line-height:1.1}
+.hero p{margin:0;color:var(--dim);max-width:760px}
+main{max-width:1180px;margin:0 auto;padding:16px 22px 60px;display:grid;gap:18px}
+main.detail{max-width:980px}
+.card{background:linear-gradient(180deg,#141b28,#10151f);border:1px solid var(--edge);border-radius:20px;padding:20px;box-shadow:0 18px 40px rgba(0,0,0,.35);min-width:0}
+.card h2{margin:0;font-size:22px;letter-spacing:-.02em}
+.card h2 a{color:inherit;text-decoration:none}
+.card h2 a:hover{color:var(--accent2)}
 .sub{color:var(--dim);font-size:14px;margin:2px 0 16px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:16px}
-.stat{background:#0d131d;border:1px solid var(--edge);border-radius:14px;padding:10px 12px}
-.stat b{display:block;font-size:22px;letter-spacing:-.02em}
-.stat span{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:#0d131d;border:1px solid var(--edge);border-radius:14px;padding:10px 12px;min-width:0}
+.stat b{display:block;font-size:21px;line-height:1.2;letter-spacing:-.02em;white-space:nowrap}
+.stat span{display:block;margin-top:2px;color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
 .fps b{color:var(--accent)}
+.warm b{color:var(--warm)}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .shots a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--edge);background:#0b1018}
 .shots img{display:block;width:100%;height:auto}
-.meta{margin-top:14px;color:var(--dim);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 16px}
-.meta a{color:var(--accent2)}
-.empty{color:var(--dim);text-align:center;padding:60px 0}
+.chart{margin:0 0 16px;background:#0d131d;border:1px solid var(--edge);border-radius:16px;padding:12px 12px 8px}
+.chart figcaption{display:flex;justify-content:space-between;gap:12px;color:var(--dim);font-size:12px;margin-bottom:2px}
+.chart svg{display:block;width:100%;height:170px}
+.chart .grid{stroke:#1f2837;stroke-width:1;vector-effect:non-scaling-stroke}
+.chart .line{fill:none;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
+.meta{margin-top:14px;color:var(--dim);font-size:13px;display:flex;flex-wrap:wrap;gap:7px}
+.meta span,.meta a{padding:5px 9px;border:1px solid var(--edge);border-radius:999px;background:#0d131d;text-decoration:none;line-height:1.3}
+.meta a{color:var(--accent2);font-weight:600}
+.meta a:hover{border-color:var(--accent2)}
+.empty{color:var(--dim);text-align:center;padding:60px 0;margin:0}
+@media (max-width:600px){
+  .topbar{padding:14px 16px 0}
+  .hero{padding:16px 16px 6px}
+  main{padding:12px 16px 40px;gap:14px}
+  .card{padding:16px;border-radius:18px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .stat b{font-size:19px}
+  .shots{grid-template-columns:1fr}
+  .chart svg{height:140px}
+}
 </style>
 </head>
 <body>
-<header>
-<a href="index.html">← WinScaler</a>
-<h1>Performance tests</h1>
-<p>Three minutes of a running game: average FPS, 1% low, GPU / CPU load, RAM and clocks.</p>
+<nav class="topbar">
+<a class="brand" href="index.html">WinScaler</a>
+<a class="back" id="volver" href="tests.html" hidden>← Все тесты</a>
+</nav>
+<header class="hero">
+<h1 id="titulo">Тесты производительности</h1>
+<p id="subtitulo">Реальные замеры WinScaler: средний FPS, 1% low, нагрузка GPU и CPU, память и температуры.</p>
 </header>
-<main id="list"><p class="empty">Loading…</p></main>
+<main id="list"><p class="empty">Загрузка…</p></main>
 <script>
-function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function num(v,d){var x=Number(v);return isFinite(x)?x.toFixed(d==null?0:d):'—';}
-function stat(label,value,cls){return '<div class="stat '+(cls||'')+'"><b>'+value+'</b><span>'+esc(label)+'</span></div>';}
-function card(t){
-  var el=document.createElement('article');
-  el.className='card';
-  el.id=t.id||'';
-  var h=document.createElement('h2');
-  h.textContent=t.game||t.juego||'Game';
-  el.appendChild(h);
-  var sub=document.createElement('div');
-  sub.className='sub';
-  sub.textContent=(t.device||'')+(t.fecha?' · '+t.fecha:'');
-  el.appendChild(sub);
-  var stats=document.createElement('div');
-  stats.className='stats';
-  stats.innerHTML=
-    stat('FPS avg',num(t.fps_avg,0),'fps')
-    +stat('1% low',num(t.fps_low1,0))
-    +stat('0.1% low',num(t.fps_low01,0))
-    +stat('GPU load',num(t.gpu_percent,0)+'%')
-    +stat('CPU load',num(t.cpu_percent,0)+'%')
-    +stat('RAM',num(t.ram_used_mb,0)+' MB')
-    +stat('CPU clock',num(t.cpu_clock_mhz,0)+' MHz')
-    +stat('GPU clock',num(t.gpu_clock_mhz,0)+' MHz')
-    +stat('CPU temp',num(t.cpu_temp_max_c,0)+' °C','warm')
-    +stat('GPU temp',num(t.gpu_temp_max_c,0)+' °C','warm');
-  el.appendChild(stats);
-  var shots=t.screenshots||[];
-  if(shots.length){
-    var wrap=document.createElement('div');
-    wrap.className='shots';
-    shots.forEach(function(src,i){
-      var a=document.createElement('a');
-      a.setAttribute('href',src);
-      a.target='_blank';
-      a.rel='noopener';
-      var img=document.createElement('img');
-      img.loading='lazy';
-      img.setAttribute('src',src);
-      img.alt='screenshot '+(i+1);
+function nodo(tag, cls, texto){
+  var el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (texto != null) el.textContent = texto;
+  return el;
+}
+function numero(v){
+  var n = Number(v);
+  return v != null && v !== '' && isFinite(n) ? n : null;
+}
+function metricas(cont, etiqueta, valor, sufijo, decimales, clase){
+  var n = numero(valor);
+  if (n == null) return;
+  var caja = nodo('div', 'stat' + (clase ? ' ' + clase : ''));
+  caja.appendChild(nodo('b', '', n.toFixed(decimales || 0) + (sufijo || '')));
+  caja.appendChild(nodo('span', '', etiqueta));
+  cont.appendChild(caja);
+}
+function fecha(v){
+  if (!v) return '';
+  var d = new Date(v);
+  if (isNaN(d.getTime())) return String(v);
+  try {
+    return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+  } catch (e) {
+    return d.toISOString().slice(0, 10);
+  }
+}
+function duracion(v){
+  var n = numero(v);
+  if (n == null || n <= 0) return '';
+  var min = Math.floor(n / 60);
+  var seg = Math.round(n % 60);
+  return min ? min + ' мин' + (seg ? ' ' + seg + ' с' : '') : Math.round(n) + ' с';
+}
+function grafico(serie){
+  if (!Array.isArray(serie)) return null;
+  var valores = [];
+  serie.forEach(function(v){ var n = numero(v); if (n != null) valores.push(n); });
+  if (valores.length < 2) return null;
+  var paso = Math.max(1, Math.ceil(valores.length / 240));
+  var puntos = [];
+  for (var i = 0; i < valores.length; i += paso) puntos.push(valores[i]);
+  if (puntos[puntos.length - 1] !== valores[valores.length - 1]) puntos.push(valores[valores.length - 1]);
+  var max = Math.max.apply(null, puntos);
+  var min = Math.min.apply(null, puntos);
+  if (max <= min) max = min + 1;
+  var ancho = 1000, alto = 220, margen = 10;
+  var coords = puntos.map(function(v, j){
+    return [
+      j / (puntos.length - 1) * ancho,
+      alto - margen - (v - min) / (max - min) * (alto - margen * 2)
+    ];
+  });
+  var d = coords.map(function(p, j){ return (j ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+  var ns = 'http://www.w3.org/2000/svg';
+  var fig = nodo('figure', 'chart');
+  var cap = nodo('figcaption');
+  cap.appendChild(nodo('span', '', 'FPS по времени'));
+  var media = puntos.reduce(function(a, b){ return a + b; }, 0) / puntos.length;
+  cap.appendChild(nodo('span', '', 'макс. ' + Math.round(max) + ' · средний ' + Math.round(media)));
+  fig.appendChild(cap);
+  var svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 ' + ancho + ' ' + alto);
+  svg.setAttribute('preserveAspectRatio', 'none');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'График FPS');
+  var defs = document.createElementNS(ns, 'defs');
+  var grad = document.createElementNS(ns, 'linearGradient');
+  grad.setAttribute('id', 'fpsRelleno');
+  grad.setAttribute('x1', '0'); grad.setAttribute('y1', '0');
+  grad.setAttribute('x2', '0'); grad.setAttribute('y2', '1');
+  var c1 = document.createElementNS(ns, 'stop');
+  c1.setAttribute('offset', '0'); c1.setAttribute('stop-color', '#39d98a'); c1.setAttribute('stop-opacity', '.32');
+  var c2 = document.createElementNS(ns, 'stop');
+  c2.setAttribute('offset', '1'); c2.setAttribute('stop-color', '#39d98a'); c2.setAttribute('stop-opacity', '0');
+  grad.appendChild(c1); grad.appendChild(c2); defs.appendChild(grad); svg.appendChild(defs);
+  [0.25, 0.5, 0.75].forEach(function(f){
+    var linea = document.createElementNS(ns, 'line');
+    var y = margen + f * (alto - margen * 2);
+    linea.setAttribute('x1', '0'); linea.setAttribute('x2', String(ancho));
+    linea.setAttribute('y1', String(y)); linea.setAttribute('y2', String(y));
+    linea.setAttribute('class', 'grid');
+    svg.appendChild(linea);
+  });
+  var area = document.createElementNS(ns, 'path');
+  area.setAttribute('d', d + ' L ' + ancho + ' ' + alto + ' L 0 ' + alto + ' Z');
+  area.setAttribute('fill', 'url(#fpsRelleno)');
+  svg.appendChild(area);
+  var trazo = document.createElementNS(ns, 'path');
+  trazo.setAttribute('d', d);
+  trazo.setAttribute('class', 'line');
+  svg.appendChild(trazo);
+  fig.appendChild(svg);
+  return fig;
+}
+function tarjeta(t, detalle){
+  var el = nodo('article', 'card' + (detalle ? ' detalle' : ''));
+  if (!detalle) {
+    var h2 = nodo('h2');
+    var enlace = nodo('a', '', t.game || t.juego || 'Игра');
+    enlace.setAttribute('href', '#' + encodeURIComponent(t.id));
+    h2.appendChild(enlace);
+    el.appendChild(h2);
+    var sub = [t.device, fecha(t.fecha || t.created), duracion(t.duration_sec)].filter(Boolean).join(' · ');
+    if (sub) el.appendChild(nodo('div', 'sub', sub));
+  }
+  var stats = nodo('div', 'stats');
+  metricas(stats, 'Средний FPS', t.fps_avg, '', 0, 'fps');
+  metricas(stats, '1% low', t.fps_low1, '', 0);
+  metricas(stats, '0.1% low', t.fps_low01, '', 0);
+  metricas(stats, 'Нагрузка GPU', t.gpu_percent, '%', 0);
+  metricas(stats, 'Нагрузка CPU', t.cpu_percent, '%', 0);
+  var ram = numero(t.ram_used_mb);
+  if (ram != null) metricas(stats, 'ОЗУ', ram / 1024, ' ГБ', 1);
+  var cpuMhz = numero(t.cpu_clock_mhz);
+  if (cpuMhz != null) metricas(stats, 'Частота CPU', cpuMhz / 1000, ' ГГц', 2);
+  var gpuMhz = numero(t.gpu_clock_mhz);
+  if (gpuMhz != null) metricas(stats, 'Частота GPU', gpuMhz / 1000, ' ГГц', 2);
+  metricas(stats, 'Темп. CPU', t.cpu_temp_max_c, ' °C', 0, 'warm');
+  metricas(stats, 'Темп. GPU', t.gpu_temp_max_c, ' °C', 0, 'warm');
+  if (stats.childNodes.length) el.appendChild(stats);
+  if (detalle) {
+    var fig = grafico(t.fps_series);
+    if (fig) el.appendChild(fig);
+  }
+  var shots = Array.isArray(t.screenshots) ? t.screenshots : [];
+  if (shots.length) {
+    var wrap = nodo('div', 'shots');
+    shots.forEach(function(src, i){
+      var a = nodo('a');
+      a.setAttribute('href', src);
+      a.target = '_blank';
+      a.rel = 'noopener';
+      var img = nodo('img');
+      img.loading = 'lazy';
+      img.setAttribute('src', src);
+      img.alt = 'Скриншот ' + (i + 1);
       a.appendChild(img);
       wrap.appendChild(a);
     });
     el.appendChild(wrap);
   }
-  var meta=document.createElement('div');
-  meta.className='meta';
-  [t.soc||'',t.gpu||'',t.resolution||'',t.driver||'',t.wine||'','WinScaler '+(t.app_version||'')].forEach(function(v){
-    var s=document.createElement('span');
-    s.textContent=v;
-    meta.appendChild(s);
+  var meta = nodo('div', 'meta');
+  var resolucion = t.resolucion || t.resolution;
+  [t.soc, t.gpu, resolucion ? String(resolucion).replace(/x/i, '×') : '', t.driver, t.wine, t.app_version ? 'WinScaler ' + t.app_version : ''].forEach(function(v){
+    if (v) meta.appendChild(nodo('span', '', String(v)));
   });
-  var a=document.createElement('a');
-  a.setAttribute('href','datos/tests/'+encodeURIComponent(t.id)+'.json');
-  a.target='_blank';
-  a.rel='noopener';
-  a.textContent='JSON';
-  meta.appendChild(a);
-  el.appendChild(meta);
+  var json = nodo('a', '', 'Данные JSON');
+  json.setAttribute('href', 'datos/tests/' + encodeURIComponent(t.id) + '.json');
+  json.target = '_blank';
+  json.rel = 'noopener';
+  meta.appendChild(json);
+  if (meta.childNodes.length) el.appendChild(meta);
   return el;
 }
-fetch('datos/tests/index.json?v='+Date.now(),{cache:'no-store'})
-  .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+function pintar(tests){
+  var lista = document.getElementById('list');
+  var volver = document.getElementById('volver');
+  var titulo = document.getElementById('titulo');
+  var subtitulo = document.getElementById('subtitulo');
+  var id = '';
+  try { id = decodeURIComponent((location.hash || '').slice(1)); } catch (e) {}
+  var elegido = null;
+  if (id) {
+    tests.some(function(t){ if (t.id === id) { elegido = t; return true; } return false; });
+  }
+  lista.textContent = '';
+  if (elegido) {
+    document.title = (elegido.game || elegido.juego || 'Тест') + ' · WinScaler';
+    titulo.textContent = elegido.game || elegido.juego || 'Тест WinScaler';
+    subtitulo.textContent = [elegido.device, fecha(elegido.fecha || elegido.created), duracion(elegido.duration_sec)].filter(Boolean).join(' · ');
+    volver.hidden = false;
+    volver.setAttribute('href', location.pathname + location.search);
+    lista.className = 'detail';
+    lista.appendChild(tarjeta(elegido, true));
+  } else {
+    document.title = 'WinScaler · тесты производительности';
+    titulo.textContent = 'Тесты производительности';
+    subtitulo.textContent = 'Реальные замеры WinScaler: средний FPS, 1% low, нагрузка GPU и CPU, память и температуры.';
+    volver.hidden = true;
+    lista.className = '';
+    if (!tests.length) {
+      lista.appendChild(nodo('p', 'empty', 'Тестов пока нет.'));
+    } else {
+      tests.forEach(function(t){ lista.appendChild(tarjeta(t, false)); });
+    }
+  }
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+fetch('datos/tests/index.json?v=' + Date.now(), { cache: 'no-store' })
+  .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
   .then(function(data){
-    var tests=(data.tests||[]).slice().sort(function(a,b){return (b.created||0)-(a.created||0);});
-    var list=document.getElementById('list');
-    if(!tests.length){list.innerHTML='<p class="empty">No tests published yet.</p>';return;}
-    list.innerHTML='';
-    tests.forEach(function(t){list.appendChild(card(t));});
-    if(location.hash){var el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView();}
+    var tests = (data.tests || []).slice().sort(function(a, b){ return (b.created || 0) - (a.created || 0); });
+    pintar(tests);
+    window.addEventListener('hashchange', function(){ pintar(tests); });
   })
-  .catch(function(e){document.getElementById('list').innerHTML='<p class="empty">Could not load the tests: '+esc(e.message)+'</p>';});
+  .catch(function(e){
+    var lista = document.getElementById('list');
+    lista.textContent = '';
+    lista.appendChild(nodo('p', 'empty', 'Не удалось загрузить тесты: ' + e.message));
+  });
 </script>
 </body>
 </html>

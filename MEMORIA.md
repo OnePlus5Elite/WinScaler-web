@@ -33,3 +33,5 @@
 - 2026-12-10 — Ajuste del usuario: los tipos del catálogo se muestran como etiquetas en fila («Все типы» · «Конфигурация» · «Тесты») junto a los filtros, no en un desplegable. El tag «Тесты» usa la clave nueva `tests_tag` (22 idiomas) y también aparece en las tarjetas de test. El `<select id="tipo">` queda oculto como estado del filtro. Assets a `?v=9`.
 - 2026-12-10 — `tests.html` genera las tarjetas y sus enlaces con DOM (`setAttribute`) en vez de concatenar HTML, para que el chequeo de salud no confunda `'+esc(src)+'` y `'+esc(json)+'` con rutas rotas.
 - 2026-12-10 — Los tests de WinScaler (`datos/tests/index.json`) se cargan también en el catálogo como tipo «Тест»; al abrir su tarjeta se va a `tests.html#id`. Assets a `?v=10`.
+- 2026-12-10 — `tests.html#id` muestra solo ese test (sin la lista), con «← Все тесты», gráfico FPS y metadatos sin huecos; en la lista el título de cada test enlaza a su detalle. Prueba en `/tmp/testdom2/test_tests_detail.mjs`. Assets a `?v=11` y `urlTest` con `?v=11`.
+- 2026-12-10 — Decisión del usuario: publicar siempre los cambios en GitHub Pages (`main`) al terminar, sin esperar a que lo pida.
