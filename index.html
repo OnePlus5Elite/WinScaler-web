@@ -2,7 +2,9 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Game Presets — готовые конфигурации для эмуляторов игр с версиями Wine/Proton, DXVK, VKD3D, Turnip, Box64 и FEXCore, обложками игр из Steam и замерами FPS.">
 <title>Game Presets — пресеты и тесты игр</title>
 <link rel="preconnect" href="https://cdn.cloudflare.steamstatic.com">
@@ -13,208 +15,213 @@
   <a class="marca" href="index.html"><span class="marca-punto" aria-hidden="true"></span>Game Presets</a>
   <button class="menu-boton" aria-label="Меню" aria-expanded="false">☰</button>
   <nav class="menu">
-    <a href="#catalogo">Каталог</a>
-    <a href="#kak-primenyat">Как применить</a>
-    <button class="boton boton-pequeno" type="button" data-abrir-form>Добавить пресет</button>
+    <a href="#catalogo" data-i18n="nav_catalog">Каталог</a>
+    <a href="#kak-primenyat" data-i18n="nav_howto">Как применить</a>
+    <label class="selector-idioma">
+      <span class="sr-only" data-i18n="language">Язык</span>
+      <select id="idioma" aria-label="Язык" data-i18n-aria="language"></select>
+    </label>
+    <button class="boton boton-pequeno" type="button" data-abrir-form data-i18n="nav_add">Добавить пресет</button>
   </nav>
 </header>
 
 <main>
   <section class="portada">
     <div class="portada-texto">
-      <p class="eyebrow">Библиотека игровых пресетов</p>
+      <p class="eyebrow" data-i18n="hero_eyebrow">Библиотека игровых пресетов</p>
       <h1><span>Game</span> Presets</h1>
-      <p class="portada-sub">Готовые конфигурации под ваш телефон: с версией эмулятора, Wine/Proton, DXVK, VKD3D, Turnip и реальными замерами FPS. Найдите стек, который уже работает на похожем устройстве.</p>
+      <p class="portada-sub" data-i18n="hero_sub">Готовые конфигурации под ваш телефон: с версией эмулятора, Wine/Proton, DXVK, VKD3D, Turnip и реальными замерами FPS. Найдите стек, который уже работает на похожем устройстве.</p>
       <div class="portada-acciones">
-        <a class="boton" href="#catalogo">Смотреть каталог</a>
-        <button class="boton boton-tenue" type="button" data-abrir-form>Опубликовать пресет</button>
+        <a class="boton" href="#catalogo" data-i18n="cta_catalog">Смотреть каталог</a>
+        <button class="boton boton-tenue" type="button" data-abrir-form data-i18n="cta_publish">Опубликовать пресет</button>
       </div>
       <dl class="contadores">
-        <div><dt>Пресеты</dt><dd data-total>—</dd></div>
-        <div><dt>Игры</dt><dd data-total-juegos>—</dd></div>
-        <div><dt>Устройства</dt><dd data-total-dispositivos>—</dd></div>
+        <div><dt data-i18n="stat_presets">Пресеты</dt><dd data-total>—</dd></div>
+        <div><dt data-i18n="stat_games">Игры</dt><dd data-total-juegos>—</dd></div>
+        <div><dt data-i18n="stat_devices">Устройства</dt><dd data-total-dispositivos>—</dd></div>
       </dl>
     </div>
     <div class="portada-arte">
-      <img src="imagenes/portada.svg" alt="Панель Game Presets с графиком FPS и компонентами эмулятора" width="900" height="700">
+      <img src="imagenes/portada.svg" alt="Панель Game Presets с графиком FPS и компонентами эмулятора" data-i18n-alt="hero_alt" width="900" height="700">
     </div>
   </section>
 
   <section class="bloque" id="catalogo">
     <div class="bloque-cabeza">
       <div>
-        <h2>Каталог</h2>
-        <p class="nota">Фильтруйте по устройству и эмулятору, ищите по версиям компонентов.</p>
+        <h2 data-i18n="catalog_title">Каталог</h2>
+        <p class="nota" data-i18n="catalog_note">Фильтруйте по устройству и эмулятору, ищите по версиям компонентов.</p>
       </div>
       <p class="nota contador-resultados" id="contador" aria-live="polite"></p>
     </div>
 
     <div class="barra-busqueda">
-      <input id="busqueda" type="search" placeholder="Игра, Wine, DXVK, Turnip, GPU…" aria-label="Поиск по каталогу" autocomplete="off">
-      <select id="dispositivo" aria-label="Фильтр по устройству"><option value="">Все устройства</option></select>
-      <select id="emulador" aria-label="Фильтр по эмулятору"><option value="">Все эмуляторы</option></select>
-      <select id="tipo" aria-label="Фильтр по типу"><option value="">Все типы</option></select>
+      <input id="busqueda" type="search" placeholder="Игра, Wine, DXVK, Turnip, GPU…" aria-label="Поиск по каталогу" data-i18n-ph="search_ph" data-i18n-aria="search_aria" autocomplete="off">
+      <select id="dispositivo" aria-label="Фильтр по устройству" data-i18n-aria="device_aria"><option value="" data-i18n="all_devices">Все устройства</option></select>
+      <select id="emulador" aria-label="Фильтр по эмулятору" data-i18n-aria="emulator_aria"><option value="" data-i18n="all_emulators">Все эмуляторы</option></select>
+      <select id="tipo" aria-label="Фильтр по типу" data-i18n-aria="type_aria"><option value="" data-i18n="all_types">Все типы</option></select>
     </div>
     <p id="fuente" class="fuente" aria-live="polite"></p>
 
     <div id="catalogo-rejilla" class="rejilla" aria-live="polite"></div>
-    <p id="vacio" class="vacio" hidden>Ничего не найдено. Измените запрос или сбросьте фильтры.</p>
+    <p id="vacio" class="vacio" data-i18n="empty" hidden>Ничего не найдено. Измените запрос или сбросьте фильтры.</p>
   </section>
 
   <section class="bloque bloque-alt" id="kak-primenyat">
     <div class="info-rejilla">
       <div class="info-tarjeta">
         <span class="info-icono" aria-hidden="true">◎</span>
-        <h3>Полный стек компонентов</h3>
-        <p>У каждого пресета указаны эмулятор и его версия, Wine/Proton, DXVK, VKD3D, Turnip, Box64 и FEXCore — видно, на чём именно всё запускалось.</p>
+        <h3 data-i18n="info1_title">Полный стек компонентов</h3>
+        <p data-i18n="info1_desc">У каждого пресета указаны эмулятор и его версия, Wine/Proton, DXVK, VKD3D, Turnip, Box64 и FEXCore — видно, на чём именно всё запускалось.</p>
       </div>
       <div class="info-tarjeta">
         <span class="info-icono" aria-hidden="true">▤</span>
-        <h3>Под ваше устройство</h3>
-        <p>Пресеты содержат SoC, GPU, версию Android и разрешение экрана. Сравните со своим телефоном, чтобы понять, чего ожидать по FPS.</p>
+        <h3 data-i18n="info2_title">Под ваше устройство</h3>
+        <p data-i18n="info2_desc">Пресеты содержат SoC, GPU, версию Android и разрешение экрана. Сравните со своим телефоном, чтобы понять, чего ожидать по FPS.</p>
       </div>
       <div class="info-tarjeta">
         <span class="info-icono" aria-hidden="true">＋</span>
-        <h3>Как применить</h3>
-        <p>Откройте пресет, скопируйте настройки или скачайте .json и импортируйте их в контейнер YurNLator/Winlator. Свои пресеты тоже можно опубликовать.</p>
+        <h3 data-i18n="info3_title">Как применить</h3>
+        <p data-i18n="info3_desc">Откройте пресет, скопируйте настройки или скачайте .json и импортируйте их в контейнер YurNLator/Winlator. Свои пресеты тоже можно опубликовать.</p>
       </div>
     </div>
     <p class="nota fuente-enlace">
-      Каталог подтягивает публичную библиотеку пресетов
+      <span data-i18n="source_before">Каталог подтягивает публичную библиотеку пресетов</span>
       <a href="https://github.com/YurNayt/YurNLator" target="_blank" rel="noopener">YurNayt/YurNLator</a>.
-      Публикация идёт через
+      <span data-i18n="source_mid">Публикация идёт через</span>
       <a href="https://github.com/YurNayt/YurNLator/actions/workflows/presets.yml" target="_blank" rel="noopener">workflow presets.yml</a>.
     </p>
   </section>
 </main>
 
 <footer class="pie">
-  <p>© <span data-anio></span> Game Presets · Пресеты и тесты игр · Обложки: Steam</p>
+  <p>© <span data-anio></span> Game Presets · <span data-i18n="footer_tail">Пресеты и тесты игр · Обложки: Steam</span></p>
 </footer>
 
 <dialog id="ficha" class="ficha">
-  <button class="cerrar" type="button" aria-label="Закрыть">✕</button>
+  <button class="cerrar" type="button" aria-label="Закрыть" data-i18n-aria="close">✕</button>
   <div id="ficha-contenido"></div>
 </dialog>
 
 <dialog id="formulario" class="modal-formulario" aria-labelledby="form-titulo">
   <form id="form-publicar" class="formulario" novalidate>
     <div class="form-cabeza">
-      <h2 id="form-titulo">Новый пресет</h2>
-      <button class="cerrar" type="button" data-cerrar-form aria-label="Закрыть">✕</button>
+      <h2 id="form-titulo" data-i18n="form_title">Новый пресет</h2>
+      <button class="cerrar" type="button" data-cerrar-form aria-label="Закрыть" data-i18n-aria="close">✕</button>
     </div>
-    <p class="nota">Пресет сохранится в этом браузере и сразу появится в каталоге.</p>
+    <p class="nota" data-i18n="form_note">Пресет сохранится в этом браузере и сразу появится в каталоге.</p>
 
     <div class="form-fila-doble">
-      <label>Игра
-        <input name="juego" required maxlength="60" placeholder="Например, Grand Theft Auto V">
+      <label><span data-i18n="f_game">Игра</span>
+        <input name="juego" required maxlength="60" placeholder="Grand Theft Auto V">
       </label>
-      <label>Жанр
-        <input name="genero" maxlength="30" list="generos" placeholder="Экшн">
+      <label><span data-i18n="f_genre">Жанр</span>
+        <input name="genero" maxlength="30" list="generos" placeholder="Action">
         <datalist id="generos"></datalist>
       </label>
     </div>
 
-    <label>Название пресета
-      <input name="titulo" required maxlength="90" placeholder="Стабильные 60 FPS в 720p">
+    <label><span data-i18n="f_title">Название пресета</span>
+      <input name="titulo" required maxlength="90" placeholder="Стабильные 60 FPS в 720p" data-i18n-ph="ph_title">
     </label>
 
     <div class="form-fila-doble">
-      <label>Тип
+      <label><span data-i18n="f_type">Тип</span>
         <select name="tipo">
-          <option>Конфигурация</option>
-          <option>Тест</option>
+          <option value="Конфигурация" data-i18n="opt_config">Конфигурация</option>
+          <option value="Тест" data-i18n="opt_test">Тест</option>
         </select>
       </label>
-      <label>Разрешение
+      <label><span data-i18n="f_resolution">Разрешение</span>
         <input name="resolucion" maxlength="30" placeholder="1280×720">
       </label>
     </div>
 
     <fieldset class="form-grupo">
-      <legend>Окружение эмулятора</legend>
+      <legend data-i18n="f_env">Окружение эмулятора</legend>
       <div class="form-fila-doble">
-        <label>Эмулятор
+        <label><span data-i18n="f_emulator">Эмулятор</span>
           <input name="emulador" maxlength="30" placeholder="YurNLator / Winlator">
         </label>
-        <label>Версия эмулятора
+        <label><span data-i18n="f_emulator_version">Версия эмулятора</span>
           <input name="emuladorVersion" maxlength="30" placeholder="1.1.3">
         </label>
       </div>
       <div class="form-fila-doble">
-        <label>Wine / Proton
+        <label><span>Wine / Proton</span>
           <input name="wine" maxlength="80" placeholder="Proton 10.0-34 arm64ec">
         </label>
-        <label>DXVK
+        <label><span>DXVK</span>
           <input name="dxvk" maxlength="60" placeholder="3.0-1-gplasync-arm64ec">
         </label>
       </div>
       <div class="form-fila-doble">
-        <label>VKD3D
+        <label><span>VKD3D</span>
           <input name="vkd3d" maxlength="60" placeholder="3.0b-2763dd2">
         </label>
-        <label>Turnip / драйвер
+        <label><span data-i18n="f_turnip">Turnip / драйвер</span>
           <input name="turnip" maxlength="80" placeholder="Turnip 27.0.0 (Vulkan 1.4)">
         </label>
       </div>
       <div class="form-fila-doble">
-        <label>Box64
+        <label><span>Box64</span>
           <input name="box64" maxlength="30" placeholder="0.4.2">
         </label>
-        <label>FEXCore
+        <label><span>FEXCore</span>
           <input name="fexcore" maxlength="40" placeholder="FEXCore-2611">
         </label>
       </div>
     </fieldset>
 
     <fieldset class="form-grupo">
-      <legend>Устройство</legend>
+      <legend data-i18n="f_device">Устройство</legend>
       <div class="form-fila-doble">
-        <label>SoC
+        <label><span>SoC</span>
           <input name="soc" maxlength="50" placeholder="SM8750 (Snapdragon 8 Elite)">
         </label>
-        <label>GPU
+        <label><span>GPU</span>
           <input name="gpu" maxlength="50" placeholder="Adreno 830">
         </label>
       </div>
       <div class="form-fila-doble">
-        <label>Модель / ОЗУ
+        <label><span data-i18n="f_model">Модель / ОЗУ</span>
           <input name="hardware" maxlength="80" placeholder="vivo I2401 · 16 ГБ">
         </label>
-        <label>Android
+        <label><span>Android</span>
           <input name="android" type="number" min="8" max="99" inputmode="numeric" placeholder="36">
         </label>
       </div>
     </fieldset>
 
     <div class="form-fila-doble">
-      <label>Пресет
-        <input name="preset" maxlength="20" placeholder="Средние">
+      <label><span data-i18n="f_preset">Пресет</span>
+        <input name="preset" maxlength="20" placeholder="Medium">
       </label>
-      <label>Средний FPS
+      <label><span data-i18n="f_fps">Средний FPS</span>
         <input name="fps" type="number" min="0" max="2000" inputmode="numeric" placeholder="60">
       </label>
     </div>
 
-    <label>Короткое описание
+    <label><span data-i18n="f_desc">Короткое описание</span>
       <textarea name="descripcion" required maxlength="240" rows="2" placeholder="Кому подойдёт и на каком устройстве проверялся."></textarea>
     </label>
 
-    <label>Настройки — по одной в строке, формат «Ключ: значение»
-      <textarea name="ajustes" rows="5" placeholder="Бэкенд CPU: FEXCore&#10;Тени: Низкие&#10;Frame Generation: Выкл."></textarea>
+    <label><span data-i18n="f_settings">Настройки — по одной в строке, формат «Ключ: значение»</span>
+      <textarea name="ajustes" rows="5" placeholder="CPU backend: FEXCore&#10;Shadows: Low&#10;Frame Generation: Off"></textarea>
     </label>
 
     <p class="form-error" id="form-error" role="alert" hidden></p>
 
     <div class="form-acciones">
-      <button class="boton" type="submit">Опубликовать</button>
-      <button class="boton boton-tenue" type="button" data-cerrar-form>Отмена</button>
+      <button class="boton" type="submit" data-i18n="publish">Опубликовать</button>
+      <button class="boton boton-tenue" type="button" data-cerrar-form data-i18n="cancel">Отмена</button>
     </div>
   </form>
 </dialog>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<script src="js/i18n.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

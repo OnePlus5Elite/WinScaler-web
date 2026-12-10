@@ -7,6 +7,22 @@ const YURN_INDEX = 'https://raw.githubusercontent.com/YurNayt/YurNLator/presets/
 const YURN_DETAIL = id => `https://raw.githubusercontent.com/YurNayt/YurNLator/presets/p/${encodeURIComponent(id)}.json`;
 const YURN_ISSUE = n => `https://github.com/YurNayt/YurNLator/issues/${n}`;
 
+function tr(clave, vars) {
+  return (window.GPi18n && window.GPi18n.t) ? window.GPi18n.t(clave, vars) : clave;
+}
+
+let catalogoListo = false;
+
+window.onIdiomaCambia = () => {
+  if (!catalogoListo) return;
+  actualizarFuente();
+  inicializarFiltros();
+  pintar();
+  actualizarContadores();
+  const dialogo = document.getElementById('ficha');
+  if (fichaActual && dialogo && dialogo.open) renderFicha(fichaActual);
+};
+
 const STEAM_APP = {
   'grand theft auto v': '271590',
   'grand theft auto 5': '271590',
@@ -97,7 +113,7 @@ async function initCatalogo() {
 
   if (!items.length) {
     vacio.hidden = false;
-    vacio.textContent = 'Не удалось загрузить каталог. Проверьте подключение или откройте страницу через «Просмотр» в Hefesto.';
+    vacio.textContent = tr('load_error');
     return;
   }
 
@@ -105,6 +121,7 @@ async function initCatalogo() {
   pintar();
   actualizarContadores();
   initFormulario();
+  catalogoListo = true;
 
   if (fuente === 'yurnlator') enriquecerEnSegundoPlano();
 }
@@ -156,9 +173,9 @@ function fromLive(e) {
     source: 'yurnlator',
     local: false,
     stackReady: false,
-    juego: e.game || 'Без названия',
+    juego: e.game || tr('no_name'),
     exe: e.exe || '',
-    titulo: e.title || e.game || 'Пресет',
+    titulo: e.title || e.game || tr('preset_word'),
     tipo: 'Конфигурация',
     genero: '',
     imagen: '',
@@ -338,23 +355,27 @@ function inicializarFiltros() {
   const tipo = document.getElementById('tipo');
   const datalist = document.getElementById('generos');
 
-  const dispVals = [...new Set(items.map(claveDispositivo))].filter(Boolean).sort((a, b) => a.localeCompare(b, 'ru'));
-  const emuVals = [...new Set(items.map(claveEmulador))].filter(Boolean).sort((a, b) => a.localeCompare(b, 'ru'));
+  const loc = window.GPi18n ? window.GPi18n.locale() : 'ru';
+  const dispVals = [...new Set(items.map(claveDispositivo))].filter(Boolean).sort((a, b) => a.localeCompare(b, loc));
+  const emuVals = [...new Set(items.map(claveEmulador))].filter(Boolean).sort((a, b) => a.localeCompare(b, loc));
   const tipos = [...new Set(items.map(p => p.tipo).filter(Boolean))];
   const orden = ['Конфигурация', 'Тест'];
   tipos.sort((a, b) => orden.indexOf(a) - orden.indexOf(b));
 
   const actual = { d: disp.value, e: emu.value, t: tipo.value };
-  reemplazarOpciones(disp, dispVals);
-  reemplazarOpciones(emu, emuVals);
-  reemplazarOpciones(tipo, tipos);
+  const etiquetaDisp = v => v === 'Не указано' ? tr('not_specified') : v;
+  const etiquetaEmu = v => v === 'Не указан' ? tr('not_listed') : v;
+  const etiquetaTipo = v => v === 'Конфигурация' ? tr('opt_config') : v === 'Тест' ? tr('opt_test') : v;
+  reemplazarOpciones(disp, dispVals, etiquetaDisp);
+  reemplazarOpciones(emu, emuVals, etiquetaEmu);
+  reemplazarOpciones(tipo, tipos, etiquetaTipo);
   if ([...disp.options].some(o => o.value === actual.d)) disp.value = actual.d;
   if ([...emu.options].some(o => o.value === actual.e)) emu.value = actual.e;
   if ([...tipo.options].some(o => o.value === actual.t)) tipo.value = actual.t;
 
   if (datalist) {
     datalist.innerHTML = '';
-    [...new Set(items.map(p => p.genero).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ru'))
+    [...new Set(items.map(p => p.genero).filter(Boolean))].sort((a, b) => a.localeCompare(b, loc))
       .forEach(g => { const o = document.createElement('option'); o.value = g; datalist.appendChild(o); });
   }
 
@@ -368,10 +389,11 @@ function inicializarFiltros() {
   }
 }
 
-function reemplazarOpciones(select, valores) {
+function reemplazarOpciones(select, valores, etiqueta) {
   select.querySelectorAll('option:not(:first-child)').forEach(o => o.remove());
   valores.forEach(v => {
-    const o = document.createElement('option'); o.value = v; o.textContent = v; select.appendChild(o);
+    const o = document.createElement('option'); o.value = v;
+    o.textContent = etiqueta ? etiqueta(v) : v; select.appendChild(o);
   });
 }
 
@@ -411,7 +433,7 @@ function pintar() {
   cont.innerHTML = '';
   lista.forEach(p => cont.appendChild(crearTarjeta(p)));
   vacio.hidden = lista.length > 0;
-  if (contador) contador.textContent = `Показано ${lista.length} из ${items.length}`;
+  if (contador) contador.textContent = tr('count_shown', { shown: lista.length, total: items.length });
 }
 
 function crearTarjeta(p) {
@@ -428,7 +450,7 @@ function crearTarjeta(p) {
 
   const emu = document.createElement('span');
   emu.className = 'emu-badge';
-  emu.textContent = [p.emulador, p.emuladorVersion].filter(Boolean).join(' ') || 'Эмулятор';
+  emu.textContent = [p.emulador, p.emuladorVersion].filter(Boolean).join(' ') || tr('emulator');
   emu.title = emu.textContent;
   arte.appendChild(emu);
 
@@ -460,7 +482,7 @@ function crearTarjeta(p) {
   const etiquetas = [];
   if (p.hardware) etiquetas.push(p.hardware);
   if (p.gpu) etiquetas.push(p.gpu);
-  if (p.tipo === 'Тест') etiquetas.push('Тест');
+  if (p.tipo === 'Тест') etiquetas.push(tr('opt_test'));
   (p.etiquetas || []).forEach(t => { if (etiquetas.length < 4 && !etiquetas.includes(t)) etiquetas.push(t); });
   if (etiquetas.length) {
     const cont = document.createElement('div');
@@ -488,7 +510,7 @@ function crearStack(p) {
   if (!p.stackReady) {
     const s = document.createElement('span');
     s.className = 'stack-load';
-    s.textContent = 'Загрузка стека…';
+    s.textContent = tr('loading_stack');
     cont.appendChild(s);
     return cont;
   }
@@ -513,7 +535,7 @@ function crearStack(p) {
   if (!cont.childElementCount) {
     const s = document.createElement('span');
     s.className = 'stack-load';
-    s.textContent = p.stackError ? 'Стек недоступен' : 'Стек не указан';
+    s.textContent = p.stackError ? tr('stack_unavailable') : tr('stack_unspecified');
     cont.appendChild(s);
   }
   return cont;
@@ -531,7 +553,7 @@ function crearImagen(p) {
   if (!pasos.length) return crearPlaceholder(p);
 
   const img = document.createElement('img');
-  img.alt = `Обложка: ${p.juego}`;
+  img.alt = tr('image_alt', { game: p.juego });
   img.loading = 'lazy';
   img.decoding = 'async';
   img.referrerPolicy = 'no-referrer';
@@ -551,7 +573,7 @@ function crearPlaceholder(p) {
   ph.className = 'sin-imagen';
   ph.textContent = iniciales(p.juego);
   ph.setAttribute('role', 'img');
-  ph.setAttribute('aria-label', `Обложка: ${p.juego}`);
+  ph.setAttribute('aria-label', tr('image_alt', { game: p.juego }));
   const [a, b] = colorDe(p.genero || p.gpu || p.juego || '');
   ph.style.background = `linear-gradient(135deg, ${a}, ${b})`;
   return ph;
@@ -585,7 +607,7 @@ function renderFicha(p) {
   arte.appendChild(crearImagen(p));
   const emu = document.createElement('span');
   emu.className = 'emu-badge';
-  emu.textContent = [p.emulador, p.emuladorVersion].filter(Boolean).join(' ') || 'Эмулятор';
+  emu.textContent = [p.emulador, p.emuladorVersion].filter(Boolean).join(' ') || tr('emulator');
   arte.appendChild(emu);
 
   const cuerpo = document.createElement('div');
@@ -605,9 +627,9 @@ function renderFicha(p) {
   cuerpo.append(juego, titulo, desc);
 
   const stats = [];
-  if (p.fps !== null && p.fps !== undefined && p.fps !== '') stats.push([String(p.fps), 'Средний FPS']);
+  if (p.fps !== null && p.fps !== undefined && p.fps !== '') stats.push([String(p.fps), tr('stat_fps_avg')]);
   if (p.fps_min !== null && p.fps_min !== undefined && p.fps_min !== '') stats.push([String(p.fps_min), '1% low']);
-  if (p.resolucion) stats.push([p.resolucion, 'Разрешение']);
+  if (p.resolucion) stats.push([p.resolucion, tr('stat_resolution')]);
   if (p.android) stats.push([String(p.android), 'Android']);
   if (p.source === 'yurnlator' && p.likes) stats.push([String(p.likes), '👍']);
 
@@ -627,31 +649,31 @@ function renderFicha(p) {
 
   // Окружение эмулятора
   const hEnv = document.createElement('h3');
-  hEnv.textContent = 'Окружение эмулятора';
+  hEnv.textContent = tr('env_title');
   const ulEnv = document.createElement('ul');
   ulEnv.className = 'ajustes entorno';
-  filaEnv(ulEnv, 'Эмулятор', [p.emulador, p.emuladorVersion].filter(Boolean).join(' '));
+  filaEnv(ulEnv, tr('lab_emulator'), [p.emulador, p.emuladorVersion].filter(Boolean).join(' '));
   filaEnv(ulEnv, 'Wine / Proton', p.wine);
   filaEnv(ulEnv, 'DXVK', p.dxvk);
   filaEnv(ulEnv, 'VKD3D', p.vkd3d);
-  filaEnv(ulEnv, 'Turnip / драйвер', p.turnip);
+  filaEnv(ulEnv, tr('lab_turnip'), p.turnip);
   filaEnv(ulEnv, 'Box64', p.box64);
   filaEnv(ulEnv, 'FEXCore', p.fexcore);
   filaEnv(ulEnv, 'SoC', p.soc);
   filaEnv(ulEnv, 'GPU', p.gpu);
-  filaEnv(ulEnv, 'Устройство', p.hardware);
+  filaEnv(ulEnv, tr('lab_device'), p.hardware);
   filaEnv(ulEnv, 'Android', p.android ? String(p.android) : '');
 
   if (p.source === 'yurnlator' && !p.stackReady) {
     const li = document.createElement('li');
     li.className = 'stack-load';
-    li.textContent = 'Загрузка стека компонентов…';
+    li.textContent = tr('loading_stack_components');
     ulEnv.appendChild(li);
     cargarDetalle(p).catch(() => marcarSinDetalle(p));
   } else if (p.source === 'yurnlator' && p.stackError) {
     const li = document.createElement('li');
     li.className = 'stack-load';
-    li.textContent = 'Не удалось загрузить стек компонентов';
+    li.textContent = tr('failed_stack');
     ulEnv.appendChild(li);
   }
 
@@ -659,7 +681,7 @@ function renderFicha(p) {
 
   const ajustes = p.ajustes && typeof p.ajustes === 'object' ? Object.entries(p.ajustes) : [];
   if (ajustes.length) {
-    const h = document.createElement('h3'); h.textContent = 'Настройки';
+    const h = document.createElement('h3'); h.textContent = tr('settings_title');
     const ul = document.createElement('ul'); ul.className = 'ajustes';
     ajustes.forEach(([k, v]) => {
       const li = document.createElement('li');
@@ -675,7 +697,7 @@ function renderFicha(p) {
     const det = document.createElement('details');
     det.className = 'params';
     const sum = document.createElement('summary');
-    sum.textContent = 'Все параметры пресета (' + Object.keys(p.settingsRaw).length + ')';
+    sum.textContent = tr('all_params', { n: Object.keys(p.settingsRaw).length });
     det.appendChild(sum);
     const ul = document.createElement('ul'); ul.className = 'ajustes';
     Object.entries(p.settingsRaw).forEach(([k, v]) => {
@@ -690,7 +712,7 @@ function renderFicha(p) {
   }
 
   if (p.notas && p.notas !== p.descripcion) {
-    const h = document.createElement('h3'); h.textContent = 'Заметки';
+    const h = document.createElement('h3'); h.textContent = tr('notes_title');
     const nt = document.createElement('p'); nt.className = 'ficha-notas'; nt.textContent = p.notas;
     cuerpo.append(h, nt);
   }
@@ -699,12 +721,12 @@ function renderFicha(p) {
   acciones.className = 'ficha-acciones';
 
   const copiar = document.createElement('button');
-  copiar.type = 'button'; copiar.className = 'boton boton-pequeno'; copiar.textContent = 'Скопировать настройки';
+  copiar.type = 'button'; copiar.className = 'boton boton-pequeno'; copiar.textContent = tr('copy_settings');
   copiar.addEventListener('click', () => copiarAjustes(p));
   acciones.appendChild(copiar);
 
   const descargar = document.createElement('button');
-  descargar.type = 'button'; descargar.className = 'boton boton-tenue boton-pequeno'; descargar.textContent = 'Скачать .json';
+  descargar.type = 'button'; descargar.className = 'boton boton-tenue boton-pequeno'; descargar.textContent = tr('download_json');
   descargar.addEventListener('click', () => descargarJson(p));
   acciones.appendChild(descargar);
 
@@ -713,13 +735,13 @@ function renderFicha(p) {
     enlace.className = 'boton boton-tenue boton-pequeno';
     enlace.href = YURN_ISSUE(p.issue);
     enlace.target = '_blank'; enlace.rel = 'noopener';
-    enlace.textContent = 'Страница на GitHub';
+    enlace.textContent = tr('github_page');
     acciones.appendChild(enlace);
   }
 
   if (p.local) {
     const borrar = document.createElement('button');
-    borrar.type = 'button'; borrar.className = 'boton boton-peligro boton-pequeno'; borrar.textContent = 'Удалить';
+    borrar.type = 'button'; borrar.className = 'boton boton-peligro boton-pequeno'; borrar.textContent = tr('delete');
     borrar.addEventListener('click', () => eliminarLocal(p, document.getElementById('ficha')));
     acciones.appendChild(borrar);
   }
@@ -729,10 +751,14 @@ function renderFicha(p) {
   const autor = document.createElement('p');
   autor.className = 'ficha-autor';
   const partes = [];
-  if (p.autor) partes.push(`Добавил: ${p.autor}`);
+  if (p.local) partes.push(tr('added_by', { author: tr('autor_you') }));
+  else if (p.autor) partes.push(tr('added_by', { author: p.autor }));
   if (p.fecha) {
     const d = new Date(p.fecha + (p.fecha.length === 10 ? 'T00:00:00' : ''));
-    if (!isNaN(d)) partes.push(d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }));
+    if (!isNaN(d)) {
+      const loc = window.GPi18n ? window.GPi18n.locale() : 'ru-RU';
+      partes.push(d.toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' }));
+    }
   }
   if (p.source === 'yurnlator' && p.issue) partes.push(`ID: ${p.id}`);
   autor.textContent = partes.join(' · ');
@@ -753,18 +779,18 @@ function filaEnv(cont, label, value) {
 function textoAjustes(p) {
   const lineas = [`${p.juego} — ${p.titulo}`, ''];
   const env = [
-    ['Эмулятор', [p.emulador, p.emuladorVersion].filter(Boolean).join(' ')],
+    [tr('lab_emulator'), [p.emulador, p.emuladorVersion].filter(Boolean).join(' ')],
     ['Wine / Proton', p.wine], ['DXVK', p.dxvk], ['VKD3D', p.vkd3d],
-    ['Turnip / драйвер', p.turnip], ['Box64', p.box64], ['FEXCore', p.fexcore],
-    ['SoC', p.soc], ['GPU', p.gpu], ['Устройство', p.hardware],
+    [tr('lab_turnip'), p.turnip], ['Box64', p.box64], ['FEXCore', p.fexcore],
+    ['SoC', p.soc], ['GPU', p.gpu], [tr('lab_device'), p.hardware],
     ['Android', p.android ? String(p.android) : ''],
-    ['Разрешение', p.resolucion],
-    ['Средний FPS', (p.fps !== null && p.fps !== undefined && p.fps !== '') ? String(p.fps) : '']
+    [tr('stat_resolution'), p.resolucion],
+    [tr('stat_fps_avg'), (p.fps !== null && p.fps !== undefined && p.fps !== '') ? String(p.fps) : '']
   ];
   env.forEach(([k, v]) => { if (v) lineas.push(`${k}: ${v}`); });
   const ajustes = p.ajustes && typeof p.ajustes === 'object' ? Object.entries(p.ajustes) : [];
   if (ajustes.length) {
-    lineas.push('', 'Настройки:');
+    lineas.push('', tr('settings_title') + ':');
     ajustes.forEach(([k, v]) => lineas.push(`  ${k}: ${v}`));
   }
   return lineas.join('\n');
@@ -781,9 +807,9 @@ async function copiarAjustes(p) {
       document.body.appendChild(ta); ta.select();
       document.execCommand('copy'); ta.remove();
     }
-    mostrarToast('Настройки скопированы');
+    mostrarToast(tr('toast_copied'));
   } catch {
-    mostrarToast('Не удалось скопировать');
+    mostrarToast(tr('toast_copy_fail'));
   }
 }
 
@@ -805,9 +831,9 @@ async function descargarJson(p) {
       nombre = `${slug(p.juego)}-${slug(p.titulo)}.json`;
     }
     guardarArchivo(JSON.stringify(datos, null, 2), nombre);
-    mostrarToast('Файл сохранён');
+    mostrarToast(tr('toast_saved'));
   } catch {
-    mostrarToast('Не удалось скачать');
+    mostrarToast(tr('toast_download_fail'));
   }
 }
 
@@ -826,7 +852,7 @@ function slug(texto) {
 }
 
 function eliminarLocal(p, dialogo) {
-  if (!window.confirm('Удалить этот пресет из браузера?')) return;
+  if (!window.confirm(tr('confirm_delete'))) return;
   locales = locales.filter(x => x.id !== p.id);
   items = items.filter(x => x.id !== p.id);
   guardarLocales();
@@ -835,7 +861,7 @@ function eliminarLocal(p, dialogo) {
   inicializarFiltros();
   pintar();
   actualizarContadores();
-  mostrarToast('Пресет удалён');
+  mostrarToast(tr('toast_deleted'));
 }
 
 function mostrarToast(texto) {
@@ -866,7 +892,7 @@ function initFormulario() {
     const descripcion = campo('descripcion');
 
     if (!juego || !titulo || !descripcion) {
-      error.textContent = 'Заполните игру, название и короткое описание.';
+      error.textContent = tr('form_error');
       error.hidden = false;
       (!juego ? form.elements['juego'] : !titulo ? form.elements['titulo'] : form.elements['descripcion']).focus();
       return;
@@ -925,7 +951,7 @@ function initFormulario() {
       etiquetas: [resolucion, preset, soc].filter(Boolean),
       ajustes,
       settingsRaw: {},
-      autor: 'Вы',
+      autor: '',
       fecha: new Date().toISOString().slice(0, 10),
       likes: 0,
       comments: 0,
@@ -939,7 +965,7 @@ function initFormulario() {
     inicializarFiltros();
     pintar();
     actualizarContadores();
-    mostrarToast('Пресет опубликован');
+    mostrarToast(tr('toast_published'));
     abrirFicha(item);
   });
 }
@@ -987,11 +1013,7 @@ function initDialogos() {
 function actualizarFuente() {
   const el = document.getElementById('fuente');
   if (!el) return;
-  if (fuente === 'yurnlator') {
-    el.textContent = 'Источник: публичная библиотека YurNLator · пресеты обновляются автоматически';
-  } else {
-    el.textContent = 'Источник: локальные демо-данные (публичная библиотека сейчас недоступна)';
-  }
+  el.textContent = fuente === 'yurnlator' ? tr('source_live') : tr('source_bundled');
 }
 
 function actualizarContadores() {

@@ -17,3 +17,7 @@
 - 2026-12-10 — Tarjetas y ficha usan aspect-ratio `616/353` para mostrar completa la cápsula de Steam.
 - 2026-12-10 — Publicado en GitHub Pages: repo `OnePlus5Elite/WinScaler-web` (remoto `origin`), rama `main`, raíz `/`. URL: https://oneplus5elite.github.io/WinScaler-web/
 - 2026-12-10 — Decisión del usuario: el sitio se llama «Game Presets» (title, marca, hero, pie). Repo y carpeta siguen como `WinScaler-web`.
+- 2026-12-10 — Rediseño visual estilo iOS (iPhone 17 / iOS 27) en `css/estilos.css`: tema claro por defecto y oscuro con `prefers-color-scheme`, cristal con `backdrop-filter`, radios grandes, fuente SF y azul del sistema (`#007aff`/`#0a84ff`). `theme-color` en el `<head>`.
+- 2026-12-10 — Localización en `js/i18n.js` (cargado antes de `js/app.js`): 22 idiomas, por defecto `ru`, elección guardada en `localStorage` (`gamepresets:idioma`), `<select id="idioma">` en la cabecera. Textos estáticos vía `data-i18n`, `data-i18n-ph`, `data-i18n-aria`, `data-i18n-alt`. `js/app.js` usa `tr()`/`window.GPi18n.t` y re-renderiza con `window.onIdiomaCambia`.
+- 2026-12-10 — Las `value` de tipo siguen siendo «Конфигурация»/«Тест» (solo se traduce la etiqueta visible). `load_error` solo está en `en`/`ru`; el resto cae al inglés por el fallback de `t()`.
+- 2026-12-10 — Prueba de localización/catálogo con happy-dom en `/tmp/testdom2/test_web.mjs` (RU/EN, modo live y fallback); comprobar claves con `/tmp/check_i18n.mjs`.
