@@ -136,6 +136,7 @@ async function initCatalogo() {
 
   items = [...base, ...locales];
   actualizarFuente();
+  initFormulario();
 
   if (!items.length) {
     vacio.hidden = false;
@@ -380,7 +381,7 @@ function inicializarFiltros() {
   const loc = window.GPi18n ? window.GPi18n.locale() : 'ru';
   const dispVals = [...new Set(items.map(claveDispositivo))].filter(Boolean).sort((a, b) => a.localeCompare(b, loc));
   const emuVals = [...new Set(items.map(claveEmulador))].filter(Boolean).sort((a, b) => a.localeCompare(b, loc));
-  const tipos = [...new Set(items.map(p => p.tipo).filter(Boolean))];
+  const tipos = [...new Set([...items.map(p => p.tipo).filter(Boolean), 'Конфигурация', 'Тест'])];
   const orden = ['Конфигурация', 'Тест'];
   tipos.sort((a, b) => orden.indexOf(a) - orden.indexOf(b));
 
@@ -394,6 +395,7 @@ function inicializarFiltros() {
   if ([...disp.options].some(o => o.value === actual.d)) disp.value = actual.d;
   if ([...emu.options].some(o => o.value === actual.e)) emu.value = actual.e;
   if ([...tipo.options].some(o => o.value === actual.t)) tipo.value = actual.t;
+  pintarTipoTags();
 
   if (datalist) {
     datalist.innerHTML = '';
@@ -416,6 +418,27 @@ function reemplazarOpciones(select, valores, etiqueta) {
   valores.forEach(v => {
     const o = document.createElement('option'); o.value = v;
     o.textContent = etiqueta ? etiqueta(v) : v; select.appendChild(o);
+  });
+}
+
+function pintarTipoTags() {
+  const select = document.getElementById('tipo');
+  const cont = document.getElementById('tipo-tags');
+  if (!select || !cont) return;
+  cont.innerHTML = '';
+  [...select.options].forEach(o => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tag-tipo' + (o.value === select.value ? ' activo' : '');
+    b.dataset.valor = o.value;
+    b.textContent = o.value === 'Тест' ? tr('tests_tag') : o.textContent;
+    b.setAttribute('aria-pressed', String(o.value === select.value));
+    b.addEventListener('click', () => {
+      select.value = o.value;
+      pintarTipoTags();
+      pintar();
+    });
+    cont.appendChild(b);
   });
 }
 
@@ -504,7 +527,7 @@ function crearTarjeta(p) {
   const etiquetas = [];
   if (p.hardware) etiquetas.push(p.hardware);
   if (p.gpu) etiquetas.push(p.gpu);
-  if (p.tipo === 'Тест') etiquetas.push(tr('opt_test'));
+  if (p.tipo === 'Тест') etiquetas.push(tr('tests_tag'));
   (p.etiquetas || []).forEach(t => { if (etiquetas.length < 4 && !etiquetas.includes(t)) etiquetas.push(t); });
   if (etiquetas.length) {
     const cont = document.createElement('div');
@@ -895,14 +918,137 @@ function mostrarToast(texto) {
   mostrarToast._t = setTimeout(() => toast.classList.remove('visible'), 2400);
 }
 
+/* ---------- Публикация своего пресета ---------- */
+
+function initFormulario() {
+  const dialogo = document.getElementById('formulario');
+  const form = document.getElementById('form-publicar');
+  const error = document.getElementById('form-error');
+  if (!dialogo || !form || !error) return;
+
+  form.addEventListener('submit', ev => {
+    ev.preventDefault();
+    error.hidden = true;
+
+    const datos = new FormData(form);
+    const campo = n => (datos.get(n) || '').toString().trim();
+
+    const juego = campo('juego');
+    const titulo = campo('titulo');
+    const descripcion = campo('descripcion');
+
+    if (!juego || !titulo || !descripcion) {
+      error.textContent = tr('form_error');
+      error.hidden = false;
+      (!juego ? form.elements['juego'] : !titulo ? form.elements['titulo'] : form.elements['descripcion']).focus();
+      return;
+    }
+
+    const ajustes = {};
+    campo('ajustes').split('\n').forEach(linea => {
+      const t = linea.trim();
+      if (!t) return;
+      const i = t.indexOf(':');
+      if (i > 0) {
+        const k = t.slice(0, i).trim();
+        const v = t.slice(i + 1).trim();
+        if (k && v) ajustes[k] = v;
+      } else {
+        ajustes[t] = '—';
+      }
+    });
+
+    const fpsCrudo = campo('fps');
+    const androidCrudo = campo('android');
+    const resolucion = campo('resolucion');
+    const preset = campo('preset');
+    const emulador = campo('emulador') || 'YurNLator';
+    const soc = campo('soc');
+    const gpu = campo('gpu');
+
+    const item = {
+      id: 'local-' + Date.now(),
+      source: 'mine',
+      local: true,
+      stackReady: true,
+      juego,
+      titulo,
+      tipo: campo('tipo') || 'Конфигурация',
+      genero: campo('genero') || 'Без жанра',
+      imagen: '',
+      descripcion,
+      notas: '',
+      fps: fpsCrudo === '' ? null : Number(fpsCrudo),
+      fps_min: null,
+      emulador,
+      emuladorVersion: campo('emuladorVersion'),
+      wine: campo('wine'),
+      dxvk: campo('dxvk'),
+      vkd3d: campo('vkd3d'),
+      turnip: campo('turnip'),
+      box64: campo('box64'),
+      fexcore: campo('fexcore'),
+      android: androidCrudo === '' ? 0 : Number(androidCrudo),
+      soc,
+      gpu,
+      hardware: campo('hardware'),
+      resolucion,
+      preset,
+      etiquetas: [resolucion, preset, soc].filter(Boolean),
+      ajustes,
+      settingsRaw: {},
+      autor: '',
+      fecha: new Date().toISOString().slice(0, 10),
+      likes: 0,
+      comments: 0,
+      issue: null
+    };
+
+    locales.push(item);
+    items.push(item);
+    guardarLocales();
+    dialogo.close();
+    inicializarFiltros();
+    pintar();
+    actualizarContadores();
+    mostrarToast(tr('toast_test_saved'));
+    abrirFicha(item);
+  });
+}
+
+/* ---------- Служебное ---------- */
+
 /* ---------- Служебное ---------- */
 
 function initDialogos() {
   const ficha = document.getElementById('ficha');
+  const form = document.getElementById('formulario');
   const cerrarFicha = ficha && ficha.querySelector('.cerrar');
   if (cerrarFicha) cerrarFicha.addEventListener('click', () => ficha.close());
 
-  if (ficha) ficha.addEventListener('click', ev => { if (ev.target === ficha) ficha.close(); });
+  [ficha, form].forEach(d => {
+    if (!d) return;
+    d.addEventListener('click', ev => { if (ev.target === d) d.close(); });
+  });
+
+  document.querySelectorAll('[data-abrir-form]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (!form) return;
+      const error = document.getElementById('form-error');
+      if (error) error.hidden = true;
+      const f = form.querySelector('form');
+      if (f) f.reset();
+      const tipo = form.querySelector('[name="tipo"]');
+      if (tipo) tipo.value = 'Тест';
+      form.showModal();
+      const primero = document.querySelector('#form-publicar [name="juego"]');
+      if (primero) setTimeout(() => primero.focus(), 40);
+    });
+  });
+
+  document.querySelectorAll('[data-cerrar-form]').forEach(btn => {
+    btn.addEventListener('click', () => { if (form) form.close(); });
+  });
 }
 
 function actualizarFuente() {

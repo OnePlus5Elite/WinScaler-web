@@ -181,6 +181,16 @@ h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
 .filtros select:focus {
   outline: none; border-color: var(--acento); box-shadow: 0 0 0 4px var(--acento-suave);
 }
+.filtros-tipo { display: flex; gap: 8px; flex: 0 0 auto; }
+.tag-tipo {
+  flex: 0 0 auto; min-height: 44px; padding: 0 16px; font: inherit; font-size: .9rem; font-weight: 600;
+  color: var(--texto); background-color: var(--fondo-2);
+  border: 1px solid var(--borde); border-radius: 999px; cursor: pointer;
+  box-shadow: var(--sombra); white-space: nowrap;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.tag-tipo.activo { background: var(--acento); color: #fff; border-color: transparent; }
+.tag-tipo:focus-visible { outline: none; border-color: var(--acento); box-shadow: 0 0 0 4px var(--acento-suave); }
 
 /* ---------- Каталог ---------- */
 .rejilla { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
@@ -306,6 +316,35 @@ h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
 .ficha-acciones .boton { width: 100%; }
 .ficha-autor { color: var(--suave); font-size: .8rem; margin: 16px 0 0; overflow-wrap: anywhere; }
 
+/* ---------- Форма теста ---------- */
+.modal-formulario {
+  padding: 0; width: min(560px, 94vw);
+  border: 1px solid var(--borde); border-radius: 26px;
+  background: var(--tarjeta-solida); color: var(--texto); box-shadow: var(--sombra-fuerte); overflow: hidden;
+}
+.modal-formulario::backdrop { background: rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.formulario { display: grid; gap: 14px; padding: 22px 18px; max-height: 90vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.form-cabeza {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  position: sticky; top: -22px; margin: -22px -18px 2px; padding: 18px 18px 12px;
+  background: var(--tarjeta-solida); border-bottom: 1px solid var(--borde); z-index: 2;
+}
+.form-cabeza h2 { font-size: 1.25rem; margin: 0; }
+.formulario .nota { margin: -4px 0 4px; }
+.form-fila-doble { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.formulario label { display: grid; gap: 6px; font-size: .86rem; font-weight: 600; color: var(--texto); }
+.formulario input, .formulario select, .formulario textarea {
+  width: 100%; min-height: 48px; font: inherit; font-size: 16px; font-weight: 400; color: var(--texto);
+  background: var(--fondo); border: 1px solid var(--borde); border-radius: var(--radio-chico);
+  padding: 11px 12px; transition: border-color .15s ease, box-shadow .15s ease;
+}
+.formulario textarea { resize: vertical; min-height: 64px; }
+.formulario input:focus, .formulario select:focus, .formulario textarea:focus {
+  outline: none; border-color: var(--acento); box-shadow: 0 0 0 4px var(--acento-suave);
+}
+.form-error { color: var(--peligro); font-size: .88rem; margin: 0; }
+.form-acciones { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 4px; }
+
 /* ---------- Всплывающее уведомление ---------- */
 .toast {
   position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom)); z-index: 60;
@@ -318,7 +357,13 @@ h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
 }
 .toast.visible { opacity: 1; transform: translate(-50%, 0); }
 
-/* ---------- Все параметры ---------- */
+/* ---------- Группы формы и «все параметры» ---------- */
+.form-grupo {
+  border: 1px solid var(--borde); border-radius: var(--radio-chico);
+  padding: 12px 14px 14px; margin: 0; display: grid; gap: 12px;
+}
+.form-grupo legend { padding: 0 6px; font-size: .8rem; font-weight: 700; color: var(--acento); text-transform: uppercase; letter-spacing: .06em; }
+
 .params { margin-top: 16px; border: 1px solid var(--borde); border-radius: var(--radio-chico); overflow: hidden; }
 .params summary { cursor: pointer; padding: 10px 12px; font-weight: 600; font-size: .9rem; background: var(--fondo); }
 .params .ajustes { padding: 10px; }
@@ -348,12 +393,13 @@ h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
 }
 
 @media (max-width: 600px) {
-  .ficha {
+  .ficha, .modal-formulario {
     position: fixed; inset: auto 0 0 0; margin: 0;
     width: 100%; max-width: none; max-height: 94vh;
     border-radius: 24px 24px 0 0;
   }
   #ficha-contenido { max-height: 94vh; padding-bottom: env(safe-area-inset-bottom); }
+  .formulario { max-height: 94vh; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
   .ficha-arte { aspect-ratio: 16 / 9; }
 }
 
@@ -363,6 +409,7 @@ h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
   .info-rejilla { grid-template-columns: repeat(2, 1fr); }
   .ficha-acciones { grid-template-columns: 1fr 1fr; }
   .form-acciones { grid-template-columns: 1fr 1fr; }
+  .form-fila-doble { grid-template-columns: 1fr 1fr; }
   .portada-acciones { grid-template-columns: auto auto auto; justify-content: start; }
   .portada-acciones .boton { padding: 12px 20px; font-size: .95rem; }
   .portada-acciones .boton:nth-child(3) { grid-column: auto; }

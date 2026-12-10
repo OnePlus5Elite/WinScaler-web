@@ -8,7 +8,7 @@
 <meta name="description" content="Game Presets — готовые конфигурации для эмуляторов игр с версиями Wine/Proton, DXVK, VKD3D, Turnip, Box64 и FEXCore, обложками игр из Steam и замерами FPS.">
 <title>Game Presets — пресеты и тесты игр</title>
 <link rel="preconnect" href="https://cdn.cloudflare.steamstatic.com">
-<link rel="stylesheet" href="css/estilos.css?v=7">
+<link rel="stylesheet" href="css/estilos.css?v=9">
 </head>
 <body>
 <header class="cabecera">
@@ -16,7 +16,7 @@
   <nav class="menu" aria-label="Навигация">
     <a href="#catalogo" data-i18n="nav_catalog">Каталог</a>
     <a href="#kak-primenyat" data-i18n="nav_howto">Как применить</a>
-    <a href="https://github.com/OnePlus5Elite/WinScaler" target="_blank" rel="noopener">WinScaler</a>
+    <button class="boton boton-pequeno" type="button" data-abrir-form data-i18n="save_test">Сохранить тест</button>
   </nav>
   <label class="selector-idioma">
     <span class="sr-only" data-i18n="language">Язык</span>
@@ -60,7 +60,8 @@
       <div class="filtros">
         <select id="dispositivo" aria-label="Фильтр по устройству" data-i18n-aria="device_aria"><option value="" data-i18n="all_devices">Все устройства</option></select>
         <select id="emulador" aria-label="Фильтр по эмулятору" data-i18n-aria="emulator_aria"><option value="" data-i18n="all_emulators">Все эмуляторы</option></select>
-        <select id="tipo" aria-label="Фильтр по типу" data-i18n-aria="type_aria"><option value="" data-i18n="all_types">Все типы</option></select>
+        <select id="tipo" hidden aria-label="Фильтр по типу" data-i18n-aria="type_aria"><option value="" data-i18n="all_types">Все типы</option></select>
+        <div id="tipo-tags" class="filtros-tipo" role="group" aria-label="Фильтр по типу" data-i18n-aria="type_aria"></div>
       </div>
     </div>
     <p id="fuente" class="fuente" aria-live="polite"></p>
@@ -104,15 +105,131 @@
   <div id="ficha-contenido"></div>
 </dialog>
 
+<dialog id="formulario" class="modal-formulario" aria-labelledby="form-titulo">
+  <form id="form-publicar" class="formulario" novalidate>
+    <div class="form-cabeza">
+      <h2 id="form-titulo" data-i18n="form_title_test">Новый тест</h2>
+      <button class="cerrar" type="button" data-cerrar-form aria-label="Закрыть" data-i18n-aria="close">✕</button>
+    </div>
+    <p class="nota" data-i18n="form_note_test">Тест сохранится в этом браузере и сразу появится в каталоге.</p>
+
+    <div class="form-fila-doble">
+      <label><span data-i18n="f_game">Игра</span>
+        <input name="juego" required maxlength="60" placeholder="Grand Theft Auto V">
+      </label>
+      <label><span data-i18n="f_genre">Жанр</span>
+        <input name="genero" maxlength="30" list="generos" placeholder="Action">
+        <datalist id="generos"></datalist>
+      </label>
+    </div>
+
+    <label><span data-i18n="f_title">Название пресета</span>
+      <input name="titulo" required maxlength="90" placeholder="Стабильные 60 FPS в 720p" data-i18n-ph="ph_title">
+    </label>
+
+    <div class="form-fila-doble">
+      <label><span data-i18n="f_type">Тип</span>
+        <select name="tipo">
+          <option value="Конфигурация" data-i18n="opt_config">Конфигурация</option>
+          <option value="Тест" data-i18n="opt_test" selected>Тест</option>
+        </select>
+      </label>
+      <label><span data-i18n="f_resolution">Разрешение</span>
+        <input name="resolucion" maxlength="30" placeholder="1280×720">
+      </label>
+    </div>
+
+    <fieldset class="form-grupo">
+      <legend data-i18n="f_env">Окружение эмулятора</legend>
+      <div class="form-fila-doble">
+        <label><span data-i18n="f_emulator">Эмулятор</span>
+          <input name="emulador" maxlength="30" placeholder="YurNLator / Winlator">
+        </label>
+        <label><span data-i18n="f_emulator_version">Версия эмулятора</span>
+          <input name="emuladorVersion" maxlength="30" placeholder="1.1.3">
+        </label>
+      </div>
+      <div class="form-fila-doble">
+        <label><span>Wine / Proton</span>
+          <input name="wine" maxlength="80" placeholder="Proton 10.0-34 arm64ec">
+        </label>
+        <label><span>DXVK</span>
+          <input name="dxvk" maxlength="60" placeholder="3.0-1-gplasync-arm64ec">
+        </label>
+      </div>
+      <div class="form-fila-doble">
+        <label><span>VKD3D</span>
+          <input name="vkd3d" maxlength="60" placeholder="3.0b-2763dd2">
+        </label>
+        <label><span data-i18n="f_turnip">Turnip / драйвер</span>
+          <input name="turnip" maxlength="80" placeholder="Turnip 27.0.0 (Vulkan 1.4)">
+        </label>
+      </div>
+      <div class="form-fila-doble">
+        <label><span>Box64</span>
+          <input name="box64" maxlength="30" placeholder="0.4.2">
+        </label>
+        <label><span>FEXCore</span>
+          <input name="fexcore" maxlength="40" placeholder="FEXCore-2611">
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="form-grupo">
+      <legend data-i18n="f_device">Устройство</legend>
+      <div class="form-fila-doble">
+        <label><span>SoC</span>
+          <input name="soc" maxlength="50" placeholder="SM8750 (Snapdragon 8 Elite)">
+        </label>
+        <label><span>GPU</span>
+          <input name="gpu" maxlength="50" placeholder="Adreno 830">
+        </label>
+      </div>
+      <div class="form-fila-doble">
+        <label><span data-i18n="f_model">Модель / ОЗУ</span>
+          <input name="hardware" maxlength="80" placeholder="vivo I2401 · 16 ГБ">
+        </label>
+        <label><span>Android</span>
+          <input name="android" type="number" min="8" max="99" inputmode="numeric" placeholder="36">
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="form-fila-doble">
+      <label><span data-i18n="f_preset">Пресет</span>
+        <input name="preset" maxlength="20" placeholder="Medium">
+      </label>
+      <label><span data-i18n="f_fps">Средний FPS</span>
+        <input name="fps" type="number" min="0" max="2000" inputmode="numeric" placeholder="60">
+      </label>
+    </div>
+
+    <label><span data-i18n="f_desc">Короткое описание</span>
+      <textarea name="descripcion" required maxlength="240" rows="2" placeholder="Кому подойдёт и на каком устройстве проверялся."></textarea>
+    </label>
+
+    <label><span data-i18n="f_settings">Настройки — по одной в строке, формат «Ключ: значение»</span>
+      <textarea name="ajustes" rows="5" placeholder="CPU backend: FEXCore&#10;Shadows: Low&#10;Frame Generation: Off"></textarea>
+    </label>
+
+    <p class="form-error" id="form-error" role="alert" hidden></p>
+
+    <div class="form-acciones">
+      <button class="boton" type="submit" data-i18n="save_test">Сохранить тест</button>
+      <button class="boton boton-tenue" type="button" data-cerrar-form data-i18n="cancel">Отмена</button>
+    </div>
+  </form>
+</dialog>
+
 <nav class="tabbar" aria-label="Навигация">
   <a class="tab" href="#catalogo"><span class="tab-icono" aria-hidden="true">▦</span><span data-i18n="nav_catalog">Каталог</span></a>
   <a class="tab" href="#kak-primenyat"><span class="tab-icono" aria-hidden="true">◎</span><span data-i18n="nav_howto">Как применить</span></a>
-  <a class="tab" href="https://github.com/YurNayt/YurNLator" target="_blank" rel="noopener"><span class="tab-icono" aria-hidden="true">▤</span><span>YurNLator</span></a>
+  <button class="tab tab-accion" type="button" data-abrir-form><span class="tab-icono" aria-hidden="true">＋</span><span data-i18n="save_test">Сохранить тест</span></button>
 </nav>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script src="js/i18n.js?v=7"></script>
-<script src="js/app.js?v=7"></script>
+<script src="js/i18n.js?v=9"></script>
+<script src="js/app.js?v=9"></script>
 </body>
 </html>
