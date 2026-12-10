@@ -7,6 +7,7 @@ const CACHE_BUST = Date.now();
 const YURN_INDEX = 'https://raw.githubusercontent.com/YurNayt/YurNLator/presets/index.json';
 const YURN_DETAIL = id => `https://raw.githubusercontent.com/YurNayt/YurNLator/presets/p/${encodeURIComponent(id)}.json`;
 const YURN_ISSUE = n => `https://github.com/YurNayt/YurNLator/issues/${n}`;
+const TESTS_INDEX = 'datos/tests/index.json';
 
 function sinCache(url) {
   return url + (url.indexOf('?') === -1 ? '?' : '&') + 'v=' + CACHE_BUST;
@@ -85,6 +86,7 @@ const PALETA = [
 ];
 
 let base = [];
+let pruebas = [];
 let locales = [];
 let items = [];
 let detalleCache = new Map();
@@ -125,7 +127,8 @@ async function initCatalogo() {
   const vacio = document.getElementById('vacio');
   locales = cargarLocales();
 
-  const vivos = await intentarLive();
+  const [vivos, pruebasWin] = await Promise.all([intentarLive(), cargarPruebasWinScaler()]);
+  pruebas = pruebasWin;
   if (vivos && vivos.length) {
     base = vivos;
     fuente = 'yurnlator';
@@ -134,7 +137,7 @@ async function initCatalogo() {
     fuente = 'bundled';
   }
 
-  items = [...base, ...locales];
+  items = [...base, ...pruebas, ...locales];
   actualizarFuente();
   initFormulario();
 
@@ -167,6 +170,63 @@ async function intentarLive() {
     console.warn('Публичная библиотека YurNLator недоступна, использую локальные данные.', e);
     return null;
   }
+}
+
+async function cargarPruebasWinScaler() {
+  if (typeof fetch !== 'function') return [];
+  try {
+    const r = await fetch(sinCache(TESTS_INDEX), { cache: 'no-store' });
+    if (!r.ok) return [];
+    const datos = await r.json();
+    return datos && Array.isArray(datos.tests) ? datos.tests.map(fromTest) : [];
+  } catch (e) {
+    console.warn('Тесты WinScaler недоступны.', e);
+    return [];
+  }
+}
+
+function fromTest(t) {
+  const ajustes = t.ajustes && typeof t.ajustes === 'object' ? t.ajustes : {};
+  const capturas = Array.isArray(t.screenshots) ? t.screenshots : [];
+  const fps = t.fps != null ? t.fps : t.fps_avg;
+  const fpsMin = t.fps_min != null ? t.fps_min : t.fps_low1;
+  return {
+    id: t.id,
+    source: 'winscaler-test',
+    local: false,
+    stackReady: true,
+    juego: t.juego || t.game || tr('no_name'),
+    exe: t.exe || '',
+    titulo: t.titulo || t.juego || t.game || tr('opt_test'),
+    tipo: 'Тест',
+    genero: t.genero || '',
+    imagen: t.imagen || capturas[0] || '',
+    descripcion: t.descripcion || '',
+    notas: t.notas || '',
+    fps: fps != null && isFinite(Number(fps)) ? Math.round(Number(fps)) : null,
+    fps_min: fpsMin != null && isFinite(Number(fpsMin)) ? Math.round(Number(fpsMin)) : null,
+    emulador: t.emulador || 'WinScaler',
+    emuladorVersion: t.emuladorVersion || t.app_version || '',
+    wine: t.wine || ajustes.wine || '',
+    dxvk: t.dxvk || ajustes.dxvk || '',
+    vkd3d: t.vkd3d || ajustes.vkd3d || '',
+    turnip: t.renderer || ajustes.renderer || t.turnip || '',
+    box64: t.box64 || '',
+    fexcore: t.fexcore || '',
+    android: t.android || '',
+    soc: t.soc || '',
+    gpu: t.gpu || '',
+    hardware: t.hardware || t.device || '',
+    resolucion: t.resolucion || t.resolution || '',
+    preset: t.preset || '',
+    etiquetas: Array.isArray(t.etiquetas) ? t.etiquetas.filter(x => normaliza(x) !== 'test') : [],
+    ajustes,
+    settingsRaw: t.metricas && typeof t.metricas === 'object' ? t.metricas : {},
+    autor: t.autor || 'WinScaler',
+    fecha: t.fecha || '',
+    created: t.created || t.published || 0,
+    urlTest: 'tests.html#' + encodeURIComponent(t.id)
+  };
 }
 
 async function cargarBundled() {
@@ -540,7 +600,13 @@ function crearTarjeta(p) {
 
   card.append(arte, cuerpo);
 
-  const abrir = () => abrirFicha(p);
+  const abrir = () => {
+    if (p.source === 'winscaler-test' && p.urlTest) {
+      location.href = p.urlTest;
+      return;
+    }
+    abrirFicha(p);
+  };
   card.addEventListener('click', abrir);
   card.addEventListener('keydown', ev => {
     if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); abrir(); }

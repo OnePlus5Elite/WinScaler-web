@@ -99,7 +99,7 @@ function card(t){
   el.appendChild(meta);
   return el;
 }
-fetch('datos/tests/index.json',{cache:'no-store'})
+fetch('datos/tests/index.json?v='+Date.now(),{cache:'no-store'})
   .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
   .then(function(data){
     var tests=(data.tests||[]).slice().sort(function(a,b){return (b.created||0)-(a.created||0);});
