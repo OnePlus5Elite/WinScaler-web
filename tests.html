@@ -41,15 +41,20 @@ function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){retur
 function num(v,d){var x=Number(v);return isFinite(x)?x.toFixed(d==null?0:d):'—';}
 function stat(label,value,cls){return '<div class="stat '+(cls||'')+'"><b>'+value+'</b><span>'+esc(label)+'</span></div>';}
 function card(t){
-  var shots=(t.screenshots||[]).map(function(src,i){return '<a href="'+esc(src)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(src)+'" alt="screenshot '+(i+1)+'"></a>';}).join('');
-  var id=esc(t.id);
-  var date=t.fecha?esc(t.fecha):'';
-  var json='datos/tests/'+encodeURIComponent(t.id)+'.json';
-  return '<article class="card" id="'+id+'">'
-    +'<h2>'+esc(t.game||t.juego||'Game')+'</h2>'
-    +'<div class="sub">'+esc(t.device||'')+(date?' · '+date:'')+'</div>'
-    +'<div class="stats">'
-    +stat('FPS avg',num(t.fps_avg,0),'fps')
+  var el=document.createElement('article');
+  el.className='card';
+  el.id=t.id||'';
+  var h=document.createElement('h2');
+  h.textContent=t.game||t.juego||'Game';
+  el.appendChild(h);
+  var sub=document.createElement('div');
+  sub.className='sub';
+  sub.textContent=(t.device||'')+(t.fecha?' · '+t.fecha:'');
+  el.appendChild(sub);
+  var stats=document.createElement('div');
+  stats.className='stats';
+  stats.innerHTML=
+    stat('FPS avg',num(t.fps_avg,0),'fps')
     +stat('1% low',num(t.fps_low1,0))
     +stat('0.1% low',num(t.fps_low01,0))
     +stat('GPU load',num(t.gpu_percent,0)+'%')
@@ -58,11 +63,41 @@ function card(t){
     +stat('CPU clock',num(t.cpu_clock_mhz,0)+' MHz')
     +stat('GPU clock',num(t.gpu_clock_mhz,0)+' MHz')
     +stat('CPU temp',num(t.cpu_temp_max_c,0)+' °C','warm')
-    +stat('GPU temp',num(t.gpu_temp_max_c,0)+' °C','warm')
-    +'</div>'
-    +(shots?'<div class="shots">'+shots+'</div>':'')
-    +'<div class="meta"><span>'+esc(t.soc||'')+'</span><span>'+esc(t.gpu||'')+'</span><span>'+esc(t.resolution||'')+'</span><span>'+esc(t.driver||'')+'</span><span>'+esc(t.wine||'')+'</span><span>WinScaler '+esc(t.app_version||'')+'</span><a href="'+esc(json)+'" target="_blank" rel="noopener">JSON</a></div>'
-    +'</article>';
+    +stat('GPU temp',num(t.gpu_temp_max_c,0)+' °C','warm');
+  el.appendChild(stats);
+  var shots=t.screenshots||[];
+  if(shots.length){
+    var wrap=document.createElement('div');
+    wrap.className='shots';
+    shots.forEach(function(src,i){
+      var a=document.createElement('a');
+      a.setAttribute('href',src);
+      a.target='_blank';
+      a.rel='noopener';
+      var img=document.createElement('img');
+      img.loading='lazy';
+      img.setAttribute('src',src);
+      img.alt='screenshot '+(i+1);
+      a.appendChild(img);
+      wrap.appendChild(a);
+    });
+    el.appendChild(wrap);
+  }
+  var meta=document.createElement('div');
+  meta.className='meta';
+  [t.soc||'',t.gpu||'',t.resolution||'',t.driver||'',t.wine||'','WinScaler '+(t.app_version||'')].forEach(function(v){
+    var s=document.createElement('span');
+    s.textContent=v;
+    meta.appendChild(s);
+  });
+  var a=document.createElement('a');
+  a.setAttribute('href','datos/tests/'+encodeURIComponent(t.id)+'.json');
+  a.target='_blank';
+  a.rel='noopener';
+  a.textContent='JSON';
+  meta.appendChild(a);
+  el.appendChild(meta);
+  return el;
 }
 fetch('datos/tests/index.json',{cache:'no-store'})
   .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
@@ -70,7 +105,8 @@ fetch('datos/tests/index.json',{cache:'no-store'})
     var tests=(data.tests||[]).slice().sort(function(a,b){return (b.created||0)-(a.created||0);});
     var list=document.getElementById('list');
     if(!tests.length){list.innerHTML='<p class="empty">No tests published yet.</p>';return;}
-    list.innerHTML=tests.map(card).join('');
+    list.innerHTML='';
+    tests.forEach(function(t){list.appendChild(card(t));});
     if(location.hash){var el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView();}
   })
   .catch(function(e){document.getElementById('list').innerHTML='<p class="empty">Could not load the tests: '+esc(e.message)+'</p>';});
