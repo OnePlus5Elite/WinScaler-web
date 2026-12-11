@@ -175,6 +175,8 @@ function mapReport(report) {
     date,
     author: "WinScaler",
     likes: 0,
+    dislikes: 0,
+    views: 0,
     comments: 0,
     demo: false,
   };

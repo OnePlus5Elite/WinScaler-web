@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
+import { useApp } from "@/components/providers";
 import { EmptyState, SkeletonGrid, TestCard } from "@/components/ui";
 import { tests } from "@/lib/data";
 import { cn } from "@/lib/utils";
@@ -9,6 +10,7 @@ import { cn } from "@/lib/utils";
 const PAGE_SIZE = 6;
 
 export function TestsExplorer() {
+  const { getTestReactionCounts } = useApp();
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("new");
   const [page, setPage] = useState(1);
@@ -33,10 +35,14 @@ export function TestsExplorer() {
     });
     return rows.sort((a, b) => {
       if (sort === "fps") return b.fpsAvg - a.fpsAvg;
-      if (sort === "likes") return b.likes - a.likes;
+      if (sort === "likes") {
+        const aLikes = (a.likes ?? 0) + getTestReactionCounts(a.id).likes;
+        const bLikes = (b.likes ?? 0) + getTestReactionCounts(b.id).likes;
+        return bLikes - aLikes;
+      }
       return b.date.localeCompare(a.date);
     });
-  }, [query, sort]);
+  }, [getTestReactionCounts, query, sort]);
 
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const visible = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);

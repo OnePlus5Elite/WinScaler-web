@@ -9,9 +9,15 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { CommunityComment, Preset, SessionUser } from "@/lib/types";
+import type {
+  CommunityComment,
+  Preset,
+  SessionUser,
+  TestReaction,
+} from "@/lib/types";
 
 type ToastTone = "success" | "error" | "info";
+type TestReactionMap = Record<string, Record<string, TestReaction>>;
 
 interface Toast {
   id: number;
@@ -24,6 +30,12 @@ interface AuthResult {
   error?: string;
 }
 
+interface ReactionResult {
+  ok: boolean;
+  active: TestReaction | null;
+  error?: string;
+}
+
 interface StoredAccount extends SessionUser {
   passwordHash: string;
 }
@@ -32,7 +44,12 @@ interface AppContextValue {
   mounted: boolean;
   user: SessionUser | null;
   login: (name: string, password: string) => Promise<AuthResult>;
-  register: (name: string, email: string, password: string) => Promise<AuthResult>;
+  register: (
+    name: string,
+    email: string,
+    emulatorId: string,
+    password: string,
+  ) => Promise<AuthResult>;
   demoLogin: () => void;
   logout: () => void;
   userPresets: Preset[];
@@ -42,9 +59,17 @@ interface AppContextValue {
   favorites: string[];
   toggleFavorite: (id: string) => boolean;
   isFavorite: (id: string) => boolean;
-  likes: string[];
-  toggleLike: (key: string) => boolean;
-  isLiked: (key: string) => boolean;
+  testViews: Record<string, number>;
+  recordView: (testId: string) => void;
+  getViewCount: (testId: string, base?: number) => number;
+  myLikes: string[];
+  myDislikes: string[];
+  getTestReaction: (testId: string) => TestReaction | null;
+  getTestReactionCounts: (testId: string) => {
+    likes: number;
+    dislikes: number;
+  };
+  setTestReaction: (testId: string, value: TestReaction) => ReactionResult;
   comments: Record<string, CommunityComment[]>;
   addComment: (key: string, text: string) => boolean;
   toasts: Toast[];
@@ -60,7 +85,8 @@ const KEYS = {
   userPresets: "gamebench:user-presets",
   presetRatings: "gamebench:preset-ratings",
   favorites: "gamebench:favorites",
-  likes: "gamebench:likes",
+  testViews: "gamebench:test-views",
+  testReactions: "gamebench:test-reactions",
   comments: "gamebench:comments",
 };
 
@@ -97,10 +123,30 @@ async function hashPassword(value: string): Promise<string> {
   return btoa(encodeURIComponent(value));
 }
 
-function isSessionUser(value: unknown): value is SessionUser {
-  if (!value || typeof value !== "object") return false;
-  const user = value as SessionUser;
-  return typeof user.id === "string" && typeof user.name === "string";
+function normalizeUser(value: unknown): SessionUser | null {
+  if (!value || typeof value !== "object") return null;
+  const user = value as Partial<SessionUser>;
+  if (typeof user.id !== "string" || typeof user.name !== "string") return null;
+  return {
+    id: user.id,
+    name: user.name,
+    email: typeof user.email === "string" ? user.email : "",
+    emulatorId:
+      typeof user.emulatorId === "string" && user.emulatorId
+        ? user.emulatorId
+        : user.id,
+    joined:
+      typeof user.joined === "string"
+        ? user.joined
+        : new Date().toISOString().slice(0, 10),
+    reputation:
+      typeof user.reputation === "number" ? user.reputation : 0,
+    color: typeof user.color === "string" ? user.color : COLORS[0],
+  };
+}
+
+function accountEmulatorId(account: StoredAccount): string {
+  return account.emulatorId || account.id;
 }
 
 export function Providers({ children }: { children: ReactNode }) {
@@ -109,17 +155,18 @@ export function Providers({ children }: { children: ReactNode }) {
   const [userPresets, setUserPresets] = useState<Preset[]>([]);
   const [presetRatings, setPresetRatings] = useState<Record<string, number>>({});
   const [favorites, setFavorites] = useState<string[]>([]);
-  const [likes, setLikes] = useState<string[]>([]);
+  const [testViews, setTestViews] = useState<Record<string, number>>({});
+  const [testReactions, setTestReactions] = useState<TestReactionMap>({});
   const [comments, setComments] = useState<Record<string, CommunityComment[]>>({});
   const [toasts, setToasts] = useState<Toast[]>([]);
 
   useEffect(() => {
-    const storedSession = readJson<unknown>(KEYS.session, null);
-    setUser(isSessionUser(storedSession) ? storedSession : null);
+    setUser(normalizeUser(readJson<unknown>(KEYS.session, null)));
     setUserPresets(readJson<Preset[]>(KEYS.userPresets, []));
     setPresetRatings(readJson<Record<string, number>>(KEYS.presetRatings, {}));
     setFavorites(readJson<string[]>(KEYS.favorites, []));
-    setLikes(readJson<string[]>(KEYS.likes, []));
+    setTestViews(readJson<Record<string, number>>(KEYS.testViews, {}));
+    setTestReactions(readJson<TestReactionMap>(KEYS.testReactions, {}));
     setComments(readJson<Record<string, CommunityComment[]>>(KEYS.comments, {}));
     setMounted(true);
   }, []);
@@ -141,21 +188,17 @@ export function Providers({ children }: { children: ReactNode }) {
     const query = name.trim().toLowerCase();
     const account = accounts.find(
       (item) =>
-        item.name.toLowerCase() === query || item.email.toLowerCase() === query,
+        item.name.toLowerCase() === query ||
+        item.email.toLowerCase() === query ||
+        accountEmulatorId(item).toLowerCase() === query,
     );
     if (!account) return { ok: false, error: "Аккаунт не найден. Зарегистрируйтесь." };
     const passwordHash = await hashPassword(password);
     if (account.passwordHash !== passwordHash) {
       return { ok: false, error: "Неверный пароль." };
     }
-    const session: SessionUser = {
-      id: account.id,
-      name: account.name,
-      email: account.email,
-      joined: account.joined,
-      reputation: account.reputation,
-      color: account.color,
-    };
+    const session = normalizeUser(account);
+    if (!session) return { ok: false, error: "Не удалось прочитать профиль." };
     writeJson(KEYS.session, session);
     setUser(session);
     pushToast(`С возвращением, ${session.name}`);
@@ -163,12 +206,24 @@ export function Providers({ children }: { children: ReactNode }) {
   }, [pushToast]);
 
   const register = useCallback(
-    async (name: string, email: string, password: string): Promise<AuthResult> => {
+    async (
+      name: string,
+      email: string,
+      emulatorId: string,
+      password: string,
+    ): Promise<AuthResult> => {
       const cleanName = name.trim();
       const cleanEmail = email.trim().toLowerCase();
+      const cleanEmulatorId = emulatorId.trim();
       if (cleanName.length < 3) return { ok: false, error: "Имя должно быть не короче 3 символов." };
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
         return { ok: false, error: "Укажите корректный e-mail." };
+      }
+      if (!/^[A-Za-z0-9._-]{3,64}$/.test(cleanEmulatorId)) {
+        return {
+          ok: false,
+          error: "ID WinScaler: 3–64 символа, латиница, цифры, точка, дефис или _.",
+        };
       }
       if (password.length < 6) return { ok: false, error: "Пароль должен быть не короче 6 символов." };
       const accounts = readJson<StoredAccount[]>(KEYS.accounts, []);
@@ -178,10 +233,18 @@ export function Providers({ children }: { children: ReactNode }) {
       if (accounts.some((item) => item.name.toLowerCase() === cleanName.toLowerCase())) {
         return { ok: false, error: "Это имя уже занято." };
       }
+      if (
+        accounts.some(
+          (item) => accountEmulatorId(item).toLowerCase() === cleanEmulatorId.toLowerCase(),
+        )
+      ) {
+        return { ok: false, error: "Этот ID WinScaler уже привязан к профилю." };
+      }
       const session: SessionUser = {
-        id: `user-${Date.now()}`,
+        id: `ws-${cleanEmulatorId.toLowerCase()}`,
         name: cleanName,
         email: cleanEmail,
+        emulatorId: cleanEmulatorId,
         joined: new Date().toISOString().slice(0, 10),
         reputation: 0,
         color: COLORS[accounts.length % COLORS.length],
@@ -193,7 +256,7 @@ export function Providers({ children }: { children: ReactNode }) {
       writeJson(KEYS.accounts, [...accounts, account]);
       writeJson(KEYS.session, session);
       setUser(session);
-      pushToast("Аккаунт создан. Добро пожаловать в WinScaler!");
+      pushToast("Профиль привязан к ID WinScaler");
       return { ok: true };
     },
     [pushToast],
@@ -204,6 +267,7 @@ export function Providers({ children }: { children: ReactNode }) {
       id: "demo-nova",
       name: "Nova",
       email: "nova@winlator.community",
+      emulatorId: "demo-nova",
       joined: "2026-01-18",
       reputation: 4820,
       color: "#5aa7ff",
@@ -251,18 +315,85 @@ export function Providers({ children }: { children: ReactNode }) {
     [favorites],
   );
 
-  const toggleLike = useCallback((key: string) => {
-    let active = false;
-    setLikes((current) => {
-      active = !current.includes(key);
-      const next = active ? [...current, key] : current.filter((item) => item !== key);
-      writeJson(KEYS.likes, next);
+  const recordView = useCallback((testId: string) => {
+    if (typeof window === "undefined" || !testId) return;
+    const sessionKey = `gamebench:view:${testId}`;
+    try {
+      if (window.sessionStorage.getItem(sessionKey)) return;
+      window.sessionStorage.setItem(sessionKey, "1");
+    } catch {
+      // Private mode can block sessionStorage; count the visit this time.
+    }
+    setTestViews((current) => {
+      const next = { ...current, [testId]: (current[testId] ?? 0) + 1 };
+      writeJson(KEYS.testViews, next);
       return next;
     });
-    return active;
   }, []);
 
-  const isLiked = useCallback((key: string) => likes.includes(key), [likes]);
+  const getViewCount = useCallback(
+    (testId: string, base = 0) => base + (testViews[testId] ?? 0),
+    [testViews],
+  );
+
+  const getTestReaction = useCallback(
+    (testId: string): TestReaction | null => {
+      if (!user) return null;
+      return testReactions[testId]?.[user.id] ?? null;
+    },
+    [testReactions, user],
+  );
+
+  const getTestReactionCounts = useCallback(
+    (testId: string) => {
+      const values = Object.values(testReactions[testId] ?? {});
+      return {
+        likes: values.filter((value) => value === "like").length,
+        dislikes: values.filter((value) => value === "dislike").length,
+      };
+    },
+    [testReactions],
+  );
+
+  const setTestReaction = useCallback(
+    (testId: string, value: TestReaction): ReactionResult => {
+      if (!user) {
+        return {
+          ok: false,
+          active: null,
+          error: "Войдите в профиль, чтобы оценивать отчёты.",
+        };
+      }
+      const existing = testReactions[testId]?.[user.id] ?? null;
+      const active = existing === value ? null : value;
+      setTestReactions((current) => {
+        const reactions = { ...(current[testId] ?? {}) };
+        if (active) reactions[user.id] = active;
+        else delete reactions[user.id];
+        const next = { ...current };
+        if (Object.keys(reactions).length) next[testId] = reactions;
+        else delete next[testId];
+        writeJson(KEYS.testReactions, next);
+        return next;
+      });
+      return { ok: true, active };
+    },
+    [testReactions, user],
+  );
+
+  const myLikes = useMemo(() => {
+    if (!user) return [];
+    return Object.entries(testReactions)
+      .filter(([, reactions]) => reactions[user.id] === "like")
+      .map(([testId]) => testId);
+  }, [testReactions, user]);
+
+  const myDislikes = useMemo(() => {
+    if (!user) return [];
+    return Object.entries(testReactions)
+      .filter(([, reactions]) => reactions[user.id] === "dislike")
+      .map(([testId]) => testId);
+  }, [testReactions, user]);
 
   const addComment = useCallback(
     (key: string, text: string) => {
@@ -303,9 +434,14 @@ export function Providers({ children }: { children: ReactNode }) {
       favorites,
       toggleFavorite,
       isFavorite,
-      likes,
-      toggleLike,
-      isLiked,
+      testViews,
+      recordView,
+      getViewCount,
+      myLikes,
+      myDislikes,
+      getTestReaction,
+      getTestReactionCounts,
+      setTestReaction,
       comments,
       addComment,
       toasts,
@@ -326,9 +462,14 @@ export function Providers({ children }: { children: ReactNode }) {
       favorites,
       toggleFavorite,
       isFavorite,
-      likes,
-      toggleLike,
-      isLiked,
+      testViews,
+      recordView,
+      getViewCount,
+      myLikes,
+      myDislikes,
+      getTestReaction,
+      getTestReactionCounts,
+      setTestReaction,
       comments,
       addComment,
       toasts,

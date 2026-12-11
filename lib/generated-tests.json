@@ -49,6 +49,8 @@
     "date": "2026-12-11T01:08:29",
     "author": "WinScaler",
     "likes": 0,
+    "dislikes": 0,
+    "views": 0,
     "comments": 0,
     "demo": false
   },
@@ -102,6 +104,8 @@
     "date": "2026-12-10T22:03:27",
     "author": "WinScaler",
     "likes": 0,
+    "dislikes": 0,
+    "views": 0,
     "comments": 0,
     "demo": false
   }

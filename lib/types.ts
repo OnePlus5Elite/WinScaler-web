@@ -104,9 +104,13 @@ export interface Test {
   date: string;
   author: string;
   likes: number;
+  dislikes?: number;
+  views?: number;
   comments: number;
   demo: boolean;
 }
+
+export type TestReaction = "like" | "dislike";
 
 export interface Preset {
   id: string;
@@ -147,6 +151,7 @@ export interface SessionUser {
   id: string;
   name: string;
   email: string;
+  emulatorId: string;
   joined: string;
   reputation: number;
   color: string;

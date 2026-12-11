@@ -28,13 +28,18 @@
 }
 
 html {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
   scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  max-width: 100%;
   overflow-x: hidden;
+  overflow-x: clip;
   background:
     radial-gradient(1100px 620px at 78% -12%, rgba(90, 167, 255, 0.12), transparent 62%),
     radial-gradient(900px 600px at 8% 10%, rgba(82, 214, 138, 0.08), transparent 60%),
@@ -145,6 +150,7 @@ h4 {
 
 .container {
   width: min(1240px, calc(100% - 40px));
+  max-width: 100%;
   margin-inline: auto;
 }
 
@@ -1099,6 +1105,24 @@ h4 {
   font-size: 9px;
 }
 
+.test-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255, 255, 255, 0.055);
+  color: var(--dim);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.test-social span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .preset-card-cover {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -1713,8 +1737,10 @@ h4 {
 }
 
 .setting-row b {
+  min-width: 0;
   color: var(--text);
   font-weight: 600;
+  overflow-wrap: anywhere;
   text-align: right;
 }
 
@@ -1832,6 +1858,100 @@ h4 {
   font-size: 13px;
   text-transform: none;
   letter-spacing: 0;
+}
+
+.reaction-panel {
+  padding: 20px;
+}
+
+.reaction-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.reaction-head h2 {
+  margin-bottom: 4px;
+  font-size: 23px;
+}
+
+.reaction-head p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.reaction-views {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(90, 167, 255, 0.06);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.reaction-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.reaction-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  transition: 180ms ease;
+}
+
+.reaction-btn:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+  background: rgba(90, 167, 255, 0.07);
+}
+
+.reaction-btn b {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-size: 10px;
+}
+
+.reaction-like.active {
+  border-color: rgba(82, 214, 138, 0.35);
+  background: rgba(82, 214, 138, 0.1);
+  color: var(--green);
+}
+
+.reaction-dislike.active {
+  border-color: rgba(255, 107, 107, 0.35);
+  background: rgba(255, 107, 107, 0.1);
+  color: #ff8a8a;
+}
+
+.reaction-account {
+  margin: 12px 0 0;
+  color: var(--dim);
+  font-size: 10px;
+}
+
+.reaction-account b {
+  color: var(--text);
 }
 
 .comment-box {
@@ -2598,7 +2718,7 @@ h4 {
     left: 10px;
     z-index: 70;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     padding: 5px;
     border: 1px solid var(--line-strong);
     border-radius: 17px;
@@ -3523,6 +3643,27 @@ textarea {
   overflow-wrap: break-word;
 }
 
+.hero-copy,
+.hero-showcase,
+.hero-showcase-info,
+.test-detail-cover,
+.test-detail-summary,
+.test-card-body,
+.test-card-title > div,
+.panel,
+.side-panel,
+.reaction-head > div {
+  min-width: 0;
+}
+
+.hero-copy h1,
+.hero-showcase-info h3,
+.test-detail-summary h1,
+.test-card-title h3,
+.reaction-head h2 {
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 900px) {
   .search-box {
     min-width: 0;
@@ -3541,6 +3682,15 @@ textarea {
   .hero-copy h1,
   .page-hero h1 {
     overflow-wrap: anywhere;
+  }
+
+  .reaction-head {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .reaction-buttons .reaction-btn {
+    flex: 1 1 145px;
   }
 }
 

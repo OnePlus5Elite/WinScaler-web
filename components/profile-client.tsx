@@ -25,12 +25,14 @@ export function ProfileClient() {
     register,
     demoLogin,
     logout,
-    likes,
+    myLikes,
+    myDislikes,
     pushToast,
   } = useApp();
   const [mode, setMode] = useState<Mode>("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [emulatorId, setEmulatorId] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [notifications, setNotifications] = useState(true);
@@ -41,11 +43,12 @@ export function ProfileClient() {
     const result =
       mode === "login"
         ? await login(name, password)
-        : await register(name, email, password);
+        : await register(name, email, emulatorId, password);
     if (!result.ok) setError(result.error ?? "Не удалось выполнить действие.");
     else {
       setName("");
       setEmail("");
+      setEmulatorId("");
       setPassword("");
     }
   }
@@ -78,8 +81,8 @@ export function ProfileClient() {
           <span className="eyebrow">Аккаунт</span>
           <h2>{mode === "login" ? "Войти в WinScaler" : "Создать профиль"}</h2>
           <p>
-            Локальная демо-авторизация. Данные хранятся только в этом браузере,
-            схема готова к подключению Supabase.
+            Профиль использует тот же ID, что и аккаунт WinScaler в эмуляторе.
+            В демо-режиме данные и оценки хранятся в этом браузере.
           </p>
 
           <div className="auth-tabs">
@@ -109,7 +112,7 @@ export function ProfileClient() {
             <div className="form-grid">
               <div className="field field-full">
                 <label htmlFor="auth-name">
-                  {mode === "login" ? "Имя или e-mail" : "Имя"}
+                  {mode === "login" ? "Имя, e-mail или ID WinScaler" : "Имя"}
                 </label>
                 <input
                   id="auth-name"
@@ -121,18 +124,37 @@ export function ProfileClient() {
                 />
               </div>
               {mode === "register" ? (
-                <div className="field field-full">
-                  <label htmlFor="auth-email">E-mail</label>
-                  <input
-                    id="auth-email"
-                    className="input"
-                    type="email"
-                    value={email}
-                    onChange={(event) => setEmail(event.target.value)}
-                    placeholder="nova@example.com"
-                    required
-                  />
-                </div>
+                <>
+                  <div className="field field-full">
+                    <label htmlFor="auth-email">E-mail</label>
+                    <input
+                      id="auth-email"
+                      className="input"
+                      type="email"
+                      value={email}
+                      onChange={(event) => setEmail(event.target.value)}
+                      placeholder="nova@example.com"
+                      required
+                    />
+                  </div>
+                  <div className="field field-full">
+                    <label htmlFor="auth-emulator">ID аккаунта WinScaler</label>
+                    <input
+                      id="auth-emulator"
+                      className="input"
+                      value={emulatorId}
+                      onChange={(event) => setEmulatorId(event.target.value)}
+                      placeholder="ws-8f3a21"
+                      minLength={3}
+                      maxLength={64}
+                      pattern="[A-Za-z0-9._-]{3,64}"
+                      required
+                    />
+                    <span className="form-note">
+                      Такой же ID должен быть в аккаунте WinScaler на телефоне.
+                    </span>
+                  </div>
+                </>
               ) : null}
               <div className="field field-full">
                 <label htmlFor="auth-password">Пароль</label>
@@ -176,8 +198,8 @@ export function ProfileClient() {
               <b>Отключена</b>
             </div>
             <div className="setting-row">
-              <span>Лайки и комментарии</span>
-              <b>Да</b>
+              <span>Лайки и дизлайки</span>
+              <b>По профилю</b>
             </div>
           </div>
           <div className="hero-note" style={{ marginTop: 14 }}>
@@ -222,12 +244,20 @@ export function ProfileClient() {
               <b>{user.email}</b>
             </div>
             <div className="setting-row">
+              <span>ID WinScaler</span>
+              <b>{user.emulatorId}</b>
+            </div>
+            <div className="setting-row">
               <span>Дата регистрации</span>
               <b>{formatDate(user.joined)}</b>
             </div>
             <div className="setting-row">
               <span>Лайков поставлено</span>
-              <b>{likes.length}</b>
+              <b>{myLikes.length}</b>
+            </div>
+            <div className="setting-row">
+              <span>Дизлайков поставлено</span>
+              <b>{myDislikes.length}</b>
             </div>
             <div className="setting-row">
               <span>Публикация отчётов</span>
@@ -265,10 +295,14 @@ export function ProfileClient() {
             </div>
             <Sparkles size={18} color="#5aa7ff" />
           </div>
-          <div className="grid-3">
+          <div className="grid-4">
             <div className="detail-stat">
-              <b>{likes.length}</b>
+              <b>{myLikes.length}</b>
               <span>лайков поставлено</span>
+            </div>
+            <div className="detail-stat">
+              <b>{myDislikes.length}</b>
+              <span>дизлайков поставлено</span>
             </div>
             <div className="detail-stat">
               <b>{user.reputation.toLocaleString("ru-RU")}</b>
@@ -300,7 +334,11 @@ export function ProfileClient() {
           <div className="profile-stats">
             <span>
               Лайки
-              <b>{likes.length}</b>
+              <b>{myLikes.length}</b>
+            </span>
+            <span>
+              Дизлайки
+              <b>{myDislikes.length}</b>
             </span>
             <span>
               Репутация

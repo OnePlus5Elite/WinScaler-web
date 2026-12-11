@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { asset } from "@/lib/asset";
 import { STATUS_META, formatDate, optionalNumber, statusFromFps, cn } from "@/lib/utils";
 import type { CompatibilityStatus, Game, Preset, Test } from "@/lib/types";
+import { TestSocial } from "./test-social";
 
 export function StatusPill({
   status,
@@ -257,6 +258,7 @@ export function TestCard({
           <span>{test.author}</span>
           <span>{formatDate(test.date)}</span>
         </div>
+        <TestSocial test={test} />
       </div>
     </Link>
   );

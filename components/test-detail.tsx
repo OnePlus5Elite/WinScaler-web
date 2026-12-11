@@ -1,17 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   BarChart3,
   CalendarDays,
   Download,
+  Eye,
   ExternalLink,
   Heart,
   MessageSquare,
   Send,
   Share2,
   ShieldCheck,
+  ThumbsDown,
   ThumbsUp,
   UserRound,
 } from "lucide-react";
@@ -23,6 +25,7 @@ import {
   cn,
   formatDate,
   formatDuration,
+  formatNumber,
   optionalNumber,
   statusFromFps,
   temperatureTone,
@@ -50,8 +53,11 @@ export function TestDetail({ test }: { test: Test }) {
   const {
     user,
     mounted,
-    isLiked,
-    toggleLike,
+    recordView,
+    getViewCount,
+    getTestReaction,
+    getTestReactionCounts,
+    setTestReaction,
     isFavorite,
     toggleFavorite,
     comments,
@@ -60,14 +66,32 @@ export function TestDetail({ test }: { test: Test }) {
   } = useApp();
   const [text, setText] = useState("");
 
+  useEffect(() => {
+    if (mounted) recordView(test.id);
+  }, [mounted, recordView, test.id]);
+
   const likeKey = `test:${test.id}`;
   const favoriteKey = `test-fav:${test.id}`;
-  const liked = mounted && isLiked(likeKey);
+  const reaction = mounted ? getTestReaction(test.id) : null;
   const favorite = mounted && isFavorite(favoriteKey);
   const list = comments[likeKey] ?? [];
-  const likeCount = test.likes + (liked ? 1 : 0);
+  const localReactions = getTestReactionCounts(test.id);
+  const likeCount = (test.likes ?? 0) + localReactions.likes;
+  const dislikeCount = (test.dislikes ?? 0) + localReactions.dislikes;
+  const viewCount = getViewCount(test.id, test.views ?? 0);
   const isLocal = test.id.startsWith("local-");
   const maxFps = Math.max(test.fpsMax ?? 0, test.fpsAvg, 1);
+
+  function react(value: "like" | "dislike") {
+    const result = setTestReaction(test.id, value);
+    if (!result.ok) {
+      pushToast(result.error ?? "Не удалось сохранить оценку", "error");
+      return;
+    }
+    if (result.active === "like") pushToast("Лайк сохранён в профиле");
+    else if (result.active === "dislike") pushToast("Дизлайк сохранён в профиле", "info");
+    else pushToast("Оценка отменена", "info");
+  }
 
   function share() {
     navigator.clipboard
@@ -149,18 +173,11 @@ export function TestDetail({ test }: { test: Test }) {
             {test.power !== undefined ? (
               <span>{test.power} Вт</span>
             ) : null}
+            <span>
+              <Eye size={13} /> {formatNumber(viewCount)} просмотров
+            </span>
           </div>
           <div className="hero-actions" style={{ margin: "0" }}>
-            <button
-              type="button"
-              className={cn("btn btn-ghost btn-small", liked && "btn-soft")}
-              onClick={() => {
-                const active = toggleLike(likeKey);
-                pushToast(active ? "Лайк поставлен" : "Лайк убран", "info");
-              }}
-            >
-              <ThumbsUp size={14} fill={liked ? "currentColor" : "none"} /> {likeCount}
-            </button>
             <button
               type="button"
               className={cn("btn btn-ghost btn-small", favorite && "btn-soft")}
@@ -305,6 +322,57 @@ export function TestDetail({ test }: { test: Test }) {
               <p className="muted" style={{ margin: "12px 0 0", fontSize: 12 }}>
                 {test.notes}
               </p>
+            </div>
+
+            <div className="panel glass-card reaction-panel" style={{ marginTop: 14 }}>
+              <div className="reaction-head">
+                <div>
+                  <h2>Оцените отчёт</h2>
+                  <p className="muted">
+                    Лайк или дизлайк сохраняется за вашим профилем WinScaler.
+                  </p>
+                </div>
+                <span className="reaction-views">
+                  <Eye size={14} /> {formatNumber(viewCount)} просмотров
+                </span>
+              </div>
+              <div className="reaction-buttons">
+                <button
+                  type="button"
+                  className={cn("reaction-btn reaction-like", reaction === "like" && "active")}
+                  onClick={() => react("like")}
+                  aria-pressed={reaction === "like"}
+                >
+                  <ThumbsUp size={17} fill={reaction === "like" ? "currentColor" : "none"} />
+                  <span>Нравится</span>
+                  <b>{formatNumber(likeCount)}</b>
+                </button>
+                <button
+                  type="button"
+                  className={cn(
+                    "reaction-btn reaction-dislike",
+                    reaction === "dislike" && "active",
+                  )}
+                  onClick={() => react("dislike")}
+                  aria-pressed={reaction === "dislike"}
+                >
+                  <ThumbsDown
+                    size={17}
+                    fill={reaction === "dislike" ? "currentColor" : "none"}
+                  />
+                  <span>Не нравится</span>
+                  <b>{formatNumber(dislikeCount)}</b>
+                </button>
+              </div>
+              {user ? (
+                <p className="reaction-account">
+                  Оценка привязана к <b>{user.name}</b> · ID {user.emulatorId}
+                </p>
+              ) : (
+                <Link className="text-link" href="/profile">
+                  Войти в профиль, чтобы оценивать
+                </Link>
+              )}
             </div>
           </div>
 
