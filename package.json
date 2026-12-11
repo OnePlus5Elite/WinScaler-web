@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "sync:tests": "node scripts/sync-tests.mjs",
+    "build": "node scripts/sync-tests.mjs && next build",
     "typecheck": "tsc --noEmit",
     "preview": "npx serve out"
   },

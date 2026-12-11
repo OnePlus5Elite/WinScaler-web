@@ -4,26 +4,35 @@
 FPS, 1% low, температуры, версии компонентов, настройки контейнера и скриншоты
 запусков.
 
-Сейчас в каталоге два реальных отчёта: **171** и **Road to Vostok**, оба на
-OnePlus CPH2749.
+Сейчас опубликованы два реальных отчёта: **171** и **Road to Vostok**, оба на
+OnePlus CPH2749. Новые отчёты добавляются автоматически после теста в
+WinScaler.
 
 - Демо: https://oneplus5elite.github.io/WinScaler-web/
 - Репозиторий: https://github.com/OnePlus5Elite/WinScaler-web
+- Приёмник тестов: https://game-test.oneplus15-8gen5.workers.dev
 
 ## Публикация отчётов
 
-Ручной формы на сайте нет. Отчёты должен передавать WinScaler или другой
-подключённый эмулятор автоматически после теста.
+Ручной формы на сайте нет. После теста WinScaler отправляет отчёт в Cloudflare
+Worker. Воркер проверяет JSON и JPEG-скриншоты и коммитит их в `main`:
 
-Сейчас это правило и интерфейс, но не готовый приём данных: у статического
-сайта нет API для эмулятора. Для настоящей автопубликации нужен отдельный
-endpoint или бэкенд.
+- `datos/tests/<id>.json` — полный отчёт;
+- `datos/tests/index.json` — список отчётов;
+- `imagenes/tests/<id>/1..3.jpg` — скриншоты.
+
+Пуш запускает GitHub Pages. Во время сборки `scripts/sync-tests.mjs` читает
+`datos/tests/index.json`, копирует скриншоты в `public/` и создаёт
+`lib/generated-tests.json`. После деплоя отчёт появляется в каталоге.
+
+GitHub-токен хранится только в секретах Worker. В APK и на сайте его нет.
 
 ## Стек
 
 - Next.js 16 (App Router) со статическим экспортом
 - React 19 и TypeScript
 - Tailwind CSS 4 и собственные стили в `app/globals.css`
+- Cloudflare Worker для приёма отчётов от WinScaler
 - Supabase — опционально; без него работает локальная демо-авторизация
 - GitHub Pages для публикации
 
@@ -46,8 +55,9 @@ npm run build
 npm run preview
 ```
 
-`npm run build` создаёт статический сайт в `out/`. `npm run preview` запускает
-локальный сервер для этой папки.
+`npm run build` сначала синхронизирует отчёты из `datos/tests`, затем создаёт
+статический сайт в `out/`. Отдельно синхронизацию можно запустить командой
+`npm run sync:tests`. `npm run preview` запускает локальный сервер для `out/`.
 
 ## Деплой
 
@@ -73,12 +83,16 @@ app/                         маршруты Next.js
   profile/page.tsx           профиль
 components/                  интерфейс и провайдеры
 lib/
-  winscaler-tests.ts         единственный источник реальных тестов
+  winscaler-tests.ts         два стартовых отчёта с ручными описаниями
+  generated-tests.json       отчёты, созданные из данных Worker
   data.ts                    игры, демо-данные, общие экспорты
   types.ts                   типы данных
   asset.ts                   пути с учётом basePath
+scripts/sync-tests.mjs       синхронизация отчётов Worker с сайтом
+datos/tests/                 JSON-отчёты и index.json от Worker
+imagenes/tests/              скриншоты от Worker
 public/imagenes/steam/       обложки Steam
-public/imagenes/tests/       скриншоты отчётов
+public/imagenes/tests/       копия скриншотов для статического экспорта
 supabase/schema.sql          схема для опционального Supabase
 .github/workflows/pages.yml  сборка и деплой на GitHub Pages
 ```
@@ -87,11 +101,23 @@ supabase/schema.sql          схема для опционального Supaba
 
 ## Данные тестов
 
-Реальные отчёты лежат в `lib/winscaler-tests.ts` и экспортируются из
-`lib/data.ts` как `tests`. Демо-отчёты оставлены в `archivedDemoTests` и не
+Два стартовых отчёта с ручными русскими описаниями лежат в
+`lib/winscaler-tests.ts`. Отчёты Worker попадают в `datos/tests/index.json`,
+превращаются в `lib/generated-tests.json` и объединяются с ручными в
+`lib/data.ts` как `tests`.
+
+Если отчёт с одинаковым `id` есть в обоих источниках, побеждает ручная версия
+из `winscaler-tests.ts`. Демо-отчёты оставлены в `archivedDemoTests` и не
 показываются.
 
-Чтобы добавить отчёт:
+После нового отчёта Worker локальную копию можно обновить так:
+
+```bash
+git pull
+npm run sync:tests
+```
+
+Ручное добавление отчёта разработчиком:
 
 1. Добавь объект типа `Test` в `winscalerTests`.
 2. Укажи существующий `gameSlug` из `games`.
@@ -116,9 +142,12 @@ cp .env.example .env.local
 
 ## Старая статическая версия
 
-Файлы `index.html`, `tests.html`, `css/`, `js/` и `datos/` в корне — прежняя
-версия сайта. GitHub Pages публикует только `out/`, поэтому для текущего
-приложения их менять не нужно.
+Файлы `index.html`, `tests.html`, `css/` и `js/` в корне — прежняя версия
+сайта. GitHub Pages публикует только `out/`, поэтому для текущего приложения
+их менять не нужно.
+
+При этом `datos/tests/` и `imagenes/tests/` не устарели: именно туда Worker
+коммитит новые отчёты, а сборка переносит их в Next-сайт.
 
 ## Масштаб и мобильные экраны
 

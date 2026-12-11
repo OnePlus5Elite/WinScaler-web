@@ -41,8 +41,9 @@ export default function TestsPage() {
               <span className="eyebrow">Автопубликация</span>
               <h2>Публикация только из эмулятора</h2>
               <p className="muted">
-                Ручная форма отключена. Отчёты создаёт WinScaler или другой
-                эмулятор, подключённый к сайту, — автоматически после замера.
+                Ручная форма отключена. WinScaler отправляет отчёт в Cloudflare
+                Worker, тот коммитит его в репозиторий, а GitHub Pages
+                пересобирает каталог автоматически.
               </p>
             </div>
             <Zap size={20} color="#5aa7ff" />
@@ -50,15 +51,15 @@ export default function TestsPage() {
           <div className="grid-3">
             <div className="detail-stat">
               <b>01</b>
-              <span>Подключите WinScaler или совместимый эмулятор к сайту.</span>
+              <span>Завершите тест в WinScaler — приложение само отправит FPS, температуры, версии и настройки.</span>
             </div>
             <div className="detail-stat">
               <b>02</b>
-              <span>Завершите тест — эмулятор сам передаст FPS, температуры, версии и настройки.</span>
+              <span>Cloudflare Worker проверит отчёт и скриншоты, затем добавит их в репозиторий сайта.</span>
             </div>
             <div className="detail-stat">
               <b>03</b>
-              <span>Отчёт появится в каталоге автоматически, без ручного ввода.</span>
+              <span>GitHub Pages пересоберёт каталог — отчёт появится без ручного ввода.</span>
             </div>
           </div>
         </div>

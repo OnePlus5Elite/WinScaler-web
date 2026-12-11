@@ -8,6 +8,7 @@ import type {
   Test,
 } from "./types";
 import { statusFromFps } from "./utils";
+import generatedTestsJson from "./generated-tests.json";
 import { winscalerTests } from "./winscaler-tests";
 
 export const games: Game[] = [
@@ -837,7 +838,13 @@ const archivedDemoTests: Test[] = [
 
 void archivedDemoTests;
 
-export const tests: Test[] = winscalerTests;
+const generatedTests = generatedTestsJson as Test[];
+const staticTestIds = new Set(winscalerTests.map((test) => test.id));
+
+export const tests: Test[] = [
+  ...winscalerTests,
+  ...generatedTests.filter((test) => !staticTestIds.has(test.id)),
+];
 
 for (const game of games) {
   const gameTests = tests.filter((test) => test.gameSlug === game.slug);
@@ -1310,10 +1317,13 @@ export const deviceResults: Record<string, DeviceResult[]> = Object.fromEntries(
   }),
 );
 
+const reportDevices = [...new Set(tests.map((test) => test.device).filter(Boolean))];
+const reportGames = [...new Set(tests.map((test) => test.game).filter(Boolean))];
+
 export const communityStats = [
   { label: "Отчётов WinScaler", value: String(tests.length), hint: "Только реальные запуски" },
-  { label: "Устройств", value: "1", hint: "OnePlus CPH2749" },
-  { label: "Игр с отчётами", value: String(new Set(tests.map((test) => test.gameSlug)).size), hint: "171 · Road to Vostok" },
+  { label: "Устройств", value: String(reportDevices.length), hint: reportDevices.slice(0, 2).join(" · ") || "—" },
+  { label: "Игр с отчётами", value: String(reportGames.length), hint: reportGames.slice(0, 2).join(" · ") || "—" },
 ];
 
 export const contributors: Contributor[] = [
