@@ -28,7 +28,7 @@ export function SiteFooter() {
             конфигурации и сравнение устройств на Android.
           </p>
           <span className="footer-note">
-            <Sparkles size={14} /> Демо-данные для витрины платформы
+            <Sparkles size={14} /> Реальные запуски WinScaler
           </span>
         </div>
 
@@ -65,7 +65,7 @@ export function SiteFooter() {
           <h4>Честность данных</h4>
           <p>
             Пользовательские результаты не являются официальными лабораторными
-            тестами. Демо-отчёты помечены значком «Демо».
+            тестами. В каталоге только реальные отчёты WinScaler.
           </p>
           <span>
             <ShieldCheck size={15} /> Без выдуманных «официальных» замеров
@@ -76,7 +76,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© 2026 Winlator Community. Демонстрационная платформа сообщества.</span>
+        <span>© 2026 Winlator Community. Платформа сообщества.</span>
         <span>Windows-игры на Android · Winlator</span>
       </div>
     </footer>

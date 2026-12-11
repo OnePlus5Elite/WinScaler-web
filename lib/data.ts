@@ -8,8 +8,26 @@ import type {
   Test,
 } from "./types";
 import { statusFromFps } from "./utils";
+import { winscalerTests } from "./winscaler-tests";
 
 export const games: Game[] = [
+  {
+    id: "171",
+    slug: "171",
+    title: "171",
+    cover: "/imagenes/steam/1269370.jpg",
+    genre: "Экшн / приключение",
+    year: 2022,
+    status: "problems",
+    score: 63,
+    reports: 1,
+    chipsets: 1,
+    devices: 1,
+    description:
+      "Открытый мир с бразильской атмосферой. Реальный запуск WinScaler на OnePlus CPH2749 дал 63 FPS в среднем, но 1% low опускался до 6.6 FPS — без запаса по стабильности кадра.",
+    highlights: ["63 FPS в среднем", "1% low — 6.6 FPS", "Turnip Gen8 V39-patched"],
+    featured: true,
+  },
   {
     id: "GTA5",
     slug: "gtav",
@@ -250,17 +268,18 @@ export const games: Game[] = [
     id: "RTV",
     slug: "roadtovostok",
     title: "Road to Vostok",
-    cover: "/imagenes/tests/20261210-220327-2eb7/1.jpg",
+    cover: "/imagenes/steam/1963610.jpg",
     genre: "Выживание",
     year: 2026,
     status: "playable",
-    score: 86,
-    reports: 3,
+    score: 62,
+    reports: 1,
     chipsets: 1,
     devices: 1,
     description:
-      "Проверенный отчёт сообщества с OnePlus CPH2749: 62 FPS в среднем и 10 FPS в 1% low на протяжении трёх минут в контейнере Winlator.",
-    highlights: ["Проверенный отчёт", "180 секунд", "Turnip Gen8 · DXVK"],
+      "Реальный запуск WinScaler на OnePlus CPH2749: 62 FPS в среднем и 10 FPS в 1% low на протяжении трёх минут. Контейнер 720p, Proton 11.0-3 arm64ec и Turnip Gen8.",
+    highlights: ["62 FPS в среднем", "180 секунд", "Turnip Gen8 V39-patched"],
+    featured: true,
   },
 ];
 
@@ -371,7 +390,7 @@ export const devices: DeviceProfile[] = [
   },
 ];
 
-export const tests: Test[] = [
+const archivedDemoTests: Test[] = [
   {
     id: "rtv-oneplus-cph2749",
     gameSlug: "roadtovostok",
@@ -815,6 +834,17 @@ export const tests: Test[] = [
     demo: true,
   },
 ];
+
+void archivedDemoTests;
+
+export const tests: Test[] = winscalerTests;
+
+for (const game of games) {
+  const gameTests = tests.filter((test) => test.gameSlug === game.slug);
+  game.reports = gameTests.length;
+  game.devices = new Set(gameTests.map((test) => test.device)).size;
+  game.chipsets = new Set(gameTests.map((test) => test.soc)).size;
+}
 
 export const presets: Preset[] = [
   {
@@ -1281,18 +1311,18 @@ export const deviceResults: Record<string, DeviceResult[]> = Object.fromEntries(
 );
 
 export const communityStats = [
-  { label: "Участников", value: "12 480", hint: "+184 за неделю" },
-  { label: "Тестов Winlator", value: "4 286", hint: "1 120 в этом месяце" },
-  { label: "Конфигураций", value: "1 132", hint: "Скачано 38K раз" },
-  { label: "Устройств", value: "860", hint: "42 чипсета" },
+  { label: "Тестов WinScaler", value: String(tests.length), hint: "Только реальные запуски" },
+  { label: "Устройств", value: "1", hint: "OnePlus CPH2749" },
+  { label: "Игр с отчётами", value: String(new Set(tests.map((test) => test.gameSlug)).size), hint: "171 · Road to Vostok" },
+  { label: "Конфигураций", value: String(presets.length), hint: "Профили Winlator" },
 ];
 
 export const contributors: Contributor[] = [
-  { name: "Nova", role: "Конфигурации и GTA V", tests: 48, reputation: 4820, color: "#e7b96a" },
-  { name: "Kite", role: "Cyberpunk / FSR", tests: 39, reputation: 4210, color: "#5aa7ff" },
-  { name: "Mira", role: "Soulslike", tests: 31, reputation: 3740, color: "#b58cff" },
+  { name: "Nova", role: "Конфигурации и GTA V", tests: 48, reputation: 4820, color: "#5aa7ff" },
+  { name: "Kite", role: "Cyberpunk / FSR", tests: 39, reputation: 4210, color: "#52d68a" },
+  { name: "Mira", role: "Soulslike", tests: 31, reputation: 3740, color: "#ffffff" },
   { name: "Route", role: "Симуляторы", tests: 27, reputation: 3105, color: "#52d68a" },
-  { name: "Pixel", role: "Minecraft / Java", tests: 24, reputation: 2860, color: "#ff9d6c" },
+  { name: "Pixel", role: "Minecraft / Java", tests: 24, reputation: 2860, color: "#ff6b6b" },
 ];
 
 export function findGame(slug: string): Game | undefined {
@@ -1319,7 +1349,9 @@ export function resultsForGame(slug: string): DeviceResult[] {
   return deviceResults[slug] ?? [];
 }
 
-export const featuredGames = games.filter((game) => game.featured).slice(0, 6);
+export const featuredGames = games
+  .filter((game) => tests.some((test) => test.gameSlug === game.slug))
+  .slice(0, 6);
 export const popularGames = [...games].sort((a, b) => b.reports - a.reports).slice(0, 8);
 export const latestTests = [...tests].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
 export const topPresets = [...presets].sort((a, b) => b.downloads - a.downloads).slice(0, 4);

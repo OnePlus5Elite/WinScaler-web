@@ -28,7 +28,7 @@ export function Ring({
   value,
   size = 76,
   stroke = 7,
-  color = "#e7b96a",
+  color = "#5aa7ff",
   label,
   suffix = "",
   className,
@@ -173,10 +173,6 @@ export function StatCard({
   );
 }
 
-export function DemoBadge() {
-  return <span className="demo-badge">Демо</span>;
-}
-
 export function GameCard({ game, compact = false }: { game: Game; compact?: boolean }) {
   const meta = STATUS_META[game.status];
   return (
@@ -228,10 +224,8 @@ export function TestCard({
           <span className="demo-badge" style={{ color: "#5aa7ff" }}>
             Локальный
           </span>
-        ) : test.demo ? (
-          <DemoBadge />
         ) : (
-          <span className="real-badge">Проверенный отчёт</span>
+          <span className="real-badge">WinScaler</span>
         )}
       </div>
       <div className="test-card-body">
@@ -255,7 +249,7 @@ export function TestCard({
             <b>{optionalNumber(test.temp, "°")}</b>
           </span>
           <span>
-            <small>Winlator</small>
+            <small>WinScaler</small>
             <b>{test.winlatorVersion}</b>
           </span>
         </div>
@@ -349,7 +343,7 @@ export function EmptyState({
 
 export function ProgressBar({
   value,
-  color = "#e7b96a",
+  color = "#5aa7ff",
   style,
 }: {
   value: number;

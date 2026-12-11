@@ -31,13 +31,13 @@ export function GameCompatTable({ results }: { results: DeviceResult[] }) {
     <div className="panel glass-card">
       <div className="panel-head">
         <div>
-          <h2>Совместимость по устройствам</h2>
+          <h2>Оценка совместимости</h2>
           <p className="muted">
-            Демо-матрица для витрины. Рядом с FPS указаны версия Winlator,
-            драйвер и контейнер.
+            Ориентировочные значения по профилям сообщества. Реальные замеры
+            WinScaler — в блоке отчётов.
           </p>
         </div>
-        <ArrowDownWideNarrow size={19} color="#e7b96a" />
+        <ArrowDownWideNarrow size={19} color="#5aa7ff" />
       </div>
 
       <div className="sort-row" style={{ marginBottom: 12 }}>

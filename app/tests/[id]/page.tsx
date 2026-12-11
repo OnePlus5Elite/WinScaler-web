@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!test) return { title: "Отчёт не найден" };
   return {
     title: `${test.game} — ${test.device}`,
-    description: `${test.game} на ${test.device} в Winlator ${test.winlatorVersion}: ${test.fpsAvg} FPS, 1% low ${test.fpsLow1}.`,
+    description: `${test.game} на ${test.device} в WinScaler ${test.winlatorVersion}: ${test.fpsAvg} FPS, 1% low ${test.fpsLow1}.`,
   };
 }
 

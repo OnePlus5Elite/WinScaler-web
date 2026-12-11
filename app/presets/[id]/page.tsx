@@ -215,7 +215,7 @@ export default async function PresetPage({ params }: Props) {
             <div className="side-panel glass-card">
               <div className="panel-head" style={{ marginBottom: 8 }}>
                 <h3 style={{ margin: 0 }}>Игра и отчёты</h3>
-                <FlaskConical size={17} color="#e7b96a" />
+                <FlaskConical size={17} color="#5aa7ff" />
               </div>
               {game ? (
                 <Link className="history-item" href={`/games/${game.slug}`}>
@@ -233,11 +233,11 @@ export default async function PresetPage({ params }: Props) {
                       <div>
                         <h4>{test.device}</h4>
                         <p>
-                          {test.fpsAvg} FPS · 1% low {test.fpsLow1} · Winlator{" "}
+                          {test.fpsAvg} FPS · 1% low {test.fpsLow1} · WinScaler{" "}
                           {test.winlatorVersion}
                         </p>
                       </div>
-                      <span className="tag">{test.demo ? "Демо" : "Проверенный"}</span>
+                      <span className="tag">WinScaler</span>
                     </Link>
                   ))
                 ) : (

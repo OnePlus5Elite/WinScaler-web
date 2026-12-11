@@ -86,12 +86,12 @@ export function TestPublishForm() {
     gpu: firstDevice.gpu,
     ram: firstDevice.ram,
     android: firstDevice.android,
-    winlatorVersion: "7.1",
-    wine: "Wine 9.0",
-    box64: "Box64 0.3.2",
-    driver: "Turnip 25.0",
-    dxvk: "DXVK 2.4.1",
-    vkd3d: "VKD3D 3.1",
+    winlatorVersion: "0.0.2-dev.78",
+    wine: "Proton 11.0-3 arm64ec",
+    box64: "—",
+    driver: "Turnip Gen8 V39-patched",
+    dxvk: "—",
+    vkd3d: "—",
     components: "",
     containerResolution: "1280x720",
     fpsAvg: "",
@@ -186,7 +186,7 @@ export function TestPublishForm() {
       return;
     }
     if (!form.winlatorVersion.trim() || !form.driver.trim()) {
-      setError("Укажите версию Winlator и драйвер GPU.");
+      setError("Укажите версию WinScaler и драйвер GPU.");
       return;
     }
     const fpsAvg = Number(form.fpsAvg);
@@ -289,14 +289,14 @@ export function TestPublishForm() {
     <div className="publish-panel glass-card" id="publish">
       <div className="panel-head">
         <div>
-          <span className="eyebrow">Новый отчёт Winlator</span>
+          <span className="eyebrow">Новый отчёт WinScaler</span>
           <h2>Опубликовать тест</h2>
           <p>
-            Укажите устройство, версии Winlator и компонентов, результаты замера
+            Укажите устройство, версии WinScaler и компонентов, результаты замера
             и настройки. Отчёт сохранится локально в этом браузере.
           </p>
         </div>
-        <FlaskConical size={22} color="#e7b96a" />
+        <FlaskConical size={22} color="#5aa7ff" />
       </div>
 
       {!user ? (
@@ -316,7 +316,7 @@ export function TestPublishForm() {
             <div>
               <span className="form-step">01</span>
               <h3>Игра и устройство</h3>
-              <p>Запуск Windows-игры через Winlator на конкретном Android-устройстве.</p>
+              <p>Запуск Windows-игры через WinScaler на конкретном Android-устройстве.</p>
             </div>
           </div>
           <div className="field-grid">
@@ -420,13 +420,13 @@ export function TestPublishForm() {
           <div className="form-section-head">
             <div>
               <span className="form-step">02</span>
-              <h3>Winlator и компоненты</h3>
+              <h3>WinScaler и компоненты</h3>
               <p>Эти версии должны совпадать с реальным запуском.</p>
             </div>
           </div>
           <div className="field-grid field-grid-3">
             <div className="field">
-              <label htmlFor="test-winlator">Версия Winlator</label>
+              <label htmlFor="test-winlator">Версия WinScaler</label>
               <input
                 id="test-winlator"
                 value={form.winlatorVersion}
@@ -609,7 +609,7 @@ export function TestPublishForm() {
               <h3>Доказательства и комментарий</h3>
               <p>Скриншоты и видео помогают проверить условия запуска.</p>
             </div>
-            <Clapperboard size={20} color="#e7b96a" />
+            <Clapperboard size={20} color="#5aa7ff" />
           </div>
           <div className="field-grid">
             <div className="field field-full">

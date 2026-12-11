@@ -31,16 +31,20 @@ import {
   findGame,
   games,
   latestTests,
-  resultsForGame,
   tests,
   topPresets,
 } from "@/lib/data";
-import { STATUS_META, initials, optionalNumber } from "@/lib/utils";
+import {
+  STATUS_META,
+  formatDuration,
+  initials,
+  optionalNumber,
+  statusFromFps,
+} from "@/lib/utils";
 
 export default function HomePage() {
-  const heroGame = findGame("roadtovostok");
   const heroTest = tests[0];
-  const topDevices = resultsForGame("gtav").slice(0, 4);
+  const heroGame = findGame(heroTest.gameSlug);
   const statuses = ["playable", "ingame", "problems", "menu", "broken", "unknown"] as const;
 
   return (
@@ -70,7 +74,7 @@ export default function HomePage() {
               </div>
               <div className="hero-trust">
                 <span>
-                  <i /> Отчёты Winlator
+                  <i /> Реальные отчёты WinScaler
                 </span>
                 <span>
                   <ShieldCheck size={13} /> Условия теста рядом с FPS
@@ -83,16 +87,19 @@ export default function HomePage() {
 
             <Reveal delay={0.12} className="hero-showcase glass-card">
               <div className="hero-showcase-main">
-                <img src={asset(heroTest.cover)} alt="Road to Vostok на Android через Winlator" />
+                <img
+                  src={asset(heroTest.cover)}
+                  alt={`${heroTest.game} на Android через WinScaler`}
+                />
                 <div className="hero-showcase-scrim" />
                 <div className="hero-showcase-top">
                   <StatusPill status={heroGame?.status ?? "playable"} compact />
-                  <Tag tone="green">{heroTest.demo ? "Демо-отчёт" : "Проверенный отчёт"}</Tag>
+                  <Tag tone="green">Проверенный отчёт WinScaler</Tag>
                 </div>
                 <div className="hero-showcase-info">
-                  <h3>Road to Vostok</h3>
+                  <h3>{heroTest.game}</h3>
                   <p>
-                    {heroTest.device} · Winlator {heroTest.winlatorVersion} ·{" "}
+                    {heroTest.device} · WinScaler {heroTest.winlatorVersion} ·{" "}
                     {heroTest.driver}
                   </p>
                   <div className="hero-mini-stats">
@@ -110,19 +117,19 @@ export default function HomePage() {
               </div>
               <div className="floating-score">
                 <Ring
-                  value={heroGame?.score ?? 86}
+                  value={heroGame?.score ?? 63}
                   size={78}
                   stroke={6}
-                  color="#e7b96a"
+                  color="#5aa7ff"
                   suffix="%"
                   label="рейтинг"
                 />
               </div>
               <div className="hero-note">
-                <Sparkles size={15} color="#e7b96a" />
+                <Sparkles size={15} color="#5aa7ff" />
                 <span>
-                  <b>3 минуты</b> проверенного замера. Условия контейнера и
-                  драйвера указаны рядом с результатом.
+                  <b>{formatDuration(heroTest.duration)}</b> реального замера.
+                  Условия контейнера и драйвера указаны рядом с результатом.
                 </span>
               </div>
             </Reveal>
@@ -162,42 +169,42 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="Совместимость"
             title="Сначала устройство, потом конфигурация"
-            description="Смотри средний FPS, 1% low, температуру и версию Winlator на конкретном чипсете. Или проверь всю библиотеку Windows-игр."
+            description="Смотри средний FPS, 1% low, температуру и версию WinScaler на конкретном чипсете. Или проверь всю библиотеку Windows-игр."
             action={<TextLink href="/compatibility">Открыть матрицу</TextLink>}
           />
           <div className="grid-2">
             <div className="panel glass-card">
               <div className="panel-head">
                 <div>
-                  <h2>GTA V на топ-устройствах</h2>
-                  <p className="muted">Демо-матрица запуска через Winlator</p>
+                  <h2>Последние запуски WinScaler</h2>
+                  <p className="muted">Только реальные отчёты, без демо-записей</p>
                 </div>
-                <Tag tone="gold">720p · DXVK</Tag>
+                <Tag tone="blue">WinScaler</Tag>
               </div>
               <div className="table-shell">
                 <table className="device-table">
                   <thead>
                     <tr>
-                      <th>Устройство</th>
-                      <th>Winlator</th>
+                      <th>Игра</th>
+                      <th>WinScaler</th>
                       <th>Средний</th>
                       <th>1% low</th>
                       <th>Статус</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {topDevices.map((row) => (
-                      <tr key={row.id}>
+                    {latestTests.map((test) => (
+                      <tr key={test.id}>
                         <td>
-                          <span className="device-name">{row.device}</span>
+                          <span className="device-name">{test.game}</span>
                           <br />
-                          <span className="dim">{row.driver}</span>
+                          <span className="dim">{test.device}</span>
                         </td>
-                        <td>{row.winlatorVersion}</td>
-                        <td className="fps-cell">{row.avgFps}</td>
-                        <td>{row.low1}</td>
+                        <td>{test.winlatorVersion}</td>
+                        <td className="fps-cell">{test.fpsAvg}</td>
+                        <td>{test.fpsLow1}</td>
                         <td>
-                          <StatusPill status={row.status} compact />
+                          <StatusPill status={statusFromFps(test.fpsAvg)} compact />
                         </td>
                       </tr>
                     ))}
@@ -212,7 +219,7 @@ export default function HomePage() {
                   <h2>Статусы библиотеки</h2>
                   <p className="muted">Что происходит с Windows-играми в Winlator</p>
                 </div>
-                <Cpu size={20} color="#e7b96a" />
+                <Cpu size={20} color="#5aa7ff" />
               </div>
               <div className="status-breakdown">
                 {statuses.map((status) => {
@@ -237,7 +244,7 @@ export default function HomePage() {
               <div className="hero-note" style={{ marginTop: 16 }}>
                 <CheckCircle2 size={15} color="#52d68a" />
                 <span>
-                  Нет игры в списке? Отправь отчёт с версией Winlator и
+                  Нет игры в списке? Отправь отчёт с версией WinScaler и
                   конфигурацией контейнера.
                 </span>
               </div>
@@ -251,7 +258,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="Свежие замеры"
             title="Отчёты с понятными условиями"
-            description="Проверенный отчёт Winlator и демонстрационные записи для витрины платформы. Версия эмулятора и драйвер всегда рядом."
+            description="Реальные запуски в WinScaler: средний FPS, 1% low, температура, версия эмулятора и драйвер."
             action={<TextLink href="/tests">Все тесты</TextLink>}
           />
           <div className="grid-4">
@@ -293,7 +300,7 @@ export default function HomePage() {
                   <h2>Топ участников</h2>
                   <p className="muted">По репутации и вкладу в отчёты</p>
                 </div>
-                <Users size={20} color="#e7b96a" />
+                <Users size={20} color="#5aa7ff" />
               </div>
               <div className="contributors">
                 {contributors.slice(0, 4).map((person) => (
@@ -320,21 +327,21 @@ export default function HomePage() {
                   <h2>Как это работает</h2>
                   <p className="muted">Три шага до полезного отчёта</p>
                 </div>
-                <Zap size={20} color="#e7b96a" />
+                <Zap size={20} color="#5aa7ff" />
               </div>
               <div className="steps">
                 <div className="step">
                   <span>01</span>
                   <div>
                     <h4>Запусти Windows-игру</h4>
-                    <p>Через Winlator на своём Android-устройстве.</p>
+                    <p>Через WinScaler на своём Android-устройстве.</p>
                   </div>
                 </div>
                 <div className="step">
                   <span>02</span>
                   <div>
                     <h4>Сними метрики</h4>
-                    <p>FPS, 1% low, температуру, версию Winlator и драйвер.</p>
+                    <p>FPS, 1% low, температуру, версию WinScaler и драйвер.</p>
                   </div>
                 </div>
                 <div className="step">

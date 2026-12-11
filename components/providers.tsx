@@ -67,7 +67,7 @@ const KEYS = {
   comments: "gamebench:comments",
 };
 
-const COLORS = ["#e7b96a", "#5aa7ff", "#b58cff", "#52d68a", "#ff9d6c"];
+const COLORS = ["#5aa7ff", "#52d68a", "#ffffff", "#ff6b6b", "#5aa7ff"];
 
 function readJson<T>(key: string, fallback: T): T {
   if (typeof window === "undefined") return fallback;
@@ -211,7 +211,7 @@ export function Providers({ children }: { children: ReactNode }) {
       email: "nova@winlator.community",
       joined: "2026-01-18",
       reputation: 4820,
-      color: "#e7b96a",
+      color: "#5aa7ff",
     };
     writeJson(KEYS.session, demo);
     setUser(demo);

@@ -89,7 +89,7 @@ export default function CommunityPage() {
                       {test.author} опубликовал отчёт {test.game}
                     </h3>
                     <p>
-                      {test.device} · Winlator {test.winlatorVersion} · {test.fpsAvg} FPS · 1% low {test.fpsLow1}
+                      {test.device} · WinScaler {test.winlatorVersion} · {test.fpsAvg} FPS · 1% low {test.fpsLow1}
                     </p>
                   </div>
                   <span className="feed-meta">{formatDate(test.date)}</span>
@@ -124,7 +124,7 @@ export default function CommunityPage() {
                 <h2>Топ участников</h2>
                 <p className="muted">Репутация и количество отчётов</p>
               </div>
-              <Users size={20} color="#e7b96a" />
+              <Users size={20} color="#5aa7ff" />
             </div>
             <div className="contributors">
               {contributors.map((person) => (
@@ -146,7 +146,7 @@ export default function CommunityPage() {
               ))}
             </div>
             <div className="hero-note" style={{ marginTop: 12 }}>
-              <Sparkles size={14} color="#e7b96a" />
+              <Sparkles size={14} color="#5aa7ff" />
               <span>
                 Репутация растёт за полезные отчёты, конфигурации и ответы в
                 комментариях.

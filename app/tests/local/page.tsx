@@ -4,7 +4,7 @@ import { LocalTestDetail } from "@/components/local-test-detail";
 
 export const metadata: Metadata = {
   title: "Локальный отчёт",
-  description: "Отчёт Winlator, сохранённый в этом браузере.",
+  description: "Отчёт WinScaler, сохранённый в этом браузере.",
 };
 
 export default function LocalTestPage() {

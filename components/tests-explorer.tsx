@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 const PAGE_SIZE = 6;
 
-type Kind = "all" | "real" | "demo" | "local";
+type Kind = "all" | "local";
 
 export function TestsExplorer() {
   const { userTests } = useApp();
@@ -38,8 +38,6 @@ export function TestsExplorer() {
     const text = query.trim().toLowerCase();
     const rows = all.filter(({ test, local }) => {
       if (kind === "local" && !local) return false;
-      if (kind === "real" && (local || test.demo)) return false;
-      if (kind === "demo" && (local || !test.demo)) return false;
       if (!text) return true;
       return `${test.game} ${test.device} ${test.manufacturer} ${test.model} ${test.cpu} ${test.soc} ${test.gpu} ${test.winlatorVersion} ${test.driver} ${test.author}`
         .toLowerCase()
@@ -63,7 +61,7 @@ export function TestsExplorer() {
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Windows-игра, устройство, Winlator или автор…"
+            placeholder="Windows-игра, устройство, WinScaler или автор…"
             aria-label="Поиск тестов"
           />
         </div>
@@ -71,8 +69,6 @@ export function TestsExplorer() {
           {(
             [
               ["all", "Все"],
-              ["real", "Проверенные"],
-              ["demo", "Демо"],
               ["local", `Мои (${userTests.length})`],
             ] as Array<[Kind, string]>
           ).map(([value, label]) => (

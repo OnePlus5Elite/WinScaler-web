@@ -91,7 +91,7 @@ export interface Test {
   containerResolution: string;
   fpsAvg: number;
   fpsMin: number;
-  fpsMax: number;
+  fpsMax?: number;
   fpsLow1: number;
   duration: number;
   temp?: number;

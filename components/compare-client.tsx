@@ -13,7 +13,7 @@ const CONDITION_FIELDS: Array<[string, keyof ReturnType<typeof testsForGame>[num
   ["GPU", "gpu"],
   ["RAM", "ram"],
   ["Android", "android"],
-  ["Winlator", "winlatorVersion"],
+  ["WinScaler", "winlatorVersion"],
   ["Wine", "wine"],
   ["Box64 / FEXCore", "box64"],
   ["Драйвер GPU", "driver"],
@@ -42,19 +42,19 @@ export function CompareClient({ initialGame = "gtav" }: { initialGame?: string }
         label: "Средний FPS",
         a: testA.fpsAvg,
         b: testB.fpsAvg,
-        max: Math.max(testA.fpsMax, testB.fpsMax, testA.fpsAvg, testB.fpsAvg, 1),
+        max: Math.max(testA.fpsMax ?? 0, testB.fpsMax ?? 0, testA.fpsAvg, testB.fpsAvg, 1),
       },
       {
         label: "1% low",
         a: testA.fpsLow1,
         b: testB.fpsLow1,
-        max: Math.max(testA.fpsMax, testB.fpsMax, testA.fpsLow1, testB.fpsLow1, 1),
+        max: Math.max(testA.fpsMax ?? 0, testB.fpsMax ?? 0, testA.fpsLow1, testB.fpsLow1, 1),
       },
       {
         label: "Максимум",
-        a: testA.fpsMax,
-        b: testB.fpsMax,
-        max: Math.max(testA.fpsMax, testB.fpsMax, 1),
+        a: testA.fpsMax ?? 0,
+        b: testB.fpsMax ?? 0,
+        max: Math.max(testA.fpsMax ?? 0, testB.fpsMax ?? 0, 1),
       },
       {
         label: "Температура",
@@ -174,7 +174,7 @@ export function CompareClient({ initialGame = "gtav" }: { initialGame?: string }
               <div className="compare-metric-head">
                 <span>{metric.label}</span>
                 <span>
-                  <b style={{ color: "#e7b96a" }}>{metric.a}</b> vs{" "}
+                  <b style={{ color: "#5aa7ff" }}>{metric.a}</b> vs{" "}
                   <b style={{ color: "#5aa7ff" }}>{metric.b}</b>
                 </span>
               </div>
@@ -199,14 +199,14 @@ export function CompareClient({ initialGame = "gtav" }: { initialGame?: string }
           ))}
           <div className="compare-legend">
             <span>
-              <i style={{ background: "#e7b96a" }} /> {testA.device}
+              <i style={{ background: "#5aa7ff" }} /> {testA.device}
             </span>
             <span>
               <i style={{ background: "#5aa7ff" }} /> {testB.device}
             </span>
           </div>
           <div className="hero-note" style={{ marginTop: 14 }}>
-            <AlertTriangle size={14} color="#e7b96a" />
+            <AlertTriangle size={14} color="#5aa7ff" />
             <span>1% low важнее среднего FPS: именно он показывает просадки.</span>
           </div>
         </div>
@@ -217,7 +217,7 @@ export function CompareClient({ initialGame = "gtav" }: { initialGame?: string }
               <h2>Температура и статус</h2>
               <p className="muted">Условия должны совпадать для честной оценки</p>
             </div>
-            <ArrowLeftRight size={19} color="#e7b96a" />
+            <ArrowLeftRight size={19} color="#5aa7ff" />
           </div>
           <div className="temperature-pair">
             {[testA, testB].map((test, index) => (
@@ -262,8 +262,8 @@ export function CompareClient({ initialGame = "gtav" }: { initialGame?: string }
                 </tr>
                 <tr>
                   <th>Максимум</th>
-                  <td>{testA.fpsMax}</td>
-                  <td>{testB.fpsMax}</td>
+                  <td>{optionalNumber(testA.fpsMax)}</td>
+                  <td>{optionalNumber(testB.fpsMax)}</td>
                 </tr>
                 <tr>
                   <th>Длительность</th>

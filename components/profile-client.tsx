@@ -459,7 +459,7 @@ export function ProfileClient() {
               <h2>Активность</h2>
               <p className="muted">Коротко о вкладе</p>
             </div>
-            <Sparkles size={18} color="#e7b96a" />
+            <Sparkles size={18} color="#5aa7ff" />
           </div>
           <div className="grid-3">
             <div className="detail-stat">
@@ -524,21 +524,21 @@ export function ProfileClient() {
                 <h4>Опубликовать отчёт</h4>
                 <p>Добавить локальный отчёт</p>
               </div>
-              <FlaskConical size={15} color="#e7b96a" />
+              <FlaskConical size={15} color="#5aa7ff" />
             </Link>
             <Link className="history-item" href="/presets">
               <div>
                 <h4>Найти конфигурацию</h4>
                 <p>Готовые настройки Winlator</p>
               </div>
-              <UserRound size={15} color="#e7b96a" />
+              <UserRound size={15} color="#5aa7ff" />
             </Link>
             <Link className="history-item" href="/community">
               <div>
                 <h4>Сообщество</h4>
                 <p>Люди и отчёты</p>
               </div>
-              <Sparkles size={15} color="#e7b96a" />
+              <Sparkles size={15} color="#5aa7ff" />
             </Link>
           </div>
         </div>

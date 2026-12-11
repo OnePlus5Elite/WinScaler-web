@@ -22,12 +22,12 @@ export default function CompatibilityPage() {
         <span className="eyebrow">Матрица запуска</span>
         <h1>Совместимость без догадок</h1>
         <p>
-          {total}+ комбинаций «Windows-игра × устройство» в демо-матрице Winlator.
-          Фильтруйте по статусу, ищите свой чипсет и смотрите средний FPS с 1%
-          low рядом с версией эмулятора и драйвером.
+          {total}+ комбинаций «Windows-игра × устройство» в ориентировочной
+          матрице Winlator. Фильтруйте по статусу, ищите свой чипсет и смотрите
+          средний FPS с 1% low рядом с версией эмулятора и драйвером.
         </p>
         <div className="hero-trust" style={{ marginTop: 16 }}>
-          <Tag tone="gold">
+          <Tag tone="blue">
             <Gauge size={12} /> {total} конфигураций
           </Tag>
           <Tag>

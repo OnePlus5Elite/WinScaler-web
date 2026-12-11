@@ -139,7 +139,7 @@ export default async function GamePage({ params }: Props) {
                   <div className="setting-row" key={item}>
                     <span>{item}</span>
                     <b>
-                      <Sparkles size={12} color="#e7b96a" />
+                      <Sparkles size={12} color="#5aa7ff" />
                     </b>
                   </div>
                 ))}
@@ -149,7 +149,7 @@ export default async function GamePage({ params }: Props) {
             <div className="side-panel glass-card">
               <div className="panel-head" style={{ marginBottom: 8 }}>
                 <h3 style={{ margin: 0 }}>Отчёты</h3>
-                <FlaskConical size={17} color="#e7b96a" />
+                <FlaskConical size={17} color="#5aa7ff" />
               </div>
               {gameTests.length ? (
                 <div className="report-list">
@@ -159,13 +159,11 @@ export default async function GamePage({ params }: Props) {
                         <div>
                           <h3>{test.device}</h3>
                           <p>
-                            Winlator {test.winlatorVersion} · {test.driver} ·{" "}
+                            WinScaler {test.winlatorVersion} · {test.driver} ·{" "}
                             {test.containerResolution}
                           </p>
                         </div>
-                        <Tag tone={test.demo ? "muted" : "green"}>
-                          {test.demo ? "Демо" : "Реальный"}
-                        </Tag>
+                        <Tag tone="green">WinScaler</Tag>
                       </div>
                       <div className="report-metrics">
                         <span>
@@ -210,7 +208,7 @@ export default async function GamePage({ params }: Props) {
             <div className="side-panel glass-card">
               <div className="panel-head" style={{ marginBottom: 8 }}>
                 <h3 style={{ margin: 0 }}>Конфигурации</h3>
-                <Download size={17} color="#e7b96a" />
+                <Download size={17} color="#5aa7ff" />
               </div>
               {gamePresets.length ? (
                 <div className="history-list">
@@ -268,9 +266,9 @@ export default async function GamePage({ params }: Props) {
           </Link>
         </div>
         <p className="dim" style={{ marginTop: 12, fontSize: 10 }}>
-          Последнее обновление данных: {formatDate("2026-12-10")}. Демо-строки
-          совместимости рассчитаны для витрины Winlator и не являются
-          лабораторными измерениями. Проверенные отчёты отмечены отдельно.
+          Последнее обновление данных: {formatDate("2026-12-11")}. В отчётах —
+          только реальные запуски WinScaler. Матрица совместимости показывает
+          ориентировочную оценку по профилям сообщества, а не лабораторный замер.
         </p>
       </section>
     </div>

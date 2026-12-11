@@ -19,14 +19,14 @@ export const STATUS_META: Record<
   problems: {
     label: "Работает с проблемами",
     short: "С проблемами",
-    color: "#f2c14e",
-    soft: "rgba(242, 193, 78, 0.14)",
+    color: "#ffb3b3",
+    soft: "rgba(255, 107, 107, 0.12)",
   },
   menu: {
     label: "Только меню",
     short: "Меню",
-    color: "#e9a84e",
-    soft: "rgba(233, 168, 78, 0.14)",
+    color: "#ff8a8a",
+    soft: "rgba(255, 107, 107, 0.16)",
   },
   broken: {
     label: "Не запускается",
@@ -37,8 +37,8 @@ export const STATUS_META: Record<
   unknown: {
     label: "Нет подтверждённых тестов",
     short: "Нет тестов",
-    color: "#8a857c",
-    soft: "rgba(138, 133, 124, 0.14)",
+    color: "#a6b5c2",
+    soft: "rgba(166, 181, 194, 0.12)",
   },
 };
 
@@ -88,9 +88,9 @@ export function cn(...values: Array<string | false | null | undefined>): string 
 }
 
 export function temperatureTone(temp?: number): string {
-  if (typeof temp !== "number") return "#777065";
+  if (typeof temp !== "number") return "#778a98";
   if (temp >= 80) return "#ff6b6b";
-  if (temp >= 70) return "#f2c14e";
+  if (temp >= 70) return "#ffffff";
   return "#52d68a";
 }
 

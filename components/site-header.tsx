@@ -128,7 +128,7 @@ export function SiteHeader() {
               <Link href="/profile">Профиль</Link>
             </nav>
             <div className="drawer-footer">
-              <span>Демо-данные сообщества</span>
+              <span>Только реальные отчёты WinScaler</span>
               <span>Windows · Winlator</span>
             </div>
           </div>

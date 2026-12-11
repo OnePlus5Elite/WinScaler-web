@@ -27,7 +27,7 @@ export default function GamesPage() {
             <Gamepad2 size={12} /> {games.length} игр
           </Tag>
           <Tag tone="green">{playable} полностью играбельны</Tag>
-          <Tag>Демо и проверенные отчёты разделены</Tag>
+          <Tag>Только реальные отчёты WinScaler</Tag>
         </div>
       </section>
 

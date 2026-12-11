@@ -67,7 +67,7 @@ export function TestDetail({ test }: { test: Test }) {
   const list = comments[likeKey] ?? [];
   const likeCount = test.likes + (liked ? 1 : 0);
   const isLocal = test.id.startsWith("local-");
-  const maxFps = Math.max(test.fpsMax, test.fpsAvg, 1);
+  const maxFps = Math.max(test.fpsMax ?? 0, test.fpsAvg, 1);
 
   function share() {
     navigator.clipboard
@@ -106,14 +106,10 @@ export function TestDetail({ test }: { test: Test }) {
         </div>
         <div className="test-detail-summary glass-card">
           <div className="game-hero-tags">
-            <Tag tone={test.demo ? "muted" : isLocal ? "blue" : "green"}>
-              {test.demo
-                ? "Демо-отчёт"
-                : isLocal
-                  ? "Локальный отчёт"
-                  : "Проверенный отчёт Winlator"}
+            <Tag tone={isLocal ? "blue" : "green"}>
+              {isLocal ? "Локальный отчёт" : "Реальный отчёт WinScaler"}
             </Tag>
-            <Tag tone="gold">Winlator {test.winlatorVersion}</Tag>
+            <Tag tone="gold">WinScaler {test.winlatorVersion}</Tag>
             <StatusPill status={statusFromFps(test.fpsAvg)} compact />
           </div>
           <h1>{test.game}</h1>
@@ -136,7 +132,7 @@ export function TestDetail({ test }: { test: Test }) {
               </span>
               <span>
                 Макс.
-                <b>{test.fpsMax}</b>
+                <b>{optionalNumber(test.fpsMax)}</b>
               </span>
               <span>
                 Темп.
@@ -201,7 +197,7 @@ export function TestDetail({ test }: { test: Test }) {
                     {formatDate(test.date)}
                   </p>
                 </div>
-                <BarChart3 size={20} color="#e7b96a" />
+                <BarChart3 size={20} color="#5aa7ff" />
               </div>
               <div className="bar-row">
                 <div className="bar-label">
@@ -252,32 +248,32 @@ export function TestDetail({ test }: { test: Test }) {
                   {test.fpsMin}
                 </span>
               </div>
-              <div className="bar-row">
-                <div className="bar-label">
-                  <b>Максимальный</b>
-                  лучший кадр
+              {typeof test.fpsMax === "number" ? (
+                <div className="bar-row">
+                  <div className="bar-label">
+                    <b>Максимальный</b>
+                    лучший кадр
+                  </div>
+                  <div className="bar-track">
+                    <div
+                      className="bar-fill"
+                      style={{
+                        width: "100%",
+                        background: "linear-gradient(90deg, #1f7a4a, #52d68a)",
+                      }}
+                    />
+                  </div>
+                  <span className="bar-value" style={{ color: "#52d68a" }}>
+                    {test.fpsMax}
+                  </span>
                 </div>
-                <div className="bar-track">
-                  <div
-                    className="bar-fill"
-                    style={{
-                      width: "100%",
-                      background: "linear-gradient(90deg, #3c6d4d, #52d68a)",
-                    }}
-                  />
-                </div>
-                <span className="bar-value" style={{ color: "#52d68a" }}>
-                  {test.fpsMax}
-                </span>
-              </div>
+              ) : null}
               <div className="hero-note" style={{ marginTop: 16 }}>
                 <ShieldCheck size={15} color="#52d68a" />
                 <span>
-                  {test.demo
-                    ? "Это демонстрационный отчёт для витрины Winlator. Не официальное лабораторное измерение."
-                    : isLocal
-                      ? "Локальный отчёт пользователя. Условия запуска указаны в карточке, но замер не проходил модерацию."
-                      : "Проверенный отчёт Winlator с указанными версиями компонентов и условиями запуска."}
+                  {isLocal
+                    ? "Локальный отчёт пользователя. Условия запуска указаны в карточке, но замер не проходил модерацию."
+                    : "Реальный запуск WinScaler с указанными версиями компонентов и условиями запуска."}
                 </span>
               </div>
             </div>
@@ -318,7 +314,7 @@ export function TestDetail({ test }: { test: Test }) {
                 <h3 style={{ margin: 0 }}>Условия запуска</h3>
               </div>
               <div className="preset-components">
-                <div><small>Winlator</small><b>{test.winlatorVersion}</b></div>
+                <div><small>WinScaler</small><b>{test.winlatorVersion}</b></div>
                 <div><small>Wine</small><b>{test.wine}</b></div>
                 <div><small>Box64 / FEXCore</small><b>{test.box64}</b></div>
                 <div><small>Драйвер GPU</small><b>{test.driver}</b></div>
@@ -339,7 +335,7 @@ export function TestDetail({ test }: { test: Test }) {
             <div className="side-panel glass-card">
               <h3>Автор</h3>
               <div className="contributor">
-                <span className="avatar" style={{ background: "#e7b96a22", color: "#e7b96a" }}>
+                <span className="avatar" style={{ background: "#5aa7ff22", color: "#5aa7ff" }}>
                   <UserRound size={18} />
                 </span>
                 <div>
@@ -348,7 +344,7 @@ export function TestDetail({ test }: { test: Test }) {
                     <CalendarDays size={10} /> {formatDate(test.date)}
                   </p>
                 </div>
-                <Tag tone="gold">{isLocal ? "Локальный" : "Winlator"}</Tag>
+                <Tag tone="gold">{isLocal ? "Локальный" : "WinScaler"}</Tag>
               </div>
               <Link
                 className="btn btn-ghost btn-small btn-full"
