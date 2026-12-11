@@ -5,18 +5,17 @@ import { useState, type FormEvent } from "react";
 import {
   Bell,
   CalendarDays,
-  FlaskConical,
   LogOut,
   Mail,
   ShieldCheck,
   Sparkles,
+  Zap,
 } from "lucide-react";
 import { useApp } from "@/components/providers";
-import { EmptyState, Tag, TestCard } from "@/components/ui";
+import { Tag } from "@/components/ui";
 import { formatDate, initials } from "@/lib/utils";
 
 type Mode = "login" | "register";
-type Tab = "tests" | "settings";
 
 export function ProfileClient() {
   const {
@@ -26,12 +25,10 @@ export function ProfileClient() {
     register,
     demoLogin,
     logout,
-    userTests,
     likes,
     pushToast,
   } = useApp();
   const [mode, setMode] = useState<Mode>("login");
-  const [tab, setTab] = useState<Tab>("tests");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -172,11 +169,11 @@ export function ProfileClient() {
           <div className="settings-list">
             <div className="setting-row">
               <span>Публикация отчётов</span>
-              <b>Локально</b>
+              <b>Из эмулятора</b>
             </div>
             <div className="setting-row">
-              <span>Локальные тесты</span>
-              <b>Да</b>
+              <span>Ручная форма</span>
+              <b>Отключена</b>
             </div>
             <div className="setting-row">
               <span>Лайки и комментарии</span>
@@ -215,110 +212,60 @@ export function ProfileClient() {
             </button>
           </div>
 
-          <div className="auth-tabs">
-            <button
-              type="button"
-              className={tab === "tests" ? "active" : ""}
-              onClick={() => setTab("tests")}
-            >
-              Мои отчёты ({userTests.length})
-            </button>
-            <button
-              type="button"
-              className={tab === "settings" ? "active" : ""}
-              onClick={() => setTab("settings")}
-            >
-              Настройки
-            </button>
-          </div>
-
-          {tab === "tests" ? (
-            userTests.length ? (
-              <div className="grid-2">
-                {userTests.map((test) => (
-                  <TestCard
-                    key={test.id}
-                    test={test}
-                    href={`/tests/local?id=${test.id}`}
-                    local
-                  />
-                ))}
-              </div>
-            ) : (
-              <EmptyState
-                title="Пока нет отчётов"
-                text="Опубликуйте первый отчёт — он сохранится в этом браузере и появится здесь."
-                action={
-                  <Link className="btn btn-gold btn-small" href="/tests#publish">
-                    <FlaskConical size={14} /> Создать отчёт
-                  </Link>
-                }
-              />
-            )
-          ) : null}
-
-          {tab === "settings" ? (
-            <div>
-              <div className="settings-list">
-                <div className="setting-row">
-                  <span>Имя</span>
-                  <b>{user.name}</b>
-                </div>
-                <div className="setting-row">
-                  <span>E-mail</span>
-                  <b>{user.email}</b>
-                </div>
-                <div className="setting-row">
-                  <span>Дата регистрации</span>
-                  <b>{formatDate(user.joined)}</b>
-                </div>
-                <div className="setting-row">
-                  <span>Лайков поставлено</span>
-                  <b>{likes.length}</b>
-                </div>
-                <div className="setting-row">
-                  <span>Локальные отчёты</span>
-                  <b>{userTests.length}</b>
-                </div>
-              </div>
-              <label className="toggle-row">
-                <span>
-                  <Bell size={15} /> Уведомления о комментариях
-                </span>
-                <input
-                  type="checkbox"
-                  checked={notifications}
-                  onChange={(event) => {
-                    setNotifications(event.target.checked);
-                    pushToast(
-                      event.target.checked
-                        ? "Уведомления включены"
-                        : "Уведомления выключены",
-                      "info",
-                    );
-                  }}
-                />
-              </label>
-              <p className="form-note" style={{ marginTop: 10 }}>
-                Настройка демонстрационная и действует в текущей сессии.
-              </p>
+          <div className="settings-list">
+            <div className="setting-row">
+              <span>Имя</span>
+              <b>{user.name}</b>
             </div>
-          ) : null}
+            <div className="setting-row">
+              <span>E-mail</span>
+              <b>{user.email}</b>
+            </div>
+            <div className="setting-row">
+              <span>Дата регистрации</span>
+              <b>{formatDate(user.joined)}</b>
+            </div>
+            <div className="setting-row">
+              <span>Лайков поставлено</span>
+              <b>{likes.length}</b>
+            </div>
+            <div className="setting-row">
+              <span>Публикация отчётов</span>
+              <b>Из эмулятора</b>
+            </div>
+          </div>
+          <label className="toggle-row">
+            <span>
+              <Bell size={15} /> Уведомления о комментариях
+            </span>
+            <input
+              type="checkbox"
+              checked={notifications}
+              onChange={(event) => {
+                setNotifications(event.target.checked);
+                pushToast(
+                  event.target.checked
+                    ? "Уведомления включены"
+                    : "Уведомления выключены",
+                  "info",
+                );
+              }}
+            />
+          </label>
+          <p className="form-note" style={{ marginTop: 10 }}>
+            Настройка демонстрационная и действует в текущей сессии.
+          </p>
         </div>
 
         <div className="panel glass-card" style={{ marginTop: 14 }}>
           <div className="panel-head">
             <div>
               <h2>Активность</h2>
-              <p className="muted">Коротко о вкладе</p>
+              <p className="muted">Коротко о профиле</p>
             </div>
             <Sparkles size={18} color="#5aa7ff" />
           </div>
           <div className="grid-3">
-            <div className="detail-stat">
-              <b>{userTests.length}</b>
-              <span>локальных отчётов</span>
-            </div>
             <div className="detail-stat">
               <b>{likes.length}</b>
               <span>лайков поставлено</span>
@@ -326,6 +273,10 @@ export function ProfileClient() {
             <div className="detail-stat">
               <b>{user.reputation.toLocaleString("ru-RU")}</b>
               <span>репутации</span>
+            </div>
+            <div className="detail-stat">
+              <b>{formatDate(user.joined)}</b>
+              <span>с нами</span>
             </div>
           </div>
         </div>
@@ -348,10 +299,6 @@ export function ProfileClient() {
           </div>
           <div className="profile-stats">
             <span>
-              Отчёты
-              <b>{userTests.length}</b>
-            </span>
-            <span>
               Лайки
               <b>{likes.length}</b>
             </span>
@@ -369,22 +316,22 @@ export function ProfileClient() {
 
         <div className="side-panel glass-card">
           <h3>
-            <FlaskConical size={15} /> Быстрые ссылки
+            <Zap size={15} /> Быстрые ссылки
           </h3>
           <div className="history-list">
-            <Link className="history-item" href="/tests#publish">
-              <div>
-                <h4>Опубликовать отчёт</h4>
-                <p>Добавить локальный отчёт</p>
-              </div>
-              <FlaskConical size={15} color="#5aa7ff" />
-            </Link>
             <Link className="history-item" href="/tests">
               <div>
                 <h4>Все отчёты</h4>
                 <p>Реальные тесты WinScaler</p>
               </div>
               <Sparkles size={15} color="#5aa7ff" />
+            </Link>
+            <Link className="history-item" href="/tests#connect">
+              <div>
+                <h4>Автопубликация</h4>
+                <p>Только из подключённого эмулятора</p>
+              </div>
+              <Zap size={15} color="#5aa7ff" />
             </Link>
           </div>
         </div>

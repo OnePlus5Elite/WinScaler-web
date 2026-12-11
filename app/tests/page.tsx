@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { FlaskConical, ShieldCheck } from "lucide-react";
-import { TestPublishForm } from "@/components/test-publish-form";
+import { FlaskConical, ShieldCheck, Zap } from "lucide-react";
 import { TestsExplorer } from "@/components/tests-explorer";
 import { Tag } from "@/components/ui";
 import { tests } from "@/lib/data";
@@ -35,15 +34,41 @@ export default function TestsPage() {
 
       <TestsExplorer />
 
-      <section className="section">
-        <TestPublishForm />
+      <section className="section" id="connect">
+        <div className="panel glass-card">
+          <div className="panel-head">
+            <div>
+              <span className="eyebrow">Автопубликация</span>
+              <h2>Публикация только из эмулятора</h2>
+              <p className="muted">
+                Ручная форма отключена. Отчёты создаёт WinScaler или другой
+                эмулятор, подключённый к сайту, — автоматически после замера.
+              </p>
+            </div>
+            <Zap size={20} color="#5aa7ff" />
+          </div>
+          <div className="grid-3">
+            <div className="detail-stat">
+              <b>01</b>
+              <span>Подключите WinScaler или совместимый эмулятор к сайту.</span>
+            </div>
+            <div className="detail-stat">
+              <b>02</b>
+              <span>Завершите тест — эмулятор сам передаст FPS, температуры, версии и настройки.</span>
+            </div>
+            <div className="detail-stat">
+              <b>03</b>
+              <span>Отчёт появится в каталоге автоматически, без ручного ввода.</span>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section className="section">
         <div className="panel glass-card">
           <div className="panel-head">
             <div>
-              <h2>Правила публикации</h2>
+              <h2>Правила данных</h2>
               <p className="muted">
                 Честные данные важнее красивых цифр.
               </p>
@@ -52,15 +77,15 @@ export default function TestsPage() {
           <div className="grid-3">
             <div className="detail-stat">
               <b>01</b>
-              <span>Указывайте устройство, чипсет, версию WinScaler и компонентов.</span>
+              <span>Отчёт должен быть создан подключённым эмулятором, а не введён вручную.</span>
             </div>
             <div className="detail-stat">
               <b>02</b>
-              <span>Прикладывайте скриншоты или видео замера, если возможно.</span>
+              <span>Устройство, версия WinScaler и условия запуска фиксируются автоматически.</span>
             </div>
             <div className="detail-stat">
               <b>03</b>
-              <span>Не выдавайте локальный отчёт за проверенный лабораторный тест.</span>
+              <span>Локальные черновики и ручные формы на сайте не публикуются.</span>
             </div>
           </div>
         </div>

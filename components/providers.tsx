@@ -9,7 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { CommunityComment, Preset, SessionUser, Test } from "@/lib/types";
+import type { CommunityComment, Preset, SessionUser } from "@/lib/types";
 
 type ToastTone = "success" | "error" | "info";
 
@@ -35,8 +35,6 @@ interface AppContextValue {
   register: (name: string, email: string, password: string) => Promise<AuthResult>;
   demoLogin: () => void;
   logout: () => void;
-  userTests: Test[];
-  addTest: (test: Test) => void;
   userPresets: Preset[];
   addPreset: (preset: Preset) => void;
   presetRatings: Record<string, number>;
@@ -59,7 +57,6 @@ const AppContext = createContext<AppContextValue | null>(null);
 const KEYS = {
   session: "gamebench:session",
   accounts: "gamebench:accounts",
-  userTests: "gamebench:user-tests",
   userPresets: "gamebench:user-presets",
   presetRatings: "gamebench:preset-ratings",
   favorites: "gamebench:favorites",
@@ -109,7 +106,6 @@ function isSessionUser(value: unknown): value is SessionUser {
 export function Providers({ children }: { children: ReactNode }) {
   const [mounted, setMounted] = useState(false);
   const [user, setUser] = useState<SessionUser | null>(null);
-  const [userTests, setUserTests] = useState<Test[]>([]);
   const [userPresets, setUserPresets] = useState<Preset[]>([]);
   const [presetRatings, setPresetRatings] = useState<Record<string, number>>({});
   const [favorites, setFavorites] = useState<string[]>([]);
@@ -120,7 +116,6 @@ export function Providers({ children }: { children: ReactNode }) {
   useEffect(() => {
     const storedSession = readJson<unknown>(KEYS.session, null);
     setUser(isSessionUser(storedSession) ? storedSession : null);
-    setUserTests(readJson<Test[]>(KEYS.userTests, []));
     setUserPresets(readJson<Preset[]>(KEYS.userPresets, []));
     setPresetRatings(readJson<Record<string, number>>(KEYS.presetRatings, {}));
     setFavorites(readJson<string[]>(KEYS.favorites, []));
@@ -224,14 +219,6 @@ export function Providers({ children }: { children: ReactNode }) {
     pushToast("Вы вышли из аккаунта", "info");
   }, [pushToast]);
 
-  const addTest = useCallback((test: Test) => {
-    setUserTests((current) => {
-      const next = [test, ...current];
-      writeJson(KEYS.userTests, next);
-      return next;
-    });
-  }, []);
-
   const addPreset = useCallback((preset: Preset) => {
     setUserPresets((current) => {
       const next = [preset, ...current];
@@ -309,8 +296,6 @@ export function Providers({ children }: { children: ReactNode }) {
       register,
       demoLogin,
       logout,
-      userTests,
-      addTest,
       userPresets,
       addPreset,
       presetRatings,
@@ -334,8 +319,6 @@ export function Providers({ children }: { children: ReactNode }) {
       register,
       demoLogin,
       logout,
-      userTests,
-      addTest,
       userPresets,
       addPreset,
       presetRatings,

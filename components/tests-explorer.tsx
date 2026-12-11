@@ -2,19 +2,14 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import { useApp } from "@/components/providers";
 import { EmptyState, SkeletonGrid, TestCard } from "@/components/ui";
 import { tests } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 const PAGE_SIZE = 6;
 
-type Kind = "all" | "local";
-
 export function TestsExplorer() {
-  const { userTests } = useApp();
   const [query, setQuery] = useState("");
-  const [kind, setKind] = useState<Kind>("all");
   const [sort, setSort] = useState("new");
   const [page, setPage] = useState(1);
   const [ready, setReady] = useState(false);
@@ -26,29 +21,22 @@ export function TestsExplorer() {
 
   useEffect(() => {
     setPage(1);
-  }, [query, kind, sort, userTests.length]);
-
-  const all = useMemo(() => {
-    const local = userTests.map((test) => ({ test, local: true }));
-    const base = tests.map((test) => ({ test, local: false }));
-    return [...local, ...base];
-  }, [userTests]);
+  }, [query, sort]);
 
   const filtered = useMemo(() => {
     const text = query.trim().toLowerCase();
-    const rows = all.filter(({ test, local }) => {
-      if (kind === "local" && !local) return false;
+    const rows = tests.filter((test) => {
       if (!text) return true;
       return `${test.game} ${test.device} ${test.manufacturer} ${test.model} ${test.cpu} ${test.soc} ${test.gpu} ${test.winlatorVersion} ${test.driver} ${test.author}`
         .toLowerCase()
         .includes(text);
     });
     return rows.sort((a, b) => {
-      if (sort === "fps") return b.test.fpsAvg - a.test.fpsAvg;
-      if (sort === "likes") return b.test.likes - a.test.likes;
-      return b.test.date.localeCompare(a.test.date);
+      if (sort === "fps") return b.fpsAvg - a.fpsAvg;
+      if (sort === "likes") return b.likes - a.likes;
+      return b.date.localeCompare(a.date);
     });
-  }, [all, query, kind, sort]);
+  }, [query, sort]);
 
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const visible = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
@@ -64,23 +52,6 @@ export function TestsExplorer() {
             placeholder="Windows-игра, устройство, WinScaler или автор…"
             aria-label="Поиск тестов"
           />
-        </div>
-        <div className="chip-row">
-          {(
-            [
-              ["all", "Все"],
-              ["local", `Мои (${userTests.length})`],
-            ] as Array<[Kind, string]>
-          ).map(([value, label]) => (
-            <button
-              type="button"
-              key={value}
-              className={cn("chip", kind === value && "active")}
-              onClick={() => setKind(value)}
-            >
-              {label}
-            </button>
-          ))}
         </div>
         <select
           className="select"
@@ -98,15 +69,8 @@ export function TestsExplorer() {
         <span>
           <SlidersHorizontal size={13} /> Отчётов: {filtered.length}
         </span>
-        {query || kind !== "all" ? (
-          <button
-            type="button"
-            className="text-link"
-            onClick={() => {
-              setQuery("");
-              setKind("all");
-            }}
-          >
+        {query ? (
+          <button type="button" className="text-link" onClick={() => setQuery("")}>
             <X size={13} /> Сбросить
           </button>
         ) : (
@@ -118,24 +82,14 @@ export function TestsExplorer() {
         <SkeletonGrid count={6} />
       ) : visible.length ? (
         <div className="grid-3">
-          {visible.map(({ test, local }) => (
-            <TestCard
-              key={`${local ? "local" : "seed"}-${test.id}`}
-              test={test}
-              local={local}
-              href={local ? `/tests/local?id=${test.id}` : `/tests/${test.id}`}
-            />
+          {visible.map((test) => (
+            <TestCard key={test.id} test={test} />
           ))}
         </div>
       ) : (
         <EmptyState
           title="Отчётов не найдено"
-          text="Измените фильтр или опубликуйте свой тест. Локальные отчёты видны только в этом браузере."
-          action={
-            <a className="btn btn-soft btn-small" href="#publish">
-              К форме публикации
-            </a>
-          }
+          text="Измените поисковый запрос. Новые отчёты публикует только подключённый эмулятор."
         />
       )}
 

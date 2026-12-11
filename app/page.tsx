@@ -38,8 +38,8 @@ export default function HomePage() {
                 <Link className="btn btn-gold" href="/tests">
                   Все отчёты <ArrowRight size={16} />
                 </Link>
-                <Link className="btn btn-ghost" href="/tests#publish">
-                  <FlaskConical size={16} /> Опубликовать тест
+                <Link className="btn btn-ghost" href="/tests#connect">
+                  <Zap size={16} /> Как публикуется
                 </Link>
               </div>
               <div className="hero-trust">
@@ -185,16 +185,16 @@ export default function HomePage() {
               <div className="hero-note" style={{ marginTop: 16 }}>
                 <CheckCircle2 size={15} color="#52d68a" />
                 <span>
-                  Есть свой замер? Опубликуй его — он появится в разделе
-                  отчётов.
+                  Отчёты добавляет WinScaler или другой подключённый эмулятор —
+                  автоматически после теста. Ручной формы на сайте нет.
                 </span>
               </div>
               <Link
                 className="btn btn-soft btn-full"
-                href="/tests#publish"
+                href="/tests#connect"
                 style={{ marginTop: 14 }}
               >
-                <FlaskConical size={15} /> Добавить отчёт
+                <Zap size={15} /> Как публикуется
               </Link>
             </div>
           </div>

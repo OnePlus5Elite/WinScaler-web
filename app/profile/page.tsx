@@ -6,7 +6,7 @@ import { Tag } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Профиль",
   description:
-    "Личный кабинет WinScaler: локальные отчёты, статистика и настройки.",
+    "Личный кабинет WinScaler: лайки, статистика и настройки профиля.",
 };
 
 export default function ProfilePage() {
@@ -16,8 +16,8 @@ export default function ProfilePage() {
         <span className="eyebrow">Личный кабинет</span>
         <h1>Ваш вклад в общую базу</h1>
         <p>
-          Ваши локальные отчёты и настройки — в одном месте. Демо-режим не
-          требует сервера и хранит данные только в браузере.
+          Лайки, статистика и настройки — в одном месте. Отчёты публикует
+          только подключённый эмулятор, вручную через сайт они не добавляются.
         </p>
         <div className="hero-trust" style={{ marginTop: 16 }}>
           <Tag tone="gold">

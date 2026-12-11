@@ -47,7 +47,7 @@ export function SiteFooter() {
               <span>Проверенные запуски</span>
             </li>
             <li>
-              <span>Только реальные замеры</span>
+              <span>Публикация из эмулятора</span>
             </li>
           </ul>
         </div>

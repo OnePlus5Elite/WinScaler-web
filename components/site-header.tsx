@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { FlaskConical, House, Menu, Plus, UserRound, X } from "lucide-react";
+import { FlaskConical, House, Menu, UserRound, X } from "lucide-react";
 import { basePath } from "@/lib/asset";
 import { cn } from "@/lib/utils";
 import { useApp } from "./providers";
@@ -68,10 +68,6 @@ export function SiteHeader() {
           </nav>
 
           <div className="header-actions">
-            <Link className="header-cta" href="/tests#publish">
-              <Plus size={16} aria-hidden="true" />
-              <span>Отчёт</span>
-            </Link>
             <Link className="profile-button" href="/profile" aria-label="Профиль">
               {user ? (
                 <span
@@ -113,7 +109,7 @@ export function SiteHeader() {
             </nav>
             <div className="drawer-footer">
               <span>Только реальные отчёты WinScaler</span>
-              <span>Windows · WinScaler</span>
+              <span>Публикация из эмулятора</span>
             </div>
           </div>
         ) : null}
