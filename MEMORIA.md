@@ -35,3 +35,8 @@
 - 2026-12-10 — Los tests de WinScaler (`datos/tests/index.json`) se cargan también en el catálogo como tipo «Тест»; al abrir su tarjeta se va a `tests.html#id`. Assets a `?v=10`.
 - 2026-12-10 — `tests.html#id` muestra solo ese test (sin la lista), con «← Все тесты», gráfico FPS y metadatos sin huecos; en la lista el título de cada test enlaza a su detalle. Prueba en `/tmp/testdom2/test_tests_detail.mjs`. Assets a `?v=11` y `urlTest` con `?v=11`.
 - 2026-12-10 — Decisión del usuario: publicar siempre los cambios en GitHub Pages (`main`) al terminar, sin esperar a que lo pida.
+- 2026-12-11 — Migración a GameBench con Next.js 16 (App Router, export estático): catálogo, matriz de compatibilidad, fichas de juego, presets, tests, comparador, comunidad y perfil. Tema oscuro grafito/dorado con partículas, cristal y animaciones.
+- 2026-12-11 — La app vive en `app/`, componentes en `components/` y datos demo en `lib/data.ts`; los assets se copiaron a `public/imagenes`. El sitio estático antiguo sigue en la raíz como respaldo, pero Pages publica solo `out/`.
+- 2026-12-11 — El despliegue usa `.github/workflows/pages.yml` y GitHub Pages quedó en `build_type: workflow`. `next.config.ts` exporta con `basePath: /WinScaler-web` en producción.
+- 2026-12-11 — Supabase es opcional: sin variables de entorno funciona la demo local (`localStorage`). El esquema real está en `supabase/schema.sql`.
+- 2026-12-11 — Verificación: `npm run typecheck`, `npm run build`, 42 rutas estáticas, 1703 enlaces locales sin destinos rotos y comprobación HTTP 200 de páginas/assets en la URL publicada.
