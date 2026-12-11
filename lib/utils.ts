@@ -1,0 +1,88 @@
+import type { CompatibilityStatus } from "./types";
+
+export const STATUS_META: Record<
+  CompatibilityStatus,
+  { label: string; short: string; color: string; soft: string }
+> = {
+  playable: {
+    label: "Играбельно",
+    short: "Играбельно",
+    color: "#52d68a",
+    soft: "rgba(82, 214, 138, 0.14)",
+  },
+  ingame: {
+    label: "В игре",
+    short: "В игре",
+    color: "#5aa7ff",
+    soft: "rgba(90, 167, 255, 0.14)",
+  },
+  menu: {
+    label: "Только в меню",
+    short: "Меню",
+    color: "#f2c14e",
+    soft: "rgba(242, 193, 78, 0.14)",
+  },
+  broken: {
+    label: "Не запускается",
+    short: "Не запускается",
+    color: "#ff6b6b",
+    soft: "rgba(255, 107, 107, 0.14)",
+  },
+  unknown: {
+    label: "Нет данных",
+    short: "Нет данных",
+    color: "#8a857c",
+    soft: "rgba(138, 133, 124, 0.14)",
+  },
+};
+
+export function statusLabel(status: CompatibilityStatus): string {
+  return STATUS_META[status].label;
+}
+
+export function formatNumber(value: number): string {
+  return new Intl.NumberFormat("ru-RU").format(value);
+}
+
+export function formatCompact(value: number): string {
+  return new Intl.NumberFormat("ru-RU", {
+    notation: "compact",
+    maximumFractionDigits: 1,
+  }).format(value);
+}
+
+export function formatDuration(seconds: number): string {
+  if (seconds < 60) return `${Math.round(seconds)} сек`;
+  const minutes = Math.floor(seconds / 60);
+  const rest = Math.round(seconds % 60);
+  return rest ? `${minutes} мин ${rest} с` : `${minutes} мин`;
+}
+
+export function formatDate(value: string): string {
+  const date = new Date(value.includes("T") ? value : `${value}T12:00:00`);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString("ru-RU", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+export function initials(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
+}
+
+export function cn(...values: Array<string | false | null | undefined>): string {
+  return values.filter(Boolean).join(" ");
+}
+
+export function temperatureTone(temp: number): string {
+  if (temp >= 80) return "#ff6b6b";
+  if (temp >= 70) return "#f2c14e";
+  return "#52d68a";
+}

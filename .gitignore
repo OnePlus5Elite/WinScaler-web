@@ -5,3 +5,13 @@ Thumbs.db
 *.tmp
 .agent/
 .papelera/
+
+# Next.js / Node
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
