@@ -348,10 +348,10 @@ export function TestDetail({ test }: { test: Test }) {
               </div>
               <Link
                 className="btn btn-ghost btn-small btn-full"
-                href={`/games/${test.gameSlug}`}
+                href="/tests"
                 style={{ marginTop: 10 }}
               >
-                Все отчёты по игре
+                Все отчёты
               </Link>
             </div>
 

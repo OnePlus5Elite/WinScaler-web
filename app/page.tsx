@@ -2,50 +2,20 @@ import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
-  Cpu,
   FlaskConical,
-  Gauge,
   ShieldCheck,
   Sparkles,
-  Users,
   Zap,
 } from "lucide-react";
 import { Reveal } from "@/components/reveal";
-import {
-  GameCard,
-  PresetCard,
-  ProgressBar,
-  Ring,
-  SectionHeading,
-  StatCard,
-  StatusPill,
-  Tag,
-  TestCard,
-  TextLink,
-} from "@/components/ui";
+import { Ring, SectionHeading, StatCard, StatusPill, Tag, TestCard } from "@/components/ui";
 import { asset } from "@/lib/asset";
-import {
-  communityStats,
-  contributors,
-  featuredGames,
-  findGame,
-  games,
-  latestTests,
-  tests,
-  topPresets,
-} from "@/lib/data";
-import {
-  STATUS_META,
-  formatDuration,
-  initials,
-  optionalNumber,
-  statusFromFps,
-} from "@/lib/utils";
+import { communityStats, findGame, tests } from "@/lib/data";
+import { formatDuration, optionalNumber } from "@/lib/utils";
 
 export default function HomePage() {
   const heroTest = tests[0];
   const heroGame = findGame(heroTest.gameSlug);
-  const statuses = ["playable", "ingame", "problems", "menu", "broken", "unknown"] as const;
 
   return (
     <>
@@ -53,34 +23,34 @@ export default function HomePage() {
         <div className="container">
           <div className="hero-grid">
             <Reveal className="hero-copy">
-              <span className="eyebrow">Winlator · Windows · Android</span>
+              <span className="eyebrow">WinScaler · Windows · Android</span>
               <h1>
-                Windows-игры
-                <span>на Android</span>
-                через Winlator
+                Реальные тесты
+                <span>Windows-игр</span>
+                в WinScaler
               </h1>
               <p className="hero-lead">
-                Проверяй совместимость Windows-игр, изучай отчёты о запуске,
-                подбирай конфигурации Winlator и сравнивай устройства — всё в
-                одном месте.
+                Только настоящие замеры: средний FPS, 1% low, температура,
+                версии компонентов и условия запуска. Без демо-записей и
+                выдуманных результатов.
               </p>
               <div className="hero-actions">
-                <Link className="btn btn-gold" href="/games">
-                  Каталог Windows-игр <ArrowRight size={16} />
+                <Link className="btn btn-gold" href="/tests">
+                  Все отчёты <ArrowRight size={16} />
                 </Link>
-                <Link className="btn btn-ghost" href="/compatibility">
-                  <Gauge size={16} /> Проверить совместимость
+                <Link className="btn btn-ghost" href="/tests#publish">
+                  <FlaskConical size={16} /> Опубликовать тест
                 </Link>
               </div>
               <div className="hero-trust">
                 <span>
-                  <i /> Реальные отчёты WinScaler
+                  <i /> Только WinScaler
                 </span>
                 <span>
                   <ShieldCheck size={13} /> Условия теста рядом с FPS
                 </span>
                 <span>
-                  <Users size={13} /> Сообщество энтузиастов
+                  <CheckCircle2 size={13} /> Steam-обложки
                 </span>
               </div>
             </Reveal>
@@ -89,7 +59,7 @@ export default function HomePage() {
               <div className="hero-showcase-main">
                 <img
                   src={asset(heroTest.cover)}
-                  alt={`${heroTest.game} на Android через WinScaler`}
+                  alt={`${heroTest.game} в WinScaler`}
                 />
                 <div className="hero-showcase-scrim" />
                 <div className="hero-showcase-top">
@@ -151,118 +121,12 @@ export default function HomePage() {
       <section className="section">
         <div className="container">
           <SectionHeading
-            eyebrow="Каталог"
-            title="Windows-игры, которые уже запускали"
-            description="От стабильных 60 FPS до запуска только в меню. Каждый статус относится к запуску конкретной Windows-игры через Winlator."
-            action={<TextLink href="/games">Все игры</TextLink>}
-          />
-          <div className="grid-3">
-            {featuredGames.map((game) => (
-              <GameCard key={game.slug} game={game} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Совместимость"
-            title="Сначала устройство, потом конфигурация"
-            description="Смотри средний FPS, 1% low, температуру и версию WinScaler на конкретном чипсете. Или проверь всю библиотеку Windows-игр."
-            action={<TextLink href="/compatibility">Открыть матрицу</TextLink>}
+            eyebrow="Отчёты"
+            title="Все замеры WinScaler"
+            description="Два реальных запуска с полными условиями: устройство, версия WinScaler, драйвер, разрешение контейнера и стабильность кадра."
           />
           <div className="grid-2">
-            <div className="panel glass-card">
-              <div className="panel-head">
-                <div>
-                  <h2>Последние запуски WinScaler</h2>
-                  <p className="muted">Только реальные отчёты, без демо-записей</p>
-                </div>
-                <Tag tone="blue">WinScaler</Tag>
-              </div>
-              <div className="table-shell">
-                <table className="device-table">
-                  <thead>
-                    <tr>
-                      <th>Игра</th>
-                      <th>WinScaler</th>
-                      <th>Средний</th>
-                      <th>1% low</th>
-                      <th>Статус</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {latestTests.map((test) => (
-                      <tr key={test.id}>
-                        <td>
-                          <span className="device-name">{test.game}</span>
-                          <br />
-                          <span className="dim">{test.device}</span>
-                        </td>
-                        <td>{test.winlatorVersion}</td>
-                        <td className="fps-cell">{test.fpsAvg}</td>
-                        <td>{test.fpsLow1}</td>
-                        <td>
-                          <StatusPill status={statusFromFps(test.fpsAvg)} compact />
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div className="panel glass-card">
-              <div className="panel-head">
-                <div>
-                  <h2>Статусы библиотеки</h2>
-                  <p className="muted">Что происходит с Windows-играми в Winlator</p>
-                </div>
-                <Cpu size={20} color="#5aa7ff" />
-              </div>
-              <div className="status-breakdown">
-                {statuses.map((status) => {
-                  const count = games.filter((game) => game.status === status).length;
-                  const percent = Math.round((count / games.length) * 100);
-                  return (
-                    <div className="status-breakdown-row" key={status}>
-                      <div className="status-breakdown-head">
-                        <StatusPill status={status} compact />
-                        <span>
-                          {count} игр · {percent}%
-                        </span>
-                      </div>
-                      <ProgressBar
-                        value={percent}
-                        color={STATUS_META[status].color}
-                      />
-                    </div>
-                  );
-                })}
-              </div>
-              <div className="hero-note" style={{ marginTop: 16 }}>
-                <CheckCircle2 size={15} color="#52d68a" />
-                <span>
-                  Нет игры в списке? Отправь отчёт с версией WinScaler и
-                  конфигурацией контейнера.
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Свежие замеры"
-            title="Отчёты с понятными условиями"
-            description="Реальные запуски в WinScaler: средний FPS, 1% low, температура, версия эмулятора и драйвер."
-            action={<TextLink href="/tests">Все тесты</TextLink>}
-          />
-          <div className="grid-4">
-            {latestTests.map((test) => (
+            {tests.map((test) => (
               <TestCard key={test.id} test={test} />
             ))}
           </div>
@@ -271,113 +135,66 @@ export default function HomePage() {
 
       <section className="section">
         <div className="container">
-          <SectionHeading
-            eyebrow="Конфигурации Winlator"
-            title="Контейнер, графика игры и режим устройства"
-            description="Готовые профили под конкретную Windows-игру, чипсет и целевой FPS. Настройки разделены по категориям, чтобы ничего не перепутать."
-            action={<TextLink href="/presets">Все конфигурации</TextLink>}
-          />
-          <div className="grid-4">
-            {topPresets.map((preset) => (
-              <PresetCard key={preset.id} preset={preset} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <SectionHeading
-            eyebrow="Сообщество"
-            title="Люди, которые запускают Windows на Android"
-            description="Публикуй тесты, собирай репутацию и помогай другим настроить Winlator на своём устройстве."
-            action={<TextLink href="/community">В сообщество</TextLink>}
-          />
           <div className="grid-2">
             <div className="panel glass-card">
               <div className="panel-head">
                 <div>
-                  <h2>Топ участников</h2>
-                  <p className="muted">По репутации и вкладу в отчёты</p>
+                  <h2>Что внутри отчёта</h2>
+                  <p className="muted">Данные, по которым можно повторить запуск</p>
                 </div>
-                <Users size={20} color="#5aa7ff" />
-              </div>
-              <div className="contributors">
-                {contributors.slice(0, 4).map((person) => (
-                  <div className="contributor" key={person.name}>
-                    <span
-                      className="avatar"
-                      style={{ background: `${person.color}22`, color: person.color }}
-                    >
-                      {initials(person.name)}
-                    </span>
-                    <div>
-                      <h4>{person.name}</h4>
-                      <p>{person.role}</p>
-                    </div>
-                    <b>{person.reputation.toLocaleString("ru-RU")}</b>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="panel glass-card">
-              <div className="panel-head">
-                <div>
-                  <h2>Как это работает</h2>
-                  <p className="muted">Три шага до полезного отчёта</p>
-                </div>
-                <Zap size={20} color="#5aa7ff" />
+                <FlaskConical size={20} color="#5aa7ff" />
               </div>
               <div className="steps">
                 <div className="step">
                   <span>01</span>
                   <div>
-                    <h4>Запусти Windows-игру</h4>
-                    <p>Через WinScaler на своём Android-устройстве.</p>
+                    <h4>Производительность</h4>
+                    <p>Средний FPS, 1% low, минимум и максимум кадров.</p>
                   </div>
                 </div>
                 <div className="step">
                   <span>02</span>
                   <div>
-                    <h4>Сними метрики</h4>
-                    <p>FPS, 1% low, температуру, версию WinScaler и драйвер.</p>
+                    <h4>Условия запуска</h4>
+                    <p>WinScaler, Proton/Wine, драйвер Turnip и разрешение.</p>
                   </div>
                 </div>
                 <div className="step">
                   <span>03</span>
                   <div>
-                    <h4>Опубликуй отчёт</h4>
-                    <p>Помоги сообществу и получи репутацию.</p>
+                    <h4>Устройство</h4>
+                    <p>SoC, GPU, RAM, Android и температура во время теста.</p>
                   </div>
                 </div>
               </div>
-              <Link className="btn btn-soft btn-full" href="/tests#publish" style={{ marginTop: 14 }}>
-                <FlaskConical size={15} /> Опубликовать тест
-              </Link>
             </div>
-          </div>
-        </div>
-      </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="home-cta glass-card">
-            <div>
-              <span className="eyebrow">Открытые данные</span>
-              <h2>Проверь свою сборку перед запуском</h2>
-              <p>
-                Выбери Windows-игру и устройство, чтобы увидеть ожидаемый FPS,
-                узкие места и подходящую конфигурацию Winlator. Или сравни две
-                системы напрямую.
+            <div className="panel glass-card">
+              <div className="panel-head">
+                <div>
+                  <h2>Честность данных</h2>
+                  <p className="muted">Только реальные запуски WinScaler</p>
+                </div>
+                <Zap size={20} color="#5aa7ff" />
+              </div>
+              <p className="muted">
+                В каталоге нет демонстрационных отчётов. Каждый результат
+                относится к конкретному запуску на OnePlus CPH2749 с указанной
+                версией WinScaler и настройками контейнера.
               </p>
-            </div>
-            <div className="home-cta-actions">
-              <Link className="btn btn-gold" href="/compare">
-                Сравнить конфигурации <ArrowRight size={16} />
-              </Link>
-              <Link className="btn btn-ghost" href="/presets">
-                Открыть конфигурации
+              <div className="hero-note" style={{ marginTop: 16 }}>
+                <CheckCircle2 size={15} color="#52d68a" />
+                <span>
+                  Есть свой замер? Опубликуй его — он появится в разделе
+                  отчётов.
+                </span>
+              </div>
+              <Link
+                className="btn btn-soft btn-full"
+                href="/tests#publish"
+                style={{ marginTop: 14 }}
+              >
+                <FlaskConical size={15} /> Добавить отчёт
               </Link>
             </div>
           </div>

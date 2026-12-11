@@ -3,35 +3,19 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import {
-  FlaskConical,
-  Gamepad2,
-  House,
-  Menu,
-  Plus,
-  SlidersHorizontal,
-  UserRound,
-  X,
-} from "lucide-react";
+import { FlaskConical, House, Menu, Plus, UserRound, X } from "lucide-react";
 import { basePath } from "@/lib/asset";
 import { cn } from "@/lib/utils";
 import { useApp } from "./providers";
 
 const NAV = [
   { href: "/", label: "Главная" },
-  { href: "/games", label: "Игры" },
-  { href: "/compatibility", label: "Совместимость" },
-  { href: "/presets", label: "Конфигурации" },
   { href: "/tests", label: "Отчёты" },
-  { href: "/compare", label: "Сравнение" },
-  { href: "/community", label: "Сообщество" },
 ];
 
 const TABS = [
   { href: "/", label: "Главная", icon: House },
-  { href: "/games", label: "Игры", icon: Gamepad2 },
   { href: "/tests", label: "Отчёты", icon: FlaskConical },
-  { href: "/presets", label: "Конфигурации", icon: SlidersHorizontal },
   { href: "/profile", label: "Профиль", icon: UserRound },
 ];
 
@@ -61,13 +45,13 @@ export function SiteHeader() {
     <>
       <header className="site-header">
         <div className="header-inner container">
-          <Link className="brand" href="/" aria-label="Winlator Community — на главную">
+          <Link className="brand" href="/" aria-label="WinScaler — на главную">
             <span className="brand-mark">
               <i />
             </span>
             <span className="brand-copy">
-              <b>Winlator Community</b>
-              <small>WINDOWS ON ANDROID</small>
+              <b>WinScaler</b>
+              <small>REAL GAME TESTS</small>
             </span>
           </Link>
 
@@ -129,7 +113,7 @@ export function SiteHeader() {
             </nav>
             <div className="drawer-footer">
               <span>Только реальные отчёты WinScaler</span>
-              <span>Windows · Winlator</span>
+              <span>Windows · WinScaler</span>
             </div>
           </div>
         ) : null}

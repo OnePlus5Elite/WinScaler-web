@@ -6,30 +6,30 @@ import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
   title: {
-    default: "Winlator Community — Windows-игры на Android",
-    template: "%s — Winlator Community",
+    default: "WinScaler — реальные тесты Windows-игр на Android",
+    template: "%s — WinScaler",
   },
   description:
-    "Совместимость Windows-игр в Winlator, отчёты о производительности, конфигурации, сравнение устройств и сообщество Android-гейминга.",
-  applicationName: "Winlator Community",
+    "Реальные отчёты WinScaler: FPS, 1% low, температура, версии компонентов и условия запуска Windows-игр на Android.",
+  applicationName: "WinScaler",
   keywords: [
-    "Winlator",
+    "WinScaler",
     "Windows games on Android",
     "эмуляция Windows",
     "FPS",
-    "совместимость игр",
-    "конфигурации Winlator",
+    "1% low",
+    "тесты Windows-игр",
   ],
   openGraph: {
-    title: "Winlator Community — Windows-игры на Android",
+    title: "WinScaler — реальные тесты Windows-игр на Android",
     description:
-      "Совместимость, отчёты, конфигурации и сравнение устройств для Windows-игр в Winlator.",
+      "Только реальные запуски WinScaler: производительность, стабильность кадра и условия теста.",
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080705",
+  themeColor: "#070b0d",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,

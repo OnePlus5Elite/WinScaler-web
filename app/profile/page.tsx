@@ -6,7 +6,7 @@ import { Tag } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Профиль",
   description:
-    "Личный кабинет Winlator Community: локальные отчёты, конфигурации, избранные игры и настройки.",
+    "Личный кабинет WinScaler: локальные отчёты, статистика и настройки.",
 };
 
 export default function ProfilePage() {
@@ -16,8 +16,8 @@ export default function ProfilePage() {
         <span className="eyebrow">Личный кабинет</span>
         <h1>Ваш вклад в общую базу</h1>
         <p>
-          Отчёты, конфигурации Winlator, избранные игры — в одном месте. Локальный демо-режим
-          не требует сервера и хранит данные только в браузере.
+          Ваши локальные отчёты и настройки — в одном месте. Демо-режим не
+          требует сервера и хранит данные только в браузере.
         </p>
         <div className="hero-trust" style={{ marginTop: 16 }}>
           <Tag tone="gold">

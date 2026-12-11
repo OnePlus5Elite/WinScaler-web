@@ -198,7 +198,7 @@ export function Providers({ children }: { children: ReactNode }) {
       writeJson(KEYS.accounts, [...accounts, account]);
       writeJson(KEYS.session, session);
       setUser(session);
-      pushToast("Аккаунт создан. Добро пожаловать в Winlator Community!");
+      pushToast("Аккаунт создан. Добро пожаловать в WinScaler!");
       return { ok: true };
     },
     [pushToast],

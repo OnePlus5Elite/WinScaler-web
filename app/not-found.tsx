@@ -14,15 +14,15 @@ export default function NotFound() {
           <div className="notfound-code">404</div>
           <h1>Кадр потерялся</h1>
           <p>
-            Такой страницы нет или она ещё не попала в базу. Вернитесь к играм
-            или проверьте совместимость своего устройства.
+            Такой страницы нет или отчёт ещё не опубликован. Вернитесь к списку
+            реальных тестов WinScaler.
           </p>
           <div className="hero-actions" style={{ justifyContent: "center" }}>
             <Link className="btn btn-gold" href="/">
               <ArrowLeft size={15} /> На главную
             </Link>
-            <Link className="btn btn-ghost" href="/games">
-              <Search size={15} /> Каталог игр
+            <Link className="btn btn-ghost" href="/tests">
+              <Search size={15} /> Все отчёты
             </Link>
           </div>
         </div>

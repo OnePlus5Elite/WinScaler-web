@@ -1311,10 +1311,9 @@ export const deviceResults: Record<string, DeviceResult[]> = Object.fromEntries(
 );
 
 export const communityStats = [
-  { label: "Тестов WinScaler", value: String(tests.length), hint: "Только реальные запуски" },
+  { label: "Отчётов WinScaler", value: String(tests.length), hint: "Только реальные запуски" },
   { label: "Устройств", value: "1", hint: "OnePlus CPH2749" },
   { label: "Игр с отчётами", value: String(new Set(tests.map((test) => test.gameSlug)).size), hint: "171 · Road to Vostok" },
-  { label: "Конфигураций", value: String(presets.length), hint: "Профили Winlator" },
 ];
 
 export const contributors: Contributor[] = [

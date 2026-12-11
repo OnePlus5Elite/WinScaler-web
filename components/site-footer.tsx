@@ -1,13 +1,7 @@
 import Link from "next/link";
 import { Code2, ShieldCheck, Sparkles } from "lucide-react";
 
-const LINKS = [
-  { href: "/games", label: "Игры" },
-  { href: "/compatibility", label: "Совместимость" },
-  { href: "/presets", label: "Конфигурации" },
-  { href: "/tests", label: "Отчёты" },
-  { href: "/compare", label: "Сравнение" },
-];
+const LINKS = [{ href: "/tests", label: "Отчёты" }];
 
 export function SiteFooter() {
   return (
@@ -19,13 +13,13 @@ export function SiteFooter() {
               <i />
             </span>
             <span className="brand-copy">
-              <b>Winlator Community</b>
-              <small>WINDOWS ON ANDROID</small>
+              <b>WinScaler</b>
+              <small>REAL GAME TESTS</small>
             </span>
           </Link>
           <p>
-            Сообщество Winlator: совместимость Windows-игр, отчёты о запуске,
-            конфигурации и сравнение устройств на Android.
+            Архив реальных отчётов WinScaler: FPS, стабильность кадра,
+            температура и условия запуска Windows-игр на Android.
           </p>
           <span className="footer-note">
             <Sparkles size={14} /> Реальные запуски WinScaler
@@ -47,16 +41,13 @@ export function SiteFooter() {
           <h4>Данные</h4>
           <ul>
             <li>
-              <span>Отчёты Winlator</span>
+              <span>Отчёты WinScaler</span>
             </li>
             <li>
-              <span>Конфигурации Winlator</span>
+              <span>Проверенные запуски</span>
             </li>
             <li>
-              <span>Supabase-ready схема</span>
-            </li>
-            <li>
-              <span>Локальная демо-авторизация</span>
+              <span>Только реальные замеры</span>
             </li>
           </ul>
         </div>
@@ -76,8 +67,8 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© 2026 Winlator Community. Платформа сообщества.</span>
-        <span>Windows-игры на Android · Winlator</span>
+        <span>© 2026 WinScaler. Архив отчётов.</span>
+        <span>Windows-игры на Android · WinScaler</span>
       </div>
     </footer>
   );
