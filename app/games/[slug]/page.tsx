@@ -28,7 +28,7 @@ import {
   resultsForGame,
   testsForGame,
 } from "@/lib/data";
-import { STATUS_META, formatDate, formatDuration } from "@/lib/utils";
+import { STATUS_META, formatDate, formatDuration, optionalNumber } from "@/lib/utils";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!game) return { title: "Игра не найдена" };
   return {
     title: game.title,
-    description: `${game.title} на Android: совместимость, FPS, устройства и пресеты. ${game.description}`,
+    description: `${game.title} в Winlator на Android: совместимость, FPS, устройства и конфигурации. ${game.description}`,
   };
 }
 
@@ -81,13 +81,14 @@ export default async function GamePage({ params }: Props) {
             <p>{game.description}</p>
             <div className="game-hero-tags">
               <Tag tone="gold">
-                <Gamepad2 size={11} /> {game.genre}
+                <Gamepad2 size={11} /> Windows · {game.genre}
               </Tag>
               <Tag>
                 <CalendarDays size={11} /> {game.year}
               </Tag>
               <Tag tone="blue">{game.id}</Tag>
               <Tag tone="green">{game.reports} отчётов</Tag>
+              <Tag>{game.devices} устройств</Tag>
             </div>
             <GameActions slug={game.slug} title={game.title} />
           </div>
@@ -118,7 +119,7 @@ export default async function GamePage({ params }: Props) {
         </div>
         <div className="detail-stat">
           <b>{game.devices}</b>
-          <span>устройств в базе</span>
+          <span>Android-устройств в базе</span>
         </div>
         <div className="detail-stat">
           <b>{best ? `${best.avgFps}` : "—"}</b>
@@ -158,7 +159,8 @@ export default async function GamePage({ params }: Props) {
                         <div>
                           <h3>{test.device}</h3>
                           <p>
-                            {test.soc} · {test.resolution}
+                            Winlator {test.winlatorVersion} · {test.driver} ·{" "}
+                            {test.containerResolution}
                           </p>
                         </div>
                         <Tag tone={test.demo ? "muted" : "green"}>
@@ -176,7 +178,7 @@ export default async function GamePage({ params }: Props) {
                         </span>
                         <span>
                           Темп.
-                          <b>{test.temp}°</b>
+                          <b>{optionalNumber(test.temp, "°")}</b>
                         </span>
                         <span>
                           Длит.
@@ -207,7 +209,7 @@ export default async function GamePage({ params }: Props) {
 
             <div className="side-panel glass-card">
               <div className="panel-head" style={{ marginBottom: 8 }}>
-                <h3 style={{ margin: 0 }}>Пресеты</h3>
+                <h3 style={{ margin: 0 }}>Конфигурации</h3>
                 <Download size={17} color="#e7b96a" />
               </div>
               {gamePresets.length ? (
@@ -217,7 +219,7 @@ export default async function GamePage({ params }: Props) {
                       <div>
                         <h4>{preset.title}</h4>
                         <p>
-                          {preset.fps} FPS · ★ {preset.rating.toFixed(1)}
+                          {preset.confirmedFps ? `${preset.confirmedFps} FPS` : "FPS не подтверждён"} · ★ {preset.rating.toFixed(1)}
                         </p>
                       </div>
                       <span className="tag tag-gold">v{preset.version}</span>
@@ -226,7 +228,7 @@ export default async function GamePage({ params }: Props) {
                 </div>
               ) : (
                 <Link className="btn btn-ghost btn-small btn-full" href="/presets">
-                  Все пресеты
+                  Все конфигурации
                 </Link>
               )}
             </div>
@@ -234,8 +236,8 @@ export default async function GamePage({ params }: Props) {
             <div className="download-box glass-card">
               <h3>Проверьте свою конфигурацию</h3>
               <p>
-                Сравните два устройства и посмотрите, где заканчивается запас
-                производительности.
+                Сравните две конфигурации Winlator и посмотрите, как отличаются
+                FPS, драйверы и настройки контейнера.
               </p>
               <Link className="btn btn-gold btn-small btn-full" href="/compare">
                 Открыть сравнение
@@ -267,8 +269,8 @@ export default async function GamePage({ params }: Props) {
         </div>
         <p className="dim" style={{ marginTop: 12, fontSize: 10 }}>
           Последнее обновление данных: {formatDate("2026-12-10")}. Демо-строки
-          совместимости рассчитаны для витрины и не являются лабораторными
-          измерениями.
+          совместимости рассчитаны для витрины Winlator и не являются
+          лабораторными измерениями. Проверенные отчёты отмечены отдельно.
         </p>
       </section>
     </div>

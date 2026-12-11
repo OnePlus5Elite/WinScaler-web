@@ -1,4 +1,4 @@
-name: Deploy GameBench to GitHub Pages
+name: Deploy Winlator Community to GitHub Pages
 
 on:
   push:

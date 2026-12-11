@@ -16,10 +16,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const test = findTest(id);
-  if (!test) return { title: "Тест не найден" };
+  if (!test) return { title: "Отчёт не найден" };
   return {
     title: `${test.game} — ${test.device}`,
-    description: `${test.game} на ${test.device}: ${test.fpsAvg} FPS, 1% low ${test.fpsLow1}, ${test.temp}°C.`,
+    description: `${test.game} на ${test.device} в Winlator ${test.winlatorVersion}: ${test.fpsAvg} FPS, 1% low ${test.fpsLow1}.`,
   };
 }
 
@@ -32,7 +32,7 @@ export default async function TestPage({ params }: Props) {
     <div className="container">
       <nav className="breadcrumbs" aria-label="Хлебные крошки">
         <Link href="/tests">
-          <ArrowLeft size={12} /> Все тесты
+          <ArrowLeft size={12} /> Все отчёты
         </Link>
         <span>/</span>
         <span>{test.game}</span>

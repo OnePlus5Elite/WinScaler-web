@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { ArrowDownWideNarrow } from "lucide-react";
 import { StatusPill } from "@/components/ui";
 import type { DeviceResult } from "@/lib/types";
-import { cn } from "@/lib/utils";
+import { cn, optionalNumber } from "@/lib/utils";
 
 type SortKey = "avg" | "low1" | "temp" | "name";
 
@@ -33,7 +33,8 @@ export function GameCompatTable({ results }: { results: DeviceResult[] }) {
         <div>
           <h2>Совместимость по устройствам</h2>
           <p className="muted">
-            Демо-прогноз для витрины. Реальные замеры появляются после отчётов.
+            Демо-матрица для витрины. Рядом с FPS указаны версия Winlator,
+            драйвер и контейнер.
           </p>
         </div>
         <ArrowDownWideNarrow size={19} color="#e7b96a" />
@@ -53,10 +54,12 @@ export function GameCompatTable({ results }: { results: DeviceResult[] }) {
       </div>
 
       <div className="table-shell">
-        <table className="device-table">
+        <table className="device-table compat-table-wide">
           <thead>
             <tr>
               <th>Устройство</th>
+              <th>Winlator</th>
+              <th>Конфигурация</th>
               <th>Средний</th>
               <th>1% low</th>
               <th>Макс.</th>
@@ -70,13 +73,29 @@ export function GameCompatTable({ results }: { results: DeviceResult[] }) {
                 <td>
                   <span className="device-name">{row.device}</span>
                   <br />
-                  <span className="dim">{row.soc}</span>
+                  <span className="dim">{row.cpu}</span>
+                  <br />
+                  <span className="dim">{row.gpu}</span>
+                </td>
+                <td>
+                  <span className="device-name">{row.winlatorVersion}</span>
+                  <br />
+                  <span className="dim">{row.wine}</span>
+                  <br />
+                  <span className="dim">{row.box64}</span>
+                </td>
+                <td>
+                  <span className="dim">{row.driver}</span>
+                  <br />
+                  <span className="dim">{row.dxvk} · {row.vkd3d}</span>
+                  <br />
+                  <span className="dim">{row.containerResolution}</span>
                 </td>
                 <td className="fps-cell">{row.avgFps}</td>
                 <td>{row.low1}</td>
                 <td>{row.maxFps}</td>
                 <td style={{ color: row.temp >= 80 ? "#ff6b6b" : undefined }}>
-                  {row.temp}°
+                  {optionalNumber(row.temp, "°")}
                 </td>
                 <td>
                   <StatusPill status={row.status} compact />

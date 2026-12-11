@@ -6,6 +6,7 @@ import {
   BarChart3,
   CalendarDays,
   Download,
+  ExternalLink,
   Heart,
   MessageSquare,
   Send,
@@ -15,15 +16,35 @@ import {
   UserRound,
 } from "lucide-react";
 import { useApp } from "@/components/providers";
-import { GameCover, Tag } from "@/components/ui";
+import { GameCover, StatusPill, Tag } from "@/components/ui";
 import { asset } from "@/lib/asset";
 import type { Test } from "@/lib/types";
 import {
   cn,
   formatDate,
   formatDuration,
+  optionalNumber,
+  statusFromFps,
   temperatureTone,
 } from "@/lib/utils";
+
+function SettingsBlock({ title, value }: { title: string; value: Record<string, string> }) {
+  const entries = Object.entries(value);
+  if (!entries.length) return null;
+  return (
+    <div className="settings-block">
+      <h3>{title}</h3>
+      <div className="settings-list">
+        {entries.map(([key, item]) => (
+          <div className="setting-row" key={key}>
+            <span>{key}</span>
+            <b>{item}</b>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function TestDetail({ test }: { test: Test }) {
   const {
@@ -45,7 +66,8 @@ export function TestDetail({ test }: { test: Test }) {
   const favorite = mounted && isFavorite(favoriteKey);
   const list = comments[likeKey] ?? [];
   const likeCount = test.likes + (liked ? 1 : 0);
-  const maxFps = Math.max(test.fpsAvg, 1);
+  const isLocal = test.id.startsWith("local-");
+  const maxFps = Math.max(test.fpsMax, test.fpsAvg, 1);
 
   function share() {
     navigator.clipboard
@@ -84,14 +106,19 @@ export function TestDetail({ test }: { test: Test }) {
         </div>
         <div className="test-detail-summary glass-card">
           <div className="game-hero-tags">
-            <Tag tone={test.demo ? "muted" : "green"}>
-              {test.demo ? "Демо-отчёт" : "Реальный тест WinScaler"}
+            <Tag tone={test.demo ? "muted" : isLocal ? "blue" : "green"}>
+              {test.demo
+                ? "Демо-отчёт"
+                : isLocal
+                  ? "Локальный отчёт"
+                  : "Проверенный отчёт Winlator"}
             </Tag>
-            <Tag tone="gold">{test.emulatorVersion}</Tag>
+            <Tag tone="gold">Winlator {test.winlatorVersion}</Tag>
+            <StatusPill status={statusFromFps(test.fpsAvg)} compact />
           </div>
           <h1>{test.game}</h1>
           <p>
-            {test.device} · {test.soc} · {test.android}
+            {test.manufacturer} {test.model} · {test.soc} · {test.android}
           </p>
           <div className="fps-score-row">
             <b className="fps-score">
@@ -108,10 +135,24 @@ export function TestDetail({ test }: { test: Test }) {
                 <b>{test.fpsMin}</b>
               </span>
               <span>
+                Макс.
+                <b>{test.fpsMax}</b>
+              </span>
+              <span>
                 Темп.
-                <b style={{ color: temperatureTone(test.temp) }}>{test.temp}°</b>
+                <b style={{ color: temperatureTone(test.temp) }}>
+                  {optionalNumber(test.temp, "°")}
+                </b>
               </span>
             </div>
+          </div>
+          <div className="hero-trust" style={{ margin: "0 0 12px" }}>
+            <span>
+              <ShieldCheck size={13} /> {test.driver} · {test.dxvk} · {test.containerResolution}
+            </span>
+            {test.power !== undefined ? (
+              <span>{test.power} Вт</span>
+            ) : null}
           </div>
           <div className="hero-actions" style={{ margin: "0" }}>
             <button
@@ -156,7 +197,7 @@ export function TestDetail({ test }: { test: Test }) {
                 <div>
                   <h2>Профиль производительности</h2>
                   <p className="muted">
-                    {test.resolution} · {formatDuration(test.duration)} ·{" "}
+                    {test.containerResolution} · {formatDuration(test.duration)} ·{" "}
                     {formatDate(test.date)}
                   </p>
                 </div>
@@ -165,7 +206,7 @@ export function TestDetail({ test }: { test: Test }) {
               <div className="bar-row">
                 <div className="bar-label">
                   <b>Средний FPS</b>
-                  {test.resolution}
+                  {test.containerResolution}
                 </div>
                 <div className="bar-track">
                   <div
@@ -211,12 +252,32 @@ export function TestDetail({ test }: { test: Test }) {
                   {test.fpsMin}
                 </span>
               </div>
+              <div className="bar-row">
+                <div className="bar-label">
+                  <b>Максимальный</b>
+                  лучший кадр
+                </div>
+                <div className="bar-track">
+                  <div
+                    className="bar-fill"
+                    style={{
+                      width: "100%",
+                      background: "linear-gradient(90deg, #3c6d4d, #52d68a)",
+                    }}
+                  />
+                </div>
+                <span className="bar-value" style={{ color: "#52d68a" }}>
+                  {test.fpsMax}
+                </span>
+              </div>
               <div className="hero-note" style={{ marginTop: 16 }}>
                 <ShieldCheck size={15} color="#52d68a" />
                 <span>
                   {test.demo
-                    ? "Это демонстрационный отчёт для витрины. Не официальное лабораторное измерение."
-                    : "Реальный отчёт WinScaler, приложены скриншоты замера."}
+                    ? "Это демонстрационный отчёт для витрины Winlator. Не официальное лабораторное измерение."
+                    : isLocal
+                      ? "Локальный отчёт пользователя. Условия запуска указаны в карточке, но замер не проходил модерацию."
+                      : "Проверенный отчёт Winlator с указанными версиями компонентов и условиями запуска."}
                 </span>
               </div>
             </div>
@@ -224,9 +285,14 @@ export function TestDetail({ test }: { test: Test }) {
             <div className="panel glass-card" style={{ marginTop: 14 }}>
               <div className="panel-head">
                 <div>
-                  <h2>Скриншоты</h2>
+                  <h2>Скриншоты и видео</h2>
                   <p className="muted">{test.screenshots.length} изображений</p>
                 </div>
+                {test.video ? (
+                  <a className="text-link" href={test.video} target="_blank" rel="noreferrer">
+                    Видео <ExternalLink size={12} />
+                  </a>
+                ) : null}
               </div>
               <div className="report-shots">
                 {test.screenshots.map((shot, index) => (
@@ -249,15 +315,24 @@ export function TestDetail({ test }: { test: Test }) {
           <aside className="sidebar">
             <div className="side-panel glass-card">
               <div className="panel-head" style={{ marginBottom: 8 }}>
-                <h3 style={{ margin: 0 }}>Настройки</h3>
+                <h3 style={{ margin: 0 }}>Условия запуска</h3>
               </div>
-              <div className="settings-list">
-                {Object.entries(test.settings).map(([key, value]) => (
-                  <div className="setting-row" key={key}>
-                    <span>{key}</span>
-                    <b>{value}</b>
-                  </div>
-                ))}
+              <div className="preset-components">
+                <div><small>Winlator</small><b>{test.winlatorVersion}</b></div>
+                <div><small>Wine</small><b>{test.wine}</b></div>
+                <div><small>Box64 / FEXCore</small><b>{test.box64}</b></div>
+                <div><small>Драйвер GPU</small><b>{test.driver}</b></div>
+                <div><small>DXVK</small><b>{test.dxvk}</b></div>
+                <div><small>VKD3D</small><b>{test.vkd3d}</b></div>
+              </div>
+              {test.components ? (
+                <p className="dim" style={{ fontSize: 10, margin: "10px 0 0" }}>
+                  {test.components}
+                </p>
+              ) : null}
+              <div className="settings-groups">
+                <SettingsBlock title="Графика игры" value={test.gameSettings} />
+                <SettingsBlock title="Режим устройства" value={test.deviceSettings} />
               </div>
             </div>
 
@@ -273,7 +348,7 @@ export function TestDetail({ test }: { test: Test }) {
                     <CalendarDays size={10} /> {formatDate(test.date)}
                   </p>
                 </div>
-                <Tag tone="gold">WinScaler</Tag>
+                <Tag tone="gold">{isLocal ? "Локальный" : "Winlator"}</Tag>
               </div>
               <Link
                 className="btn btn-ghost btn-small btn-full"

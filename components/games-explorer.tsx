@@ -8,7 +8,7 @@ import { STATUS_META, cn } from "@/lib/utils";
 import type { CompatibilityStatus } from "@/lib/types";
 
 const PAGE_SIZE = 9;
-const STATUSES: CompatibilityStatus[] = ["playable", "ingame", "menu", "broken"];
+const STATUSES: CompatibilityStatus[] = ["playable", "ingame", "problems", "menu", "broken", "unknown"];
 
 export function GamesExplorer() {
   const [query, setQuery] = useState("");
@@ -58,7 +58,7 @@ export function GamesExplorer() {
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Найти игру или жанр…"
+            placeholder="Название Windows-игры или жанр…"
             aria-label="Поиск игр"
           />
         </div>
@@ -138,7 +138,7 @@ export function GamesExplorer() {
       ) : (
         <EmptyState
           title="Игры не найдены"
-          text="Попробуйте изменить запрос или сбросить фильтры. Новые игры появляются после отчётов сообщества."
+          text="Попробуйте изменить запрос или сбросить фильтры. Новые Windows-игры появляются после отчётов сообщества."
           action={
             <button
               type="button"

@@ -4,8 +4,8 @@ import { Code2, ShieldCheck, Sparkles } from "lucide-react";
 const LINKS = [
   { href: "/games", label: "Игры" },
   { href: "/compatibility", label: "Совместимость" },
-  { href: "/presets", label: "Пресеты" },
-  { href: "/tests", label: "Тесты" },
+  { href: "/presets", label: "Конфигурации" },
+  { href: "/tests", label: "Отчёты" },
   { href: "/compare", label: "Сравнение" },
 ];
 
@@ -19,13 +19,13 @@ export function SiteFooter() {
               <i />
             </span>
             <span className="brand-copy">
-              <b>GameBench</b>
-              <small>COMMUNITY LAB</small>
+              <b>Winlator Community</b>
+              <small>WINDOWS ON ANDROID</small>
             </span>
           </Link>
           <p>
-            Сообщество Android-гейминга: совместимость, реальные отчёты,
-            пресеты и сравнение устройств.
+            Сообщество Winlator: совместимость Windows-игр, отчёты о запуске,
+            конфигурации и сравнение устройств на Android.
           </p>
           <span className="footer-note">
             <Sparkles size={14} /> Демо-данные для витрины платформы
@@ -47,10 +47,10 @@ export function SiteFooter() {
           <h4>Данные</h4>
           <ul>
             <li>
-              <span>WinScaler отчёты</span>
+              <span>Отчёты Winlator</span>
             </li>
             <li>
-              <span>Пресеты сообщества</span>
+              <span>Конфигурации Winlator</span>
             </li>
             <li>
               <span>Supabase-ready схема</span>
@@ -76,8 +76,8 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© 2026 GameBench. Демонстрационная платформа сообщества.</span>
-        <span>Сделано для Android · WinScaler · YurNLator</span>
+        <span>© 2026 Winlator Community. Демонстрационная платформа сообщества.</span>
+        <span>Windows-игры на Android · Winlator</span>
       </div>
     </footer>
   );

@@ -9,10 +9,10 @@ import type { CompatibilityStatus } from "@/lib/types";
 export const metadata: Metadata = {
   title: "Совместимость",
   description:
-    "Матрица совместимости Windows-игр на Android: устройства, чипсеты, FPS и статусы запуска.",
+    "Матрица совместимости Windows-игр в Winlator: устройства, чипсеты, версии эмулятора, FPS и статусы запуска.",
 };
 
-const LEGEND: CompatibilityStatus[] = ["playable", "ingame", "menu", "broken"];
+const LEGEND: CompatibilityStatus[] = ["playable", "ingame", "problems", "menu", "broken", "unknown"];
 
 export default function CompatibilityPage() {
   const total = games.length * devices.length;
@@ -22,8 +22,9 @@ export default function CompatibilityPage() {
         <span className="eyebrow">Матрица запуска</span>
         <h1>Совместимость без догадок</h1>
         <p>
-          {total}+ комбинаций «игра × устройство» в демо-матрице. Фильтруйте по
-          статусу, ищите свой чипсет и смотрите средний FPS с 1% low.
+          {total}+ комбинаций «Windows-игра × устройство» в демо-матрице Winlator.
+          Фильтруйте по статусу, ищите свой чипсет и смотрите средний FPS с 1%
+          low рядом с версией эмулятора и драйвером.
         </p>
         <div className="hero-trust" style={{ marginTop: 16 }}>
           <Tag tone="gold">
@@ -71,9 +72,13 @@ export default function CompatibilityPage() {
                     ? "Стабильный игровой процесс"
                     : status === "ingame"
                       ? "Запускается, нужны настройки"
-                      : status === "menu"
-                        ? "Работает меню или тренировка"
-                        : "Требуется патч драйвера"}
+                      : status === "problems"
+                        ? "Работает, но с просадками и оговорками"
+                        : status === "menu"
+                          ? "Работает меню или тренировка"
+                          : status === "broken"
+                            ? "Требуется патч драйвера или другая сборка"
+                            : "Пока нет подтверждённых отчётов"}
                 </span>
               </div>
             ))}

@@ -16,11 +16,17 @@ export const STATUS_META: Record<
     color: "#5aa7ff",
     soft: "rgba(90, 167, 255, 0.14)",
   },
-  menu: {
-    label: "Только в меню",
-    short: "Меню",
+  problems: {
+    label: "Работает с проблемами",
+    short: "С проблемами",
     color: "#f2c14e",
     soft: "rgba(242, 193, 78, 0.14)",
+  },
+  menu: {
+    label: "Только меню",
+    short: "Меню",
+    color: "#e9a84e",
+    soft: "rgba(233, 168, 78, 0.14)",
   },
   broken: {
     label: "Не запускается",
@@ -29,8 +35,8 @@ export const STATUS_META: Record<
     soft: "rgba(255, 107, 107, 0.14)",
   },
   unknown: {
-    label: "Нет данных",
-    short: "Нет данных",
+    label: "Нет подтверждённых тестов",
+    short: "Нет тестов",
     color: "#8a857c",
     soft: "rgba(138, 133, 124, 0.14)",
   },
@@ -81,8 +87,21 @@ export function cn(...values: Array<string | false | null | undefined>): string 
   return values.filter(Boolean).join(" ");
 }
 
-export function temperatureTone(temp: number): string {
+export function temperatureTone(temp?: number): string {
+  if (typeof temp !== "number") return "#777065";
   if (temp >= 80) return "#ff6b6b";
   if (temp >= 70) return "#f2c14e";
   return "#52d68a";
+}
+
+export function optionalNumber(value?: number, suffix = ""): string {
+  return typeof value === "number" && Number.isFinite(value) ? `${value}${suffix}` : "—";
+}
+
+export function statusFromFps(avg: number): CompatibilityStatus {
+  if (avg >= 55) return "playable";
+  if (avg >= 34) return "ingame";
+  if (avg >= 22) return "problems";
+  if (avg >= 12) return "menu";
+  return "broken";
 }

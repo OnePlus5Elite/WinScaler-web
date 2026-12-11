@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { asset } from "@/lib/asset";
-import { STATUS_META, cn } from "@/lib/utils";
+import { STATUS_META, formatDate, optionalNumber, statusFromFps, cn } from "@/lib/utils";
 import type { CompatibilityStatus, Game, Preset, Test } from "@/lib/types";
 
 export function StatusPill({
@@ -193,7 +193,7 @@ export function GameCard({ game, compact = false }: { game: Game; compact?: bool
         <div>
           <h3>{game.title}</h3>
           <p>
-            {game.genre} · {game.year}
+            Windows · {game.genre} · {game.year}
           </p>
         </div>
         <span className="game-card-id">{game.id}</span>
@@ -201,7 +201,7 @@ export function GameCard({ game, compact = false }: { game: Game; compact?: bool
       {!compact ? (
         <div className="game-card-foot">
           <span>{game.reports} отчётов</span>
-          <span>{game.chipsets} чипсетов</span>
+          <span>{game.devices} устройств</span>
         </div>
       ) : null}
     </Link>
@@ -223,7 +223,7 @@ export function TestCard({
       <div className="test-card-cover">
         <img src={asset(shot)} alt={`Скриншот ${test.game}`} loading="lazy" />
         <div className="test-card-shade" />
-        <StatusPill status={test.fpsAvg >= 55 ? "playable" : test.fpsAvg >= 34 ? "ingame" : "menu"} compact />
+        <StatusPill status={statusFromFps(test.fpsAvg)} compact />
         {local ? (
           <span className="demo-badge" style={{ color: "#5aa7ff" }}>
             Локальный
@@ -231,7 +231,7 @@ export function TestCard({
         ) : test.demo ? (
           <DemoBadge />
         ) : (
-          <span className="real-badge">Реальный тест</span>
+          <span className="real-badge">Проверенный отчёт</span>
         )}
       </div>
       <div className="test-card-body">
@@ -252,39 +252,60 @@ export function TestCard({
           </span>
           <span>
             <small>Темп.</small>
-            <b>{test.temp}°</b>
+            <b>{optionalNumber(test.temp, "°")}</b>
           </span>
           <span>
-            <small>Тест</small>
-            <b>{Math.round(test.duration / 60)} мин</b>
+            <small>Winlator</small>
+            <b>{test.winlatorVersion}</b>
           </span>
         </div>
         <div className="test-card-meta">
           <span>{test.author}</span>
-          <span>{test.date}</span>
+          <span>{formatDate(test.date)}</span>
         </div>
       </div>
     </Link>
   );
 }
 
-export function PresetCard({ preset, href }: { preset: Preset; href?: string }) {
+export function PresetCard({
+  preset,
+  href,
+  local = false,
+}: {
+  preset: Preset;
+  href?: string;
+  local?: boolean;
+}) {
   return (
     <Link className="preset-card glass-card" href={href ?? `/presets/${preset.id}`}>
       <div className="preset-card-cover">
         <GameCover src={preset.cover} alt={preset.game} />
         <div className="preset-card-shade" />
-        <span className="preset-fps">{preset.fps} FPS</span>
+        <span className="preset-fps">
+          {typeof preset.confirmedFps === "number"
+            ? `${preset.confirmedFps} FPS`
+            : "FPS не подтверждён"}
+        </span>
         <span className="preset-version">v{preset.version}</span>
+        {local ? <span className="demo-badge">Моя конфигурация</span> : null}
       </div>
       <div className="preset-card-body">
         <span className="preset-game">{preset.game}</span>
         <h3>{preset.title}</h3>
-        <p>{preset.soc}</p>
+        <p>{preset.device} · {preset.cpu}</p>
+        <div className="preset-specs">
+          <span>Winlator {preset.winlatorVersion}</span>
+          <span>{preset.wine}</span>
+          <span>{preset.driver}</span>
+          <span>{preset.dxvk} · {preset.vkd3d}</span>
+          <span>{preset.containerResolution}</span>
+        </div>
         <div className="preset-card-foot">
           <span>★ {preset.rating.toFixed(1)}</span>
           <span>{preset.downloads.toLocaleString("ru-RU")} скачиваний</span>
         </div>
+        <div className="preset-author">Автор: {preset.author}</div>
       </div>
     </Link>
   );

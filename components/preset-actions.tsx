@@ -11,34 +11,30 @@ export function PresetActions({ preset }: { preset: Preset }) {
   const favorite = mounted && isFavorite(key);
 
   function download() {
-    const payload = {
-      name: preset.title,
-      game: preset.game,
-      device: preset.device,
-      soc: preset.soc,
-      gpu: preset.gpu,
-      targetFps: preset.fps,
-      version: preset.version,
-      author: preset.author,
-      settings: preset.settings,
-      source: "GameBench demo preset",
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], {
-      type: "application/json",
-    });
+    const payload = preset.fileData
+      ? preset.fileData
+      : JSON.stringify(
+          {
+            ...preset,
+            source: "Winlator Community",
+          },
+          null,
+          2,
+        );
+    const blob = new Blob([payload], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `${preset.id}.json`;
+    link.download = preset.fileName ?? `${preset.id}.json`;
     link.click();
     URL.revokeObjectURL(url);
-    pushToast("Пресет скачан в формате JSON");
+    pushToast("Конфигурация скачана в формате JSON");
   }
 
   return (
     <div className="hero-actions" style={{ margin: "16px 0 0" }}>
       <button type="button" className="btn btn-gold btn-small" onClick={download}>
-        <Download size={14} /> Скачать пресет
+        <Download size={14} /> Скачать конфигурацию
       </button>
       <button
         type="button"
@@ -46,7 +42,7 @@ export function PresetActions({ preset }: { preset: Preset }) {
         onClick={() => {
           const active = toggleFavorite(key);
           pushToast(
-            active ? "Пресет добавлен в избранное" : "Пресет убран из избранного",
+            active ? "Конфигурация добавлена в избранное" : "Конфигурация убрана из избранного",
             "info",
           );
         }}
@@ -60,7 +56,7 @@ export function PresetActions({ preset }: { preset: Preset }) {
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(window.location.href);
-            pushToast("Ссылка на пресет скопирована");
+            pushToast("Ссылка на конфигурацию скопирована");
           } catch {
             pushToast("Не удалось скопировать ссылку", "error");
           }

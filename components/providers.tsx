@@ -9,7 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { CommunityComment, SessionUser, Test } from "@/lib/types";
+import type { CommunityComment, Preset, SessionUser, Test } from "@/lib/types";
 
 type ToastTone = "success" | "error" | "info";
 
@@ -37,6 +37,10 @@ interface AppContextValue {
   logout: () => void;
   userTests: Test[];
   addTest: (test: Test) => void;
+  userPresets: Preset[];
+  addPreset: (preset: Preset) => void;
+  presetRatings: Record<string, number>;
+  ratePreset: (id: string, value: number) => void;
   favorites: string[];
   toggleFavorite: (id: string) => boolean;
   isFavorite: (id: string) => boolean;
@@ -56,6 +60,8 @@ const KEYS = {
   session: "gamebench:session",
   accounts: "gamebench:accounts",
   userTests: "gamebench:user-tests",
+  userPresets: "gamebench:user-presets",
+  presetRatings: "gamebench:preset-ratings",
   favorites: "gamebench:favorites",
   likes: "gamebench:likes",
   comments: "gamebench:comments",
@@ -104,6 +110,8 @@ export function Providers({ children }: { children: ReactNode }) {
   const [mounted, setMounted] = useState(false);
   const [user, setUser] = useState<SessionUser | null>(null);
   const [userTests, setUserTests] = useState<Test[]>([]);
+  const [userPresets, setUserPresets] = useState<Preset[]>([]);
+  const [presetRatings, setPresetRatings] = useState<Record<string, number>>({});
   const [favorites, setFavorites] = useState<string[]>([]);
   const [likes, setLikes] = useState<string[]>([]);
   const [comments, setComments] = useState<Record<string, CommunityComment[]>>({});
@@ -113,6 +121,8 @@ export function Providers({ children }: { children: ReactNode }) {
     const storedSession = readJson<unknown>(KEYS.session, null);
     setUser(isSessionUser(storedSession) ? storedSession : null);
     setUserTests(readJson<Test[]>(KEYS.userTests, []));
+    setUserPresets(readJson<Preset[]>(KEYS.userPresets, []));
+    setPresetRatings(readJson<Record<string, number>>(KEYS.presetRatings, {}));
     setFavorites(readJson<string[]>(KEYS.favorites, []));
     setLikes(readJson<string[]>(KEYS.likes, []));
     setComments(readJson<Record<string, CommunityComment[]>>(KEYS.comments, {}));
@@ -188,7 +198,7 @@ export function Providers({ children }: { children: ReactNode }) {
       writeJson(KEYS.accounts, [...accounts, account]);
       writeJson(KEYS.session, session);
       setUser(session);
-      pushToast("Аккаунт создан. Добро пожаловать в GameBench!");
+      pushToast("Аккаунт создан. Добро пожаловать в Winlator Community!");
       return { ok: true };
     },
     [pushToast],
@@ -198,7 +208,7 @@ export function Providers({ children }: { children: ReactNode }) {
     const demo: SessionUser = {
       id: "demo-nova",
       name: "Nova",
-      email: "nova@gamebench.demo",
+      email: "nova@winlator.community",
       joined: "2026-01-18",
       reputation: 4820,
       color: "#e7b96a",
@@ -218,6 +228,22 @@ export function Providers({ children }: { children: ReactNode }) {
     setUserTests((current) => {
       const next = [test, ...current];
       writeJson(KEYS.userTests, next);
+      return next;
+    });
+  }, []);
+
+  const addPreset = useCallback((preset: Preset) => {
+    setUserPresets((current) => {
+      const next = [preset, ...current];
+      writeJson(KEYS.userPresets, next);
+      return next;
+    });
+  }, []);
+
+  const ratePreset = useCallback((id: string, value: number) => {
+    setPresetRatings((current) => {
+      const next = { ...current, [id]: Math.max(1, Math.min(5, Math.round(value))) };
+      writeJson(KEYS.presetRatings, next);
       return next;
     });
   }, []);
@@ -285,6 +311,10 @@ export function Providers({ children }: { children: ReactNode }) {
       logout,
       userTests,
       addTest,
+      userPresets,
+      addPreset,
+      presetRatings,
+      ratePreset,
       favorites,
       toggleFavorite,
       isFavorite,
@@ -306,6 +336,10 @@ export function Providers({ children }: { children: ReactNode }) {
       logout,
       userTests,
       addTest,
+      userPresets,
+      addPreset,
+      presetRatings,
+      ratePreset,
       favorites,
       toggleFavorite,
       isFavorite,

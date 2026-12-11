@@ -21,8 +21,8 @@ const NAV = [
   { href: "/", label: "Главная" },
   { href: "/games", label: "Игры" },
   { href: "/compatibility", label: "Совместимость" },
-  { href: "/presets", label: "Пресеты" },
-  { href: "/tests", label: "Тесты" },
+  { href: "/presets", label: "Конфигурации" },
+  { href: "/tests", label: "Отчёты" },
   { href: "/compare", label: "Сравнение" },
   { href: "/community", label: "Сообщество" },
 ];
@@ -30,8 +30,8 @@ const NAV = [
 const TABS = [
   { href: "/", label: "Главная", icon: House },
   { href: "/games", label: "Игры", icon: Gamepad2 },
-  { href: "/tests", label: "Тесты", icon: FlaskConical },
-  { href: "/presets", label: "Пресеты", icon: SlidersHorizontal },
+  { href: "/tests", label: "Отчёты", icon: FlaskConical },
+  { href: "/presets", label: "Конфигурации", icon: SlidersHorizontal },
   { href: "/profile", label: "Профиль", icon: UserRound },
 ];
 
@@ -61,13 +61,13 @@ export function SiteHeader() {
     <>
       <header className="site-header">
         <div className="header-inner container">
-          <Link className="brand" href="/" aria-label="GameBench — на главную">
+          <Link className="brand" href="/" aria-label="Winlator Community — на главную">
             <span className="brand-mark">
               <i />
             </span>
             <span className="brand-copy">
-              <b>GameBench</b>
-              <small>COMMUNITY LAB</small>
+              <b>Winlator Community</b>
+              <small>WINDOWS ON ANDROID</small>
             </span>
           </Link>
 
@@ -86,7 +86,7 @@ export function SiteHeader() {
           <div className="header-actions">
             <Link className="header-cta" href="/tests#publish">
               <Plus size={16} aria-hidden="true" />
-              <span>Тест</span>
+              <span>Отчёт</span>
             </Link>
             <Link className="profile-button" href="/profile" aria-label="Профиль">
               {user ? (
@@ -129,7 +129,7 @@ export function SiteHeader() {
             </nav>
             <div className="drawer-footer">
               <span>Демо-данные сообщества</span>
-              <span>Android · WinScaler</span>
+              <span>Windows · Winlator</span>
             </div>
           </div>
         ) : null}

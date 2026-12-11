@@ -3,12 +3,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { EmptyState, PresetCard, SkeletonGrid } from "@/components/ui";
+import { useApp } from "@/components/providers";
 import { presets } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 const PAGE_SIZE = 8;
 
 export function PresetsExplorer() {
+  const { userPresets, presetRatings } = useApp();
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("downloads");
   const [tag, setTag] = useState("all");
@@ -24,17 +26,27 @@ export function PresetsExplorer() {
     setPage(1);
   }, [query, sort, tag]);
 
+  const allPresets = useMemo(
+    () =>
+      [...userPresets, ...presets].map((preset) =>
+        typeof presetRatings[preset.id] === "number"
+          ? { ...preset, rating: presetRatings[preset.id] }
+          : preset,
+      ),
+    [userPresets, presetRatings],
+  );
+
   const tags = useMemo(
-    () => Array.from(new Set(presets.flatMap((preset) => preset.tags))).slice(0, 10),
-    [],
+    () => Array.from(new Set(allPresets.flatMap((preset) => preset.tags))).slice(0, 10),
+    [allPresets],
   );
 
   const filtered = useMemo(() => {
     const text = query.trim().toLowerCase();
-    const rows = presets.filter((preset) => {
+    const rows = allPresets.filter((preset) => {
       if (tag !== "all" && !preset.tags.includes(tag)) return false;
       if (!text) return true;
-      return `${preset.title} ${preset.game} ${preset.device} ${preset.soc}`
+      return `${preset.title} ${preset.game} ${preset.device} ${preset.soc} ${preset.winlatorVersion} ${preset.wine} ${preset.driver} ${preset.dxvk} ${preset.vkd3d}`
         .toLowerCase()
         .includes(text);
     });
@@ -43,7 +55,7 @@ export function PresetsExplorer() {
       if (sort === "new") return b.createdAt.localeCompare(a.createdAt);
       return b.downloads - a.downloads;
     });
-  }, [query, sort, tag]);
+  }, [allPresets, query, sort, tag]);
 
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const visible = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
@@ -56,8 +68,8 @@ export function PresetsExplorer() {
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Игра, пресет или устройство…"
-            aria-label="Поиск пресетов"
+            placeholder="Игра, устройство, Winlator или драйвер…"
+            aria-label="Поиск конфигураций"
           />
         </div>
         <div className="chip-row">
@@ -83,7 +95,7 @@ export function PresetsExplorer() {
           className="select"
           value={sort}
           onChange={(event) => setSort(event.target.value)}
-          aria-label="Сортировка пресетов"
+          aria-label="Сортировка конфигураций"
         >
           <option value="downloads">По скачиваниям</option>
           <option value="rating">По рейтингу</option>
@@ -93,7 +105,7 @@ export function PresetsExplorer() {
 
       <div className="results-meta">
         <span>
-          <SlidersHorizontal size={13} /> Пресетов: {filtered.length}
+          <SlidersHorizontal size={13} /> Конфигураций: {filtered.length}
         </span>
         {query || tag !== "all" ? (
           <button
@@ -116,13 +128,18 @@ export function PresetsExplorer() {
       ) : visible.length ? (
         <div className="grid-4">
           {visible.map((preset) => (
-            <PresetCard key={preset.id} preset={preset} />
+            <PresetCard
+              key={preset.id}
+              preset={preset}
+              local={preset.id.startsWith("local-")}
+              href={preset.id.startsWith("local-") ? `/presets/local?id=${preset.id}` : undefined}
+            />
           ))}
         </div>
       ) : (
         <EmptyState
-          title="Пресеты не найдены"
-          text="Попробуйте другой запрос или тег. Свои профили можно добавить после входа в профиль."
+          title="Конфигурации не найдены"
+          text="Попробуйте другой запрос или тег. Свою конфигурацию Winlator можно добавить в форме ниже."
           action={
             <button
               type="button"

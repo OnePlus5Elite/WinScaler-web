@@ -24,7 +24,7 @@ import { formatDate, initials } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Сообщество",
   description:
-    "Участники GameBench, свежие отчёты, пресеты и вклад сообщества в базу Android-гейминга.",
+    "Участники Winlator Community, свежие отчёты, конфигурации и вклад сообщества в базу Windows-игр на Android.",
 };
 
 export default function CommunityPage() {
@@ -35,17 +35,18 @@ export default function CommunityPage() {
     <div className="container">
       <section className="page-hero">
         <span className="eyebrow">Люди и данные</span>
-        <h1>Сообщество, которое проверяет игры</h1>
+        <h1>Сообщество, которое запускает Windows-игры на Android</h1>
         <p>
-          Здесь не продают телефоны. Здесь запускают игры, записывают FPS,
-          делятся настройками и помогают другим получить стабильный кадр.
+          Здесь не продают телефоны. Здесь запускают Windows-игры через Winlator,
+          записывают FPS, делятся конфигурациями и помогают другим получить
+          стабильный кадр.
         </p>
         <div className="hero-trust" style={{ marginTop: 16 }}>
           <Tag tone="gold">
             <Users size={12} /> {communityStats[0].value} участников
           </Tag>
           <Tag tone="green">
-            <FlaskConical size={12} /> {communityStats[1].value} тестов
+            <FlaskConical size={12} /> {communityStats[1].value} отчётов
           </Tag>
           <Tag>
             <MessageSquare size={12} /> {comments} комментариев
@@ -68,7 +69,7 @@ export default function CommunityPage() {
         <SectionHeading
           eyebrow="Лента"
           title="Последние действия"
-          description="Новые отчёты, пресеты и обновления совместимости."
+          description="Новые отчёты Winlator, конфигурации и обновления совместимости."
           action={
             <Link className="text-link" href="/tests#publish">
               <Sparkles size={14} /> Внести вклад
@@ -85,10 +86,10 @@ export default function CommunityPage() {
                   </span>
                   <div>
                     <h3>
-                      {test.author} опубликовал тест {test.game}
+                      {test.author} опубликовал отчёт {test.game}
                     </h3>
                     <p>
-                      {test.device} · {test.fpsAvg} FPS · 1% low {test.fpsLow1}
+                      {test.device} · Winlator {test.winlatorVersion} · {test.fpsAvg} FPS · 1% low {test.fpsLow1}
                     </p>
                   </div>
                   <span className="feed-meta">{formatDate(test.date)}</span>
@@ -99,8 +100,8 @@ export default function CommunityPage() {
                   <SlidersHorizontal size={17} />
                 </span>
                 <div>
-                  <h3>Nova обновила пресет для GTA V</h3>
-                  <p>«Город без просадок» · версия 1.4 · 60 FPS</p>
+                  <h3>Nova обновила конфигурацию для GTA V</h3>
+                  <p>«Город без просадок» · Winlator 10.2 · 60 FPS</p>
                 </div>
                 <span className="feed-meta">8 дек</span>
               </div>
@@ -121,7 +122,7 @@ export default function CommunityPage() {
             <div className="panel-head">
               <div>
                 <h2>Топ участников</h2>
-                <p className="muted">Репутация и количество тестов</p>
+                <p className="muted">Репутация и количество отчётов</p>
               </div>
               <Users size={20} color="#e7b96a" />
             </div>
@@ -137,7 +138,7 @@ export default function CommunityPage() {
                   <div>
                     <h4>{person.name}</h4>
                     <p>
-                      {person.role} · {person.tests} тестов
+                      {person.role} · {person.tests} отчётов
                     </p>
                   </div>
                   <b>{person.reputation.toLocaleString("ru-RU")}</b>
@@ -147,7 +148,7 @@ export default function CommunityPage() {
             <div className="hero-note" style={{ marginTop: 12 }}>
               <Sparkles size={14} color="#e7b96a" />
               <span>
-                Репутация растёт за полезные отчёты, пресеты и ответы в
+                Репутация растёт за полезные отчёты, конфигурации и ответы в
                 комментариях.
               </span>
             </div>
@@ -159,8 +160,8 @@ export default function CommunityPage() {
         <SectionHeading
           eyebrow="Лучшее за неделю"
           title="Отчёты с наибольшим откликом"
-          description="Лайки, комментарии и сохранения от других участников."
-          action={<Link className="text-link" href="/tests">Все тесты</Link>}
+          description="Лайки, комментарии и сохранения от других участников Winlator."
+          action={<Link className="text-link" href="/tests">Все отчёты</Link>}
         />
         <div className="grid-3">
           {topTests.map((test) => (
@@ -173,10 +174,10 @@ export default function CommunityPage() {
         <div className="home-cta glass-card">
           <div>
             <span className="eyebrow">Присоединиться</span>
-            <h2>Ваш телефон тоже может быть лабораторией</h2>
+            <h2>Ваш Android-телефон тоже может быть лабораторией Winlator</h2>
             <p>
-              Зарегистрируйтесь, опубликуйте первый отчёт и соберите свою
-              коллекцию любимых игр и пресетов.
+              Зарегистрируйтесь, опубликуйте первый отчёт или конфигурацию и
+              соберите коллекцию любимых Windows-игр.
             </p>
           </div>
           <div className="home-cta-actions">
@@ -184,7 +185,7 @@ export default function CommunityPage() {
               Создать профиль
             </Link>
             <Link className="btn btn-ghost" href="/tests#publish">
-              Опубликовать тест
+              Опубликовать отчёт
             </Link>
           </div>
         </div>

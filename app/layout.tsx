@@ -6,24 +6,24 @@ import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
   title: {
-    default: "GameBench — сообщество Android-гейминга",
-    template: "%s — GameBench",
+    default: "Winlator Community — Windows-игры на Android",
+    template: "%s — Winlator Community",
   },
   description:
-    "Совместимость игр, реальные отчёты WinScaler, пресеты, сравнение устройств и сообщество Android-гейминга.",
-  applicationName: "GameBench",
+    "Совместимость Windows-игр в Winlator, отчёты о производительности, конфигурации, сравнение устройств и сообщество Android-гейминга.",
+  applicationName: "Winlator Community",
   keywords: [
-    "WinScaler",
-    "Android gaming",
+    "Winlator",
+    "Windows games on Android",
     "эмуляция Windows",
     "FPS",
     "совместимость игр",
-    "пресеты",
+    "конфигурации Winlator",
   ],
   openGraph: {
-    title: "GameBench — сообщество Android-гейминга",
+    title: "Winlator Community — Windows-игры на Android",
     description:
-      "Совместимость, отчёты, пресеты и сравнение устройств для Windows-игр на Android.",
+      "Совместимость, отчёты, конфигурации и сравнение устройств для Windows-игр в Winlator.",
     type: "website",
   },
 };

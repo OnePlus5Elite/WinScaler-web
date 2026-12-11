@@ -35,13 +35,13 @@ import {
   tests,
   topPresets,
 } from "@/lib/data";
-import { STATUS_META, initials } from "@/lib/utils";
+import { STATUS_META, initials, optionalNumber } from "@/lib/utils";
 
 export default function HomePage() {
   const heroGame = findGame("roadtovostok");
   const heroTest = tests[0];
   const topDevices = resultsForGame("gtav").slice(0, 4);
-  const statuses = ["playable", "ingame", "menu", "broken"] as const;
+  const statuses = ["playable", "ingame", "problems", "menu", "broken", "unknown"] as const;
 
   return (
     <>
@@ -49,19 +49,20 @@ export default function HomePage() {
         <div className="container">
           <div className="hero-grid">
             <Reveal className="hero-copy">
-              <span className="eyebrow">WinScaler · сообщество · Android</span>
+              <span className="eyebrow">Winlator · Windows · Android</span>
               <h1>
-                Игровая
-                <span>лаборатория</span>
-                в кармане
+                Windows-игры
+                <span>на Android</span>
+                через Winlator
               </h1>
               <p className="hero-lead">
-                Проверяй совместимость Windows-игр, изучай реальные отчёты,
-                подбирай пресеты и сравнивай устройства — всё в одном месте.
+                Проверяй совместимость Windows-игр, изучай отчёты о запуске,
+                подбирай конфигурации Winlator и сравнивай устройства — всё в
+                одном месте.
               </p>
               <div className="hero-actions">
                 <Link className="btn btn-gold" href="/games">
-                  Смотреть игры <ArrowRight size={16} />
+                  Каталог Windows-игр <ArrowRight size={16} />
                 </Link>
                 <Link className="btn btn-ghost" href="/compatibility">
                   <Gauge size={16} /> Проверить совместимость
@@ -69,10 +70,10 @@ export default function HomePage() {
               </div>
               <div className="hero-trust">
                 <span>
-                  <i /> Реальные отчёты WinScaler
+                  <i /> Отчёты Winlator
                 </span>
                 <span>
-                  <ShieldCheck size={13} /> Без выдуманных «официальных» данных
+                  <ShieldCheck size={13} /> Условия теста рядом с FPS
                 </span>
                 <span>
                   <Users size={13} /> Сообщество энтузиастов
@@ -82,15 +83,18 @@ export default function HomePage() {
 
             <Reveal delay={0.12} className="hero-showcase glass-card">
               <div className="hero-showcase-main">
-                <img src={asset(heroTest.cover)} alt="Road to Vostok на Android" />
+                <img src={asset(heroTest.cover)} alt="Road to Vostok на Android через Winlator" />
                 <div className="hero-showcase-scrim" />
                 <div className="hero-showcase-top">
                   <StatusPill status={heroGame?.status ?? "playable"} compact />
-                  <Tag tone="green">Реальный отчёт</Tag>
+                  <Tag tone="green">{heroTest.demo ? "Демо-отчёт" : "Проверенный отчёт"}</Tag>
                 </div>
                 <div className="hero-showcase-info">
                   <h3>Road to Vostok</h3>
-                  <p>OnePlus CPH2749 · WinScaler {heroTest.emulatorVersion}</p>
+                  <p>
+                    {heroTest.device} · Winlator {heroTest.winlatorVersion} ·{" "}
+                    {heroTest.driver}
+                  </p>
                   <div className="hero-mini-stats">
                     <span>
                       <b>{heroTest.fpsAvg}</b> средний FPS
@@ -99,7 +103,7 @@ export default function HomePage() {
                       <b>{heroTest.fpsLow1}</b> 1% low
                     </span>
                     <span>
-                      <b>{heroTest.temp}°</b> температура
+                      <b>{optionalNumber(heroTest.temp, "°")}</b> температура
                     </span>
                   </div>
                 </div>
@@ -117,8 +121,8 @@ export default function HomePage() {
               <div className="hero-note">
                 <Sparkles size={15} color="#e7b96a" />
                 <span>
-                  <b>3 минуты</b> реального замера. Остальные отчёты на витрине
-                  помечены как демо.
+                  <b>3 минуты</b> проверенного замера. Условия контейнера и
+                  драйвера указаны рядом с результатом.
                 </span>
               </div>
             </Reveal>
@@ -141,8 +145,8 @@ export default function HomePage() {
         <div className="container">
           <SectionHeading
             eyebrow="Каталог"
-            title="Игры, которые уже проверяли"
-            description="От стабильных 60 FPS до запуска только в меню. Каждый статус подтверждён отчётами сообщества."
+            title="Windows-игры, которые уже запускали"
+            description="От стабильных 60 FPS до запуска только в меню. Каждый статус относится к запуску конкретной Windows-игры через Winlator."
             action={<TextLink href="/games">Все игры</TextLink>}
           />
           <div className="grid-3">
@@ -157,8 +161,8 @@ export default function HomePage() {
         <div className="container">
           <SectionHeading
             eyebrow="Совместимость"
-            title="Сначала устройство, потом настройки"
-            description="Смотри средний FPS, 1% low и температуру на конкретном чипсете. Или проверь всю библиотеку игр."
+            title="Сначала устройство, потом конфигурация"
+            description="Смотри средний FPS, 1% low, температуру и версию Winlator на конкретном чипсете. Или проверь всю библиотеку Windows-игр."
             action={<TextLink href="/compatibility">Открыть матрицу</TextLink>}
           />
           <div className="grid-2">
@@ -166,15 +170,16 @@ export default function HomePage() {
               <div className="panel-head">
                 <div>
                   <h2>GTA V на топ-устройствах</h2>
-                  <p className="muted">Демо-прогноз на основе профиля игры</p>
+                  <p className="muted">Демо-матрица запуска через Winlator</p>
                 </div>
-                <Tag tone="gold">720p</Tag>
+                <Tag tone="gold">720p · DXVK</Tag>
               </div>
               <div className="table-shell">
                 <table className="device-table">
                   <thead>
                     <tr>
                       <th>Устройство</th>
+                      <th>Winlator</th>
                       <th>Средний</th>
                       <th>1% low</th>
                       <th>Статус</th>
@@ -186,8 +191,9 @@ export default function HomePage() {
                         <td>
                           <span className="device-name">{row.device}</span>
                           <br />
-                          <span className="dim">{row.gpu}</span>
+                          <span className="dim">{row.driver}</span>
                         </td>
+                        <td>{row.winlatorVersion}</td>
                         <td className="fps-cell">{row.avgFps}</td>
                         <td>{row.low1}</td>
                         <td>
@@ -204,7 +210,7 @@ export default function HomePage() {
               <div className="panel-head">
                 <div>
                   <h2>Статусы библиотеки</h2>
-                  <p className="muted">Что происходит с играми на Android</p>
+                  <p className="muted">Что происходит с Windows-играми в Winlator</p>
                 </div>
                 <Cpu size={20} color="#e7b96a" />
               </div>
@@ -231,8 +237,8 @@ export default function HomePage() {
               <div className="hero-note" style={{ marginTop: 16 }}>
                 <CheckCircle2 size={15} color="#52d68a" />
                 <span>
-                  Нет игры в списке? Отправь свой отчёт — он появится в ленте
-                  сообщества.
+                  Нет игры в списке? Отправь отчёт с версией Winlator и
+                  конфигурацией контейнера.
                 </span>
               </div>
             </div>
@@ -244,8 +250,8 @@ export default function HomePage() {
         <div className="container">
           <SectionHeading
             eyebrow="Свежие замеры"
-            title="Отчёты, которым можно доверять"
-            description="Реальный тест WinScaler и демонстрационные отчёты для витрины платформы."
+            title="Отчёты с понятными условиями"
+            description="Проверенный отчёт Winlator и демонстрационные записи для витрины платформы. Версия эмулятора и драйвер всегда рядом."
             action={<TextLink href="/tests">Все тесты</TextLink>}
           />
           <div className="grid-4">
@@ -259,10 +265,10 @@ export default function HomePage() {
       <section className="section">
         <div className="container">
           <SectionHeading
-            eyebrow="Пресеты"
-            title="Настройки, которые уже работают"
-            description="Готовые профили под конкретную игру, чипсет и целевой FPS. Скачивай и делись своими."
-            action={<TextLink href="/presets">Все пресеты</TextLink>}
+            eyebrow="Конфигурации Winlator"
+            title="Контейнер, графика игры и режим устройства"
+            description="Готовые профили под конкретную Windows-игру, чипсет и целевой FPS. Настройки разделены по категориям, чтобы ничего не перепутать."
+            action={<TextLink href="/presets">Все конфигурации</TextLink>}
           />
           <div className="grid-4">
             {topPresets.map((preset) => (
@@ -276,8 +282,8 @@ export default function HomePage() {
         <div className="container">
           <SectionHeading
             eyebrow="Сообщество"
-            title="Люди, которые двигают Android-гейминг"
-            description="Публикуй тесты, собирай репутацию и помогай другим настроить их устройство."
+            title="Люди, которые запускают Windows на Android"
+            description="Публикуй тесты, собирай репутацию и помогай другим настроить Winlator на своём устройстве."
             action={<TextLink href="/community">В сообщество</TextLink>}
           />
           <div className="grid-2">
@@ -320,15 +326,15 @@ export default function HomePage() {
                 <div className="step">
                   <span>01</span>
                   <div>
-                    <h4>Запусти игру</h4>
-                    <p>Через WinScaler на своём Android-устройстве.</p>
+                    <h4>Запусти Windows-игру</h4>
+                    <p>Через Winlator на своём Android-устройстве.</p>
                   </div>
                 </div>
                 <div className="step">
                   <span>02</span>
                   <div>
                     <h4>Сними метрики</h4>
-                    <p>Средний FPS, 1% low, температуру и настройки.</p>
+                    <p>FPS, 1% low, температуру, версию Winlator и драйвер.</p>
                   </div>
                 </div>
                 <div className="step">
@@ -354,16 +360,17 @@ export default function HomePage() {
               <span className="eyebrow">Открытые данные</span>
               <h2>Проверь свою сборку перед запуском</h2>
               <p>
-                Выбери игру и устройство, чтобы увидеть ожидаемый FPS, узкие
-                места и подходящий пресет. Или сравни две системы напрямую.
+                Выбери Windows-игру и устройство, чтобы увидеть ожидаемый FPS,
+                узкие места и подходящую конфигурацию Winlator. Или сравни две
+                системы напрямую.
               </p>
             </div>
             <div className="home-cta-actions">
               <Link className="btn btn-gold" href="/compare">
-                Сравнить устройства <ArrowRight size={16} />
+                Сравнить конфигурации <ArrowRight size={16} />
               </Link>
               <Link className="btn btn-ghost" href="/presets">
-                Открыть пресеты
+                Открыть конфигурации
               </Link>
             </div>
           </div>

@@ -41,7 +41,7 @@ export function TestsExplorer() {
       if (kind === "real" && (local || test.demo)) return false;
       if (kind === "demo" && (local || !test.demo)) return false;
       if (!text) return true;
-      return `${test.game} ${test.device} ${test.soc} ${test.author}`
+      return `${test.game} ${test.device} ${test.manufacturer} ${test.model} ${test.cpu} ${test.soc} ${test.gpu} ${test.winlatorVersion} ${test.driver} ${test.author}`
         .toLowerCase()
         .includes(text);
     });
@@ -63,7 +63,7 @@ export function TestsExplorer() {
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Игра, устройство или автор…"
+            placeholder="Windows-игра, устройство, Winlator или автор…"
             aria-label="Поиск тестов"
           />
         </div>
@@ -71,7 +71,7 @@ export function TestsExplorer() {
           {(
             [
               ["all", "Все"],
-              ["real", "Реальные"],
+              ["real", "Проверенные"],
               ["demo", "Демо"],
               ["local", `Мои (${userTests.length})`],
             ] as Array<[Kind, string]>
@@ -127,7 +127,7 @@ export function TestsExplorer() {
               key={`${local ? "local" : "seed"}-${test.id}`}
               test={test}
               local={local}
-              href={local ? "/profile" : `/tests/${test.id}`}
+              href={local ? `/tests/local?id=${test.id}` : `/tests/${test.id}`}
             />
           ))}
         </div>

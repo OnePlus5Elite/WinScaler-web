@@ -1,6 +1,7 @@
 export type CompatibilityStatus =
   | "playable"
   | "ingame"
+  | "problems"
   | "menu"
   | "broken"
   | "unknown";
@@ -24,10 +25,14 @@ export interface Game {
 
 export interface DeviceProfile {
   id: string;
+  manufacturer: string;
+  model: string;
   name: string;
   soc: string;
   chip: string;
+  cpu: string;
   gpu: string;
+  ram: string;
   android: string;
   power: number;
 }
@@ -36,11 +41,22 @@ export interface DeviceResult {
   id: string;
   gameSlug: string;
   device: string;
+  manufacturer: string;
+  model: string;
   soc: string;
+  cpu: string;
   gpu: string;
+  ram: string;
   android: string;
-  emulator: string;
-  emulatorVersion: string;
+  winlatorVersion: string;
+  wine: string;
+  box64: string;
+  driver: string;
+  dxvk: string;
+  vkd3d: string;
+  containerResolution: string;
+  presetId?: string;
+  presetTitle?: string;
   avgFps: number;
   minFps: number;
   maxFps: number;
@@ -58,19 +74,32 @@ export interface Test {
   game: string;
   cover: string;
   device: string;
+  manufacturer: string;
+  model: string;
+  cpu: string;
   soc: string;
   gpu: string;
+  ram: string;
   android: string;
-  emulator: string;
-  emulatorVersion: string;
+  winlatorVersion: string;
+  wine: string;
+  box64: string;
+  driver: string;
+  dxvk: string;
+  vkd3d: string;
+  components: string;
+  containerResolution: string;
   fpsAvg: number;
   fpsMin: number;
+  fpsMax: number;
   fpsLow1: number;
   duration: number;
-  temp: number;
-  resolution: string;
-  settings: Record<string, string>;
+  temp?: number;
+  power?: number;
+  gameSettings: Record<string, string>;
+  deviceSettings: Record<string, string>;
   screenshots: string[];
+  video?: string;
   notes: string;
   date: string;
   author: string;
@@ -87,15 +116,29 @@ export interface Preset {
   title: string;
   device: string;
   soc: string;
+  cpu: string;
   gpu: string;
-  fps: number;
+  ram: string;
+  winlatorVersion: string;
+  wine: string;
+  box64: string;
+  driver: string;
+  dxvk: string;
+  vkd3d: string;
+  containerResolution: string;
+  confirmedFps?: number;
   version: string;
   author: string;
   downloads: number;
   rating: number;
   description: string;
-  settings: Record<string, string>;
+  containerSettings: Record<string, string>;
+  gameSettings: Record<string, string>;
+  deviceSettings: Record<string, string>;
   tags: string[];
+  fileData?: string;
+  fileName?: string;
+  fileSize?: number;
   createdAt: string;
   demo: boolean;
 }

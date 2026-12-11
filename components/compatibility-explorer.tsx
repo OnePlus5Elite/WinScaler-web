@@ -14,7 +14,7 @@ import type { CompatibilityStatus, Game, DeviceResult } from "@/lib/types";
 import { STATUS_META, cn } from "@/lib/utils";
 
 const PAGE_SIZE = 12;
-const STATUSES: CompatibilityStatus[] = ["playable", "ingame", "menu", "broken"];
+const STATUSES: CompatibilityStatus[] = ["playable", "ingame", "problems", "menu", "broken", "unknown"];
 
 interface Row extends DeviceResult {
   game: Game;
@@ -49,7 +49,7 @@ export function CompatibilityExplorer() {
     const rows = allRows.filter((row) => {
       if (status !== "all" && row.status !== status) return false;
       if (!text) return true;
-      return `${row.game.title} ${row.device} ${row.soc} ${row.gpu}`
+      return `${row.game.title} ${row.device} ${row.cpu} ${row.soc} ${row.gpu} ${row.winlatorVersion} ${row.driver} ${row.wine}`
         .toLowerCase()
         .includes(text);
     });
@@ -72,7 +72,7 @@ export function CompatibilityExplorer() {
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Игра, устройство или чипсет…"
+            placeholder="Windows-игра, устройство, драйвер или чипсет…"
             aria-label="Поиск совместимости"
           />
         </div>
@@ -149,8 +149,18 @@ export function CompatibilityExplorer() {
                   <span className="compat-score">{row.score}</span>
                 </div>
                 <div className="compat-specs">
-                  <span>{row.soc}</span>
+                  <span>{row.manufacturer} {row.model}</span>
+                  <span>{row.cpu}</span>
                   <span>{row.gpu}</span>
+                  <span>{row.ram}</span>
+                </div>
+                <div className="compat-config">
+                  <span>Winlator {row.winlatorVersion}</span>
+                  <span>{row.wine}</span>
+                  <span>{row.driver}</span>
+                  <span>{row.dxvk} · {row.vkd3d}</span>
+                  <span>{row.containerResolution}</span>
+                  {row.presetTitle ? <span>{row.presetTitle}</span> : null}
                 </div>
                 <div className="test-card-metrics">
                   <span>
@@ -167,7 +177,7 @@ export function CompatibilityExplorer() {
                   </span>
                 </div>
                 <div className="compat-foot">
-                  <span>{row.emulator} {row.emulatorVersion}</span>
+                  <span>Winlator {row.winlatorVersion} · {row.driver}</span>
                   <Link className="text-link" href={`/games/${row.game.slug}`}>
                     Подробнее
                   </Link>
@@ -179,7 +189,7 @@ export function CompatibilityExplorer() {
       ) : (
         <EmptyState
           title="Совпадений нет"
-          text="Смените фильтр статуса или поисковый запрос. Матрица обновляется по мере появления отчётов."
+          text="Смените фильтр статуса или поисковый запрос. Матрица Winlator обновляется по мере появления отчётов."
           action={
             <button
               type="button"

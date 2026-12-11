@@ -6,9 +6,9 @@ import { Tag } from "@/components/ui";
 import { tests } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Тесты",
+  title: "Отчёты Winlator",
   description:
-    "Отчёты WinScaler: FPS, 1% low, температура, настройки и скриншоты игр на Android.",
+    "Отчёты Winlator: FPS, 1% low, температура, версии компонентов, настройки и скриншоты Windows-игр на Android.",
 };
 
 export default function TestsPage() {
@@ -16,18 +16,19 @@ export default function TestsPage() {
   return (
     <div className="container">
       <section className="page-hero">
-        <span className="eyebrow">Отчёты сообщества</span>
-        <h1>Замеры, которые можно сравнить</h1>
+        <span className="eyebrow">Отчёты Winlator</span>
+        <h1>Замеры Windows-игр в Winlator</h1>
         <p>
-          Средний FPS, 1% low, температура и настройки — в одном отчёте.
-          Реальные тесты WinScaler отделены от демонстрационных записей.
+          Средний FPS, 1% low, температура, версии Winlator и компонентов,
+          настройки контейнера и устройства — в одном отчёте. Проверенные
+          отчёты отделены от демонстрационных записей.
         </p>
         <div className="hero-trust" style={{ marginTop: 16 }}>
           <Tag tone="gold">
             <FlaskConical size={12} /> {tests.length} отчётов
           </Tag>
           <Tag tone="green">
-            <ShieldCheck size={12} /> {real} реальный тест
+            <ShieldCheck size={12} /> {real} проверенный отчёт
           </Tag>
           <Tag>
             <Gauge size={12} /> Демо-данные помечены
@@ -54,15 +55,15 @@ export default function TestsPage() {
           <div className="grid-3">
             <div className="detail-stat">
               <b>01</b>
-              <span>Указывайте устройство, чипсет и версию WinScaler.</span>
+              <span>Указывайте устройство, чипсет, версию Winlator и компонентов.</span>
             </div>
             <div className="detail-stat">
               <b>02</b>
-              <span>Прикладывайте скриншот или видео замера, если возможно.</span>
+              <span>Прикладывайте скриншоты или видео замера, если возможно.</span>
             </div>
             <div className="detail-stat">
               <b>03</b>
-              <span>Не выдавайте локальный отчёт за официальный лабораторный тест.</span>
+              <span>Не выдавайте локальный отчёт за проверенный лабораторный тест.</span>
             </div>
           </div>
         </div>

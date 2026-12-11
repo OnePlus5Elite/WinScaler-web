@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Download, SlidersHorizontal, Star } from "lucide-react";
 import { PresetsExplorer } from "@/components/presets-explorer";
+import { PresetPublishForm } from "@/components/preset-publish-form";
 import { Tag } from "@/components/ui";
 import { presets } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Пресеты",
+  title: "Конфигурации Winlator",
   description:
-    "Готовые настройки WinScaler для Android: FPS, чипсеты, версии и скачивание профилей.",
+    "Готовые конфигурации Winlator для Windows-игр на Android: контейнер, графика игры, режим устройства и скачивание профилей.",
 };
 
 export default function PresetsPage() {
@@ -19,16 +20,16 @@ export default function PresetsPage() {
   return (
     <div className="container">
       <section className="page-hero">
-        <span className="eyebrow">Готовые профили</span>
-        <h1>Пресеты, которые не нужно угадывать</h1>
+        <span className="eyebrow">Конфигурации Winlator</span>
+        <h1>Конфигурации, которые уже проверены</h1>
         <p>
-          Настройки под конкретную игру и чипсет: разрешение, тени, FSR,
-          лимит кадров и версия обвязки. Скачивай готовый профиль или делись
-          своим.
+          Настройки под конкретную Windows-игру, Android-устройство и чипсет:
+          версии Winlator и компонентов, разрешение контейнера, графика игры и
+          режим производительности. Скачивай готовый профиль или делись своим.
         </p>
         <div className="hero-trust" style={{ marginTop: 16 }}>
           <Tag tone="gold">
-            <SlidersHorizontal size={12} /> {presets.length} пресетов
+            <SlidersHorizontal size={12} /> {presets.length} конфигураций
           </Tag>
           <Tag tone="green">
             <Download size={12} /> {downloads.toLocaleString("ru-RU")} скачиваний
@@ -38,11 +39,11 @@ export default function PresetsPage() {
           </Tag>
         </div>
         <div className="hero-actions">
-          <Link className="btn btn-gold" href="/tests#publish">
-            Поделиться пресетом
+          <Link className="btn btn-gold" href="#publish">
+            Предложить конфигурацию
           </Link>
           <Link className="btn btn-ghost" href="/compare">
-            Сравнить устройства
+            Сравнить конфигурации
           </Link>
         </div>
       </section>
@@ -53,31 +54,46 @@ export default function PresetsPage() {
         <div className="panel glass-card">
           <div className="panel-head">
             <div>
-              <h2>Что внутри пресета</h2>
+              <h2>Что внутри конфигурации</h2>
               <p className="muted">
-                Каждый профиль содержит настройки графики и окружения.
+                Настройки разделены по категориям, чтобы не смешивать параметры
+                контейнера, игры и устройства.
               </p>
             </div>
           </div>
           <div className="grid-4">
             <div className="detail-stat">
+              <b>Контейнер</b>
+              <span>Winlator, Wine, Box64, DXVK, VKD3D</span>
+            </div>
+            <div className="detail-stat">
+              <b>Игра</b>
+              <span>графика, FSR и лимит кадров</span>
+            </div>
+            <div className="detail-stat">
+              <b>Устройство</b>
+              <span>режим производительности и охлаждение</span>
+            </div>
+            <div className="detail-stat">
               <b>FPS</b>
-              <span>целевая частота кадров</span>
-            </div>
-            <div className="detail-stat">
-              <b>GPU</b>
-              <span>чипсет и драйвер</span>
-            </div>
-            <div className="detail-stat">
-              <b>720p</b>
-              <span>типовое разрешение</span>
-            </div>
-            <div className="detail-stat">
-              <b>v1.x</b>
-              <span>версия пресета</span>
+              <span>только подтверждённые значения</span>
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="section" id="publish-preset">
+        <div className="section-head">
+          <div>
+            <span className="eyebrow">Поделиться опытом</span>
+            <h2>Опубликовать конфигурацию Winlator</h2>
+            <p>
+              Укажите реальные версии компонентов и отдельные настройки для
+              контейнера, игры и устройства.
+            </p>
+          </div>
+        </div>
+        <PresetPublishForm />
       </section>
     </div>
   );

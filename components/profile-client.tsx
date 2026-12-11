@@ -10,6 +10,7 @@ import {
   LogOut,
   Mail,
   ShieldCheck,
+  SlidersHorizontal,
   Sparkles,
   UserRound,
 } from "lucide-react";
@@ -25,7 +26,7 @@ import { findGame, findPreset, findTest } from "@/lib/data";
 import { formatDate, initials } from "@/lib/utils";
 
 type Mode = "login" | "register";
-type Tab = "tests" | "favorites" | "settings";
+type Tab = "tests" | "presets" | "favorites" | "settings";
 
 export function ProfileClient() {
   const {
@@ -36,6 +37,7 @@ export function ProfileClient() {
     demoLogin,
     logout,
     userTests,
+    userPresets,
     favorites,
     likes,
     pushToast,
@@ -89,7 +91,7 @@ export function ProfileClient() {
       <div className="profile-layout">
         <div className="auth-panel glass-card">
           <span className="eyebrow">Аккаунт</span>
-          <h2>{mode === "login" ? "Войти в GameBench" : "Создать профиль"}</h2>
+          <h2>{mode === "login" ? "Войти в Winlator Community" : "Создать профиль"}</h2>
           <p>
             Локальная демо-авторизация. Данные хранятся только в этом браузере,
             схема готова к подключению Supabase.
@@ -185,7 +187,7 @@ export function ProfileClient() {
               <b>Локально</b>
             </div>
             <div className="setting-row">
-              <span>Избранные игры и пресеты</span>
+              <span>Избранные игры и конфигурации</span>
               <b>Да</b>
             </div>
             <div className="setting-row">
@@ -214,11 +216,19 @@ export function ProfileClient() {
     .filter(Boolean);
   const presetFavorites = favorites
     .filter((item) => item.startsWith("preset:"))
-    .map((item) => findPreset(item.replace("preset:", "")))
+    .map(
+      (item) =>
+        userPresets.find((preset) => preset.id === item.replace("preset:", "")) ??
+        findPreset(item.replace("preset:", "")),
+    )
     .filter(Boolean);
   const testFavorites = favorites
     .filter((item) => item.startsWith("test-fav:"))
-    .map((item) => findTest(item.replace("test-fav:", "")))
+    .map(
+      (item) =>
+        userTests.find((test) => test.id === item.replace("test-fav:", "")) ??
+        findTest(item.replace("test-fav:", "")),
+    )
     .filter(Boolean);
   const favoriteCount =
     gameFavorites.length + presetFavorites.length + testFavorites.length;
@@ -246,7 +256,14 @@ export function ProfileClient() {
               className={tab === "tests" ? "active" : ""}
               onClick={() => setTab("tests")}
             >
-              Мои тесты ({userTests.length})
+              Мои отчёты ({userTests.length})
+            </button>
+            <button
+              type="button"
+              className={tab === "presets" ? "active" : ""}
+              onClick={() => setTab("presets")}
+            >
+              Мои конфигурации ({userPresets.length})
             </button>
             <button
               type="button"
@@ -268,16 +285,46 @@ export function ProfileClient() {
             userTests.length ? (
               <div className="grid-2">
                 {userTests.map((test) => (
-                  <TestCard key={test.id} test={test} href="/profile" local />
+                  <TestCard
+                    key={test.id}
+                    test={test}
+                    href={`/tests/local?id=${test.id}`}
+                    local
+                  />
                 ))}
               </div>
             ) : (
               <EmptyState
                 title="Пока нет отчётов"
-                text="Опубликуйте первый тест — он сохранится в этом браузере и появится здесь."
+                text="Опубликуйте первый отчёт — он сохранится в этом браузере и появится здесь."
                 action={
                   <Link className="btn btn-gold btn-small" href="/tests#publish">
                     <FlaskConical size={14} /> Создать отчёт
+                  </Link>
+                }
+              />
+            )
+          ) : null}
+
+          {tab === "presets" ? (
+            userPresets.length ? (
+              <div className="grid-2">
+                {userPresets.map((preset) => (
+                  <PresetCard
+                    key={preset.id}
+                    preset={preset}
+                    href={`/presets/local?id=${preset.id}`}
+                    local
+                  />
+                ))}
+              </div>
+            ) : (
+              <EmptyState
+                title="Пока нет конфигураций"
+                text="Опубликуйте первый профиль Winlator — он сохранится в этом браузере."
+                action={
+                  <Link className="btn btn-gold btn-small" href="/presets#publish-preset">
+                    <SlidersHorizontal size={14} /> Создать конфигурацию
                   </Link>
                 }
               />
@@ -299,10 +346,21 @@ export function ProfileClient() {
                 ) : null}
                 {presetFavorites.length ? (
                   <div>
-                    <h3 className="subsection-title">Пресеты</h3>
+                    <h3 className="subsection-title">Конфигурации</h3>
                     <div className="grid-2">
                       {presetFavorites.map((preset) =>
-                        preset ? <PresetCard key={preset.id} preset={preset} /> : null,
+                        preset ? (
+                          <PresetCard
+                            key={preset.id}
+                            preset={preset}
+                            href={
+                              preset.id.startsWith("local-")
+                                ? `/presets/local?id=${preset.id}`
+                                : undefined
+                            }
+                            local={preset.id.startsWith("local-")}
+                          />
+                        ) : null,
                       )}
                     </div>
                   </div>
@@ -312,7 +370,18 @@ export function ProfileClient() {
                     <h3 className="subsection-title">Отчёты</h3>
                     <div className="grid-2">
                       {testFavorites.map((test) =>
-                        test ? <TestCard key={test.id} test={test} /> : null,
+                        test ? (
+                          <TestCard
+                            key={test.id}
+                            test={test}
+                            href={
+                              test.id.startsWith("local-")
+                                ? `/tests/local?id=${test.id}`
+                                : undefined
+                            }
+                            local={test.id.startsWith("local-")}
+                          />
+                        ) : null,
                       )}
                     </div>
                   </div>
@@ -321,7 +390,7 @@ export function ProfileClient() {
             ) : (
               <EmptyState
                 title="Избранное пустое"
-                text="Добавляйте игры, пресеты и отчёты сердечком — они появятся здесь."
+                text="Добавляйте игры, конфигурации и отчёты сердечком — они появятся здесь."
                 action={
                   <Link className="btn btn-soft btn-small" href="/games">
                     Открыть игры
@@ -353,6 +422,10 @@ export function ProfileClient() {
                 <div className="setting-row">
                   <span>Локальные отчёты</span>
                   <b>{userTests.length}</b>
+                </div>
+                <div className="setting-row">
+                  <span>Локальные конфигурации</span>
+                  <b>{userPresets.length}</b>
                 </div>
               </div>
               <label className="toggle-row">
@@ -391,15 +464,15 @@ export function ProfileClient() {
           <div className="grid-3">
             <div className="detail-stat">
               <b>{userTests.length}</b>
-              <span>локальных тестов</span>
+              <span>локальных отчётов</span>
+            </div>
+            <div className="detail-stat">
+              <b>{userPresets.length}</b>
+              <span>конфигураций Winlator</span>
             </div>
             <div className="detail-stat">
               <b>{favorites.length}</b>
               <span>в избранном</span>
-            </div>
-            <div className="detail-stat">
-              <b>{likes.length}</b>
-              <span>лайков</span>
             </div>
           </div>
         </div>
@@ -422,7 +495,7 @@ export function ProfileClient() {
           </div>
           <div className="profile-stats">
             <span>
-              Тесты
+              Отчёты
               <b>{userTests.length}</b>
             </span>
             <span>
@@ -430,8 +503,8 @@ export function ProfileClient() {
               <b>{favorites.length}</b>
             </span>
             <span>
-              Лайки
-              <b>{likes.length}</b>
+              Конфигурации
+              <b>{userPresets.length}</b>
             </span>
           </div>
           <div className="hero-trust" style={{ justifyContent: "center", marginTop: 12 }}>
@@ -448,15 +521,15 @@ export function ProfileClient() {
           <div className="history-list">
             <Link className="history-item" href="/tests#publish">
               <div>
-                <h4>Опубликовать тест</h4>
+                <h4>Опубликовать отчёт</h4>
                 <p>Добавить локальный отчёт</p>
               </div>
               <FlaskConical size={15} color="#e7b96a" />
             </Link>
             <Link className="history-item" href="/presets">
               <div>
-                <h4>Найти пресет</h4>
-                <p>Готовые настройки</p>
+                <h4>Найти конфигурацию</h4>
+                <p>Готовые настройки Winlator</p>
               </div>
               <UserRound size={15} color="#e7b96a" />
             </Link>
