@@ -1,0 +1,127 @@
+# WinScaler
+
+Архив реальных тестов Windows-игр на Android через WinScaler. Сайт показывает
+FPS, 1% low, температуры, версии компонентов, настройки контейнера и скриншоты
+запусков.
+
+Сейчас в каталоге два реальных отчёта: **171** и **Road to Vostok**, оба на
+OnePlus CPH2749.
+
+- Демо: https://oneplus5elite.github.io/WinScaler-web/
+- Репозиторий: https://github.com/OnePlus5Elite/WinScaler-web
+
+## Публикация отчётов
+
+Ручной формы на сайте нет. Отчёты должен передавать WinScaler или другой
+подключённый эмулятор автоматически после теста.
+
+Сейчас это правило и интерфейс, но не готовый приём данных: у статического
+сайта нет API для эмулятора. Для настоящей автопубликации нужен отдельный
+endpoint или бэкенд.
+
+## Стек
+
+- Next.js 16 (App Router) со статическим экспортом
+- React 19 и TypeScript
+- Tailwind CSS 4 и собственные стили в `app/globals.css`
+- Supabase — опционально; без него работает локальная демо-авторизация
+- GitHub Pages для публикации
+
+## Запуск
+
+Нужен Node.js 22 и npm.
+
+```bash
+npm ci
+npm run dev
+```
+
+Сайт откроется на `http://localhost:3000`.
+
+Проверка и сборка:
+
+```bash
+npm run typecheck
+npm run build
+npm run preview
+```
+
+`npm run build` создаёт статический сайт в `out/`. `npm run preview` запускает
+локальный сервер для этой папки.
+
+## Деплой
+
+Пуш в `main` запускает workflow
+`.github/workflows/pages.yml`. Он собирает проект с
+`WINSCALER_BASE_PATH=/WinScaler-web`, добавляет `.nojekyll` и публикует `out/`
+на GitHub Pages.
+
+Для локальной сборки переменную не задавай: сайт получит корневые пути и его
+проще проверять из `out/`. Для ручной сборки под GitHub Pages:
+
+```bash
+WINSCALER_BASE_PATH=/WinScaler-web npm run build
+```
+
+## Структура
+
+```text
+app/                         маршруты Next.js
+  page.tsx                   главная
+  tests/page.tsx             список отчётов и правила
+  tests/[id]/page.tsx        карточка отчёта
+  profile/page.tsx           профиль
+components/                  интерфейс и провайдеры
+lib/
+  winscaler-tests.ts         единственный источник реальных тестов
+  data.ts                    игры, демо-данные, общие экспорты
+  types.ts                   типы данных
+  asset.ts                   пути с учётом basePath
+public/imagenes/steam/       обложки Steam
+public/imagenes/tests/       скриншоты отчётов
+supabase/schema.sql          схема для опционального Supabase
+.github/workflows/pages.yml  сборка и деплой на GitHub Pages
+```
+
+Маршруты: `/`, `/tests`, `/tests/[id]`, `/profile` и страница 404.
+
+## Данные тестов
+
+Реальные отчёты лежат в `lib/winscaler-tests.ts` и экспортируются из
+`lib/data.ts` как `tests`. Демо-отчёты оставлены в `archivedDemoTests` и не
+показываются.
+
+Чтобы добавить отчёт:
+
+1. Добавь объект типа `Test` в `winscalerTests`.
+2. Укажи существующий `gameSlug` из `games`.
+3. Положи обложку в `public/imagenes/steam/`, скриншоты — в
+   `public/imagenes/tests/<id>/`.
+4. Проверь `npm run typecheck` и `npm run build`.
+
+`fpsMax` необязателен. `fpsAvg`, `fpsMin` и `fpsLow1` должны быть реальными
+результатами замера.
+
+## Supabase (опционально)
+
+Без переменных окружения сайт работает в демо-режиме и хранит данные в
+`localStorage`. Чтобы подключить Supabase:
+
+```bash
+cp .env.example .env.local
+```
+
+Заполни `NEXT_PUBLIC_SUPABASE_URL` и `NEXT_PUBLIC_SUPABASE_ANON_KEY`, затем
+выполни `supabase/schema.sql` в SQL-редакторе Supabase.
+
+## Старая статическая версия
+
+Файлы `index.html`, `tests.html`, `css/`, `js/` и `datos/` в корне — прежняя
+версия сайта. GitHub Pages публикует только `out/`, поэтому для текущего
+приложения их менять не нужно.
+
+## Масштаб и мобильные экраны
+
+В конце `app/globals.css` есть адаптивные правила для узких экранов и
+браузерного масштаба: три вкладки в нижней панели, поиск без фиксированной
+минимальной ширины, перенос длинных заголовков и одноколоночные сетки.
