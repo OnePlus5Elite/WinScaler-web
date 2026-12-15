@@ -74,6 +74,10 @@ export function formatDate(value: string): string {
   });
 }
 
+export function normalizeAccountId(value?: string | null): string {
+  return typeof value === "string" ? value.trim().toLowerCase() : "";
+}
+
 export function initials(name: string): string {
   return name
     .split(/\s+/)

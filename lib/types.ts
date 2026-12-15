@@ -103,6 +103,7 @@ export interface Test {
   notes: string;
   date: string;
   author: string;
+  accountId?: string;
   likes: number;
   dislikes?: number;
   views?: number;

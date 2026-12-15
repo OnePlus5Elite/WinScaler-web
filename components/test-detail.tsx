@@ -27,6 +27,7 @@ import {
   formatDuration,
   formatNumber,
   optionalNumber,
+  normalizeAccountId,
   statusFromFps,
   temperatureTone,
 } from "@/lib/utils";
@@ -80,6 +81,9 @@ export function TestDetail({ test }: { test: Test }) {
   const dislikeCount = (test.dislikes ?? 0) + localReactions.dislikes;
   const viewCount = getViewCount(test.id, test.views ?? 0);
   const isLocal = test.id.startsWith("local-");
+  const isMine =
+    Boolean(test.accountId) &&
+    normalizeAccountId(test.accountId) === normalizeAccountId(user?.emulatorId);
   const maxFps = Math.max(test.fpsMax ?? 0, test.fpsAvg, 1);
 
   function react(value: "like" | "dislike") {
@@ -411,8 +415,15 @@ export function TestDetail({ test }: { test: Test }) {
                   <p>
                     <CalendarDays size={10} /> {formatDate(test.date)}
                   </p>
+                  {test.accountId ? (
+                    <p className="account-binding">
+                      ID аккаунта: {test.accountId}
+                    </p>
+                  ) : null}
                 </div>
-                <Tag tone="gold">{isLocal ? "Локальный" : "WinScaler"}</Tag>
+                <Tag tone={isMine ? "green" : "gold"}>
+                  {isMine ? "Ваш отчёт" : isLocal ? "Локальный" : "WinScaler"}
+                </Tag>
               </div>
               <Link
                 className="btn btn-ghost btn-small btn-full"

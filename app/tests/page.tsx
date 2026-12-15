@@ -51,7 +51,7 @@ export default function TestsPage() {
           <div className="grid-3">
             <div className="detail-stat">
               <b>01</b>
-              <span>Завершите тест в WinScaler — приложение само отправит FPS, температуры, версии и настройки.</span>
+              <span>Завершите тест в WinScaler — приложение само отправит FPS, температуры, версии, настройки и ID аккаунта.</span>
             </div>
             <div className="detail-stat">
               <b>02</b>

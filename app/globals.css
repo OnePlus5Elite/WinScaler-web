@@ -2180,6 +2180,12 @@ h4 {
   font-size: 9px;
 }
 
+.contributor .account-binding {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+  color: #5aa7ff;
+}
+
 .contributor b {
   color: var(--gold-2);
   font-size: 12px;

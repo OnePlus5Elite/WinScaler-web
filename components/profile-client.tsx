@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import {
   Bell,
   CalendarDays,
@@ -13,7 +13,8 @@ import {
 } from "lucide-react";
 import { useApp } from "@/components/providers";
 import { Tag } from "@/components/ui";
-import { formatDate, initials } from "@/lib/utils";
+import { tests } from "@/lib/data";
+import { formatDate, initials, normalizeAccountId } from "@/lib/utils";
 
 type Mode = "login" | "register";
 
@@ -36,6 +37,14 @@ export function ProfileClient() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [notifications, setNotifications] = useState(true);
+
+  const myTests = useMemo(() => {
+    const accountId = normalizeAccountId(user?.emulatorId);
+    if (!accountId) return [];
+    return tests.filter(
+      (test) => normalizeAccountId(test.accountId) === accountId,
+    );
+  }, [user]);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -81,8 +90,8 @@ export function ProfileClient() {
           <span className="eyebrow">Аккаунт</span>
           <h2>{mode === "login" ? "Войти в WinScaler" : "Создать профиль"}</h2>
           <p>
-            Профиль использует тот же ID, что и аккаунт WinScaler в эмуляторе.
-            В демо-режиме данные и оценки хранятся в этом браузере.
+            Один ID связывает сайт и эмулятор: укажите его в профиле и в
+            WinScaler. После входа ваши отчёты и оценки будут собраны вместе.
           </p>
 
           <div className="auth-tabs">
@@ -147,11 +156,12 @@ export function ProfileClient() {
                       placeholder="ws-8f3a21"
                       minLength={3}
                       maxLength={64}
-                      pattern="[A-Za-z0-9._-]{3,64}"
+                      pattern="[A-Za-z0-9._\-]{3,64}"
                       required
                     />
                     <span className="form-note">
                       Такой же ID должен быть в аккаунте WinScaler на телефоне.
+                      Он попадёт в новые отчёты и свяжет их с профилем.
                     </span>
                   </div>
                 </>
@@ -190,12 +200,20 @@ export function ProfileClient() {
           <h3>Зачем профиль</h3>
           <div className="settings-list">
             <div className="setting-row">
+              <span>Единый аккаунт</span>
+              <b>Сайт + эмулятор</b>
+            </div>
+            <div className="setting-row">
               <span>Публикация отчётов</span>
               <b>Из эмулятора</b>
             </div>
             <div className="setting-row">
               <span>Ручная форма</span>
               <b>Отключена</b>
+            </div>
+            <div className="setting-row">
+              <span>Мои отчёты</span>
+              <b>По ID аккаунта</b>
             </div>
             <div className="setting-row">
               <span>Лайки и дизлайки</span>
@@ -248,6 +266,10 @@ export function ProfileClient() {
               <b>{user.emulatorId}</b>
             </div>
             <div className="setting-row">
+              <span>Мои отчёты</span>
+              <b>{myTests.length}</b>
+            </div>
+            <div className="setting-row">
               <span>Дата регистрации</span>
               <b>{formatDate(user.joined)}</b>
             </div>
@@ -283,8 +305,41 @@ export function ProfileClient() {
             />
           </label>
           <p className="form-note" style={{ marginTop: 10 }}>
-            Настройка демонстрационная и действует в текущей сессии.
+            ID WinScaler нужен в настройках эмулятора. Отчёты с этим ID попадут
+            сюда после следующей публикации.
           </p>
+        </div>
+
+        <div className="panel glass-card" style={{ marginTop: 14 }}>
+          <div className="panel-head">
+            <div>
+              <h2>Мои отчёты</h2>
+              <p className="muted">
+                Привязаны к ID {user.emulatorId}
+              </p>
+            </div>
+            <Zap size={18} color="#5aa7ff" />
+          </div>
+          {myTests.length ? (
+            <div className="history-list">
+              {myTests.map((test) => (
+                <Link className="history-item" href={`/tests/${test.id}`} key={test.id}>
+                  <div>
+                    <h4>{test.game}</h4>
+                    <p>
+                      {test.device} · {formatDate(test.date)} · {test.fpsAvg} FPS
+                    </p>
+                  </div>
+                  <Tag tone="green">{test.fpsAvg} FPS</Tag>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <p className="form-note">
+              Пока нет отчётов с этим ID. Запустите тест в WinScaler с тем же
+              аккаунтом — после публикации отчёт появится здесь.
+            </p>
+          )}
         </div>
 
         <div className="panel glass-card" style={{ marginTop: 14 }}>

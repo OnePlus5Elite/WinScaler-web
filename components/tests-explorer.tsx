@@ -5,13 +5,14 @@ import { Search, SlidersHorizontal, X } from "lucide-react";
 import { useApp } from "@/components/providers";
 import { EmptyState, SkeletonGrid, TestCard } from "@/components/ui";
 import { tests } from "@/lib/data";
-import { cn } from "@/lib/utils";
+import { cn, normalizeAccountId } from "@/lib/utils";
 
 const PAGE_SIZE = 6;
 
 export function TestsExplorer() {
-  const { getTestReactionCounts } = useApp();
+  const { getTestReactionCounts, user } = useApp();
   const [query, setQuery] = useState("");
+  const [scope, setScope] = useState<"all" | "mine">("all");
   const [sort, setSort] = useState("new");
   const [page, setPage] = useState(1);
   const [ready, setReady] = useState(false);
@@ -23,13 +24,21 @@ export function TestsExplorer() {
 
   useEffect(() => {
     setPage(1);
-  }, [query, sort]);
+  }, [query, scope, sort]);
+
+  useEffect(() => {
+    if (!user) setScope("all");
+  }, [user]);
 
   const filtered = useMemo(() => {
     const text = query.trim().toLowerCase();
+    const accountId = normalizeAccountId(user?.emulatorId);
     const rows = tests.filter((test) => {
+      if (scope === "mine") {
+        if (!accountId || normalizeAccountId(test.accountId) !== accountId) return false;
+      }
       if (!text) return true;
-      return `${test.game} ${test.device} ${test.manufacturer} ${test.model} ${test.cpu} ${test.soc} ${test.gpu} ${test.winlatorVersion} ${test.driver} ${test.author}`
+      return `${test.game} ${test.device} ${test.manufacturer} ${test.model} ${test.cpu} ${test.soc} ${test.gpu} ${test.winlatorVersion} ${test.driver} ${test.author} ${test.accountId ?? ""}`
         .toLowerCase()
         .includes(text);
     });
@@ -42,7 +51,7 @@ export function TestsExplorer() {
       }
       return b.date.localeCompare(a.date);
     });
-  }, [getTestReactionCounts, query, sort]);
+  }, [getTestReactionCounts, query, scope, sort, user]);
 
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const visible = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
@@ -55,10 +64,21 @@ export function TestsExplorer() {
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Windows-игра, устройство, WinScaler или автор…"
+            placeholder="Windows-игра, устройство, WinScaler или ID аккаунта…"
             aria-label="Поиск тестов"
           />
         </div>
+        {user ? (
+          <select
+            className="select"
+            value={scope}
+            onChange={(event) => setScope(event.target.value as "all" | "mine")}
+            aria-label="Отбор отчётов по аккаунту"
+          >
+            <option value="all">Все отчёты</option>
+            <option value="mine">Мои отчёты</option>
+          </select>
+        ) : null}
         <select
           className="select"
           value={sort}
@@ -75,8 +95,15 @@ export function TestsExplorer() {
         <span>
           <SlidersHorizontal size={13} /> Отчётов: {filtered.length}
         </span>
-        {query ? (
-          <button type="button" className="text-link" onClick={() => setQuery("")}>
+        {query || scope === "mine" ? (
+          <button
+            type="button"
+            className="text-link"
+            onClick={() => {
+              setQuery("");
+              setScope("all");
+            }}
+          >
             <X size={13} /> Сбросить
           </button>
         ) : (
@@ -94,8 +121,12 @@ export function TestsExplorer() {
         </div>
       ) : (
         <EmptyState
-          title="Отчётов не найдено"
-          text="Измените поисковый запрос. Новые отчёты публикует только подключённый эмулятор."
+          title={scope === "mine" ? "Ваших отчётов пока нет" : "Отчётов не найдено"}
+          text={
+            scope === "mine"
+              ? `Выйдите из отбора «Мои отчёты» или опубликуйте тест в WinScaler с ID ${user?.emulatorId ?? ""}.`
+              : "Измените поисковый запрос. Новые отчёты публикует только подключённый эмулятор."
+          }
         />
       )}
 

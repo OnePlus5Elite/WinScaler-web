@@ -42,6 +42,22 @@ function slugify(value) {
     .replace(/^-+|-+$/g, "");
 }
 
+function accountId(report) {
+  const value = [
+    report.account_id,
+    report.accountId,
+    report.emulator_account_id,
+    report.emulatorAccountId,
+    report.user_id,
+    report.userId,
+    report.profile_id,
+    report.profileId,
+  ]
+    .map(text)
+    .find((item) => /^[A-Za-z0-9._-]{3,64}$/.test(item));
+  return value ? value.toLowerCase() : "";
+}
+
 function formatGb(mb) {
   const value = number(mb);
   if (value <= 0) return "";
@@ -174,6 +190,7 @@ function mapReport(report) {
     notes: notes(report, data),
     date,
     author: "WinScaler",
+    accountId: accountId(report) || undefined,
     likes: 0,
     dislikes: 0,
     views: 0,
