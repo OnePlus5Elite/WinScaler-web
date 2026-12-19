@@ -90,13 +90,13 @@ export default function HomePage() {
                   value={heroGame?.score ?? 63}
                   size={78}
                   stroke={6}
-                  color="#5aa7ff"
+                  color="#1BA1E4"
                   suffix="%"
                   label="рейтинг"
                 />
               </div>
               <div className="hero-note">
-                <Sparkles size={15} color="#5aa7ff" />
+                <Sparkles size={15} color="#1BA1E4" />
                 <span>
                   <b>{formatDuration(heroTest.duration)}</b> реального замера.
                   Условия контейнера и драйвера указаны рядом с результатом.
@@ -142,7 +142,7 @@ export default function HomePage() {
                   <h2>Что внутри отчёта</h2>
                   <p className="muted">Данные, по которым можно повторить запуск</p>
                 </div>
-                <FlaskConical size={20} color="#5aa7ff" />
+                <FlaskConical size={20} color="#1BA1E4" />
               </div>
               <div className="steps">
                 <div className="step">
@@ -175,7 +175,7 @@ export default function HomePage() {
                   <h2>Честность данных</h2>
                   <p className="muted">Только реальные запуски WinScaler</p>
                 </div>
-                <Zap size={20} color="#5aa7ff" />
+                <Zap size={20} color="#1BA1E4" />
               </div>
               <p className="muted">
                 В каталоге нет демонстрационных отчётов. Каждый результат

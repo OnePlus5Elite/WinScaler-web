@@ -1,8 +1,26 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+
+const displayFont = localFont({
+  src: [
+    { path: "./fonts/d_din_pro_regular.otf", weight: "400", style: "normal" },
+    { path: "./fonts/d_din_pro_medium.otf", weight: "500", style: "normal" },
+    { path: "./fonts/d_din_pro_bold.otf", weight: "700", style: "normal" },
+    { path: "./fonts/d_din_pro_extrabold.otf", weight: "800", style: "normal" },
+  ],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const bodyFont = localFont({
+  src: [{ path: "./fonts/misans_vf.ttf", style: "normal" }],
+  variable: "--font-body",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -29,7 +47,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070b0d",
+  themeColor: "#0b0f12",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -37,7 +55,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru">
+    <html lang="ru" className={`${displayFont.variable} ${bodyFont.variable}`}>
       <body>
         <Providers>
           <SiteHeader />

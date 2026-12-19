@@ -46,7 +46,7 @@ export default function TestsPage() {
                 пересобирает каталог автоматически.
               </p>
             </div>
-            <Zap size={20} color="#5aa7ff" />
+            <Zap size={20} color="#1BA1E4" />
           </div>
           <div className="grid-3">
             <div className="detail-stat">

@@ -218,7 +218,7 @@ export function TestDetail({ test }: { test: Test }) {
                     {formatDate(test.date)}
                   </p>
                 </div>
-                <BarChart3 size={20} color="#5aa7ff" />
+                <BarChart3 size={20} color="#1BA1E4" />
               </div>
               <div className="bar-row">
                 <div className="bar-label">
@@ -243,11 +243,11 @@ export function TestDetail({ test }: { test: Test }) {
                     className="bar-fill"
                     style={{
                       width: `${Math.min(100, (test.fpsLow1 / maxFps) * 100)}%`,
-                      background: "linear-gradient(90deg, #2f5c86, #5aa7ff)",
+                      background: "linear-gradient(90deg, #0E5F8F, #1BA1E4)",
                     }}
                   />
                 </div>
-                <span className="bar-value" style={{ color: "#5aa7ff" }}>
+                <span className="bar-value" style={{ color: "#1BA1E4" }}>
                   {test.fpsLow1}
                 </span>
               </div>
@@ -407,7 +407,7 @@ export function TestDetail({ test }: { test: Test }) {
             <div className="side-panel glass-card">
               <h3>Автор</h3>
               <div className="contributor">
-                <span className="avatar" style={{ background: "#5aa7ff22", color: "#5aa7ff" }}>
+                <span className="avatar" style={{ background: "#1BA1E422", color: "#1BA1E4" }}>
                   <UserRound size={18} />
                 </span>
                 <div>

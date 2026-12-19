@@ -13,7 +13,7 @@ export const STATUS_META: Record<
   ingame: {
     label: "В игре",
     short: "В игре",
-    color: "#5aa7ff",
+    color: "#1BA1E4",
     soft: "rgba(90, 167, 255, 0.14)",
   },
   problems: {

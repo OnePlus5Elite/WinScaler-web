@@ -199,7 +199,7 @@ export function PresetPublishForm() {
             <h3>Игра и автор</h3>
             <p>Выберите Windows-игру и Android-устройство.</p>
           </div>
-          <Plus size={20} color="#5aa7ff" />
+          <Plus size={20} color="#1BA1E4" />
         </div>
         <div className="field-grid">
           <div className="field">
@@ -367,7 +367,7 @@ export function PresetPublishForm() {
             <h3>Файл конфигурации</h3>
             <p>Необязательно: приложите JSON, который смогут скачать другие.</p>
           </div>
-          <FileJson size={20} color="#5aa7ff" />
+          <FileJson size={20} color="#1BA1E4" />
         </div>
         <div className="upload-row">
           <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={handleFile} />

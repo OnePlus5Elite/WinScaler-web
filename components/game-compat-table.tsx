@@ -37,7 +37,7 @@ export function GameCompatTable({ results }: { results: DeviceResult[] }) {
             WinScaler — в блоке отчётов.
           </p>
         </div>
-        <ArrowDownWideNarrow size={19} color="#5aa7ff" />
+        <ArrowDownWideNarrow size={19} color="#1BA1E4" />
       </div>
 
       <div className="sort-row" style={{ marginBottom: 12 }}>

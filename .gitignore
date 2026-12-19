@@ -15,3 +15,9 @@ out/
 .env*.local
 *.tsbuildinfo
 next-env.d.ts
+
+# Forge: lo que no debe subir a GitHub
+dist/
+.cache/
+.parcel-cache/
+npm-debug.log*

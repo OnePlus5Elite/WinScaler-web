@@ -174,8 +174,8 @@ export function CompareClient({ initialGame = "gtav" }: { initialGame?: string }
               <div className="compare-metric-head">
                 <span>{metric.label}</span>
                 <span>
-                  <b style={{ color: "#5aa7ff" }}>{metric.a}</b> vs{" "}
-                  <b style={{ color: "#5aa7ff" }}>{metric.b}</b>
+                  <b style={{ color: "#1BA1E4" }}>{metric.a}</b> vs{" "}
+                  <b style={{ color: "#1BA1E4" }}>{metric.b}</b>
                 </span>
               </div>
               <div className="compare-bars">
@@ -190,7 +190,7 @@ export function CompareClient({ initialGame = "gtav" }: { initialGame?: string }
                     className="bar-fill"
                     style={{
                       width: `${Math.min(100, (metric.b / metric.max) * 100)}%`,
-                      background: "linear-gradient(90deg, #2f5c86, #5aa7ff)",
+                      background: "linear-gradient(90deg, #0E5F8F, #1BA1E4)",
                     }}
                   />
                 </div>
@@ -199,14 +199,14 @@ export function CompareClient({ initialGame = "gtav" }: { initialGame?: string }
           ))}
           <div className="compare-legend">
             <span>
-              <i style={{ background: "#5aa7ff" }} /> {testA.device}
+              <i style={{ background: "#1BA1E4" }} /> {testA.device}
             </span>
             <span>
-              <i style={{ background: "#5aa7ff" }} /> {testB.device}
+              <i style={{ background: "#1BA1E4" }} /> {testB.device}
             </span>
           </div>
           <div className="hero-note" style={{ marginTop: 14 }}>
-            <AlertTriangle size={14} color="#5aa7ff" />
+            <AlertTriangle size={14} color="#1BA1E4" />
             <span>1% low важнее среднего FPS: именно он показывает просадки.</span>
           </div>
         </div>
@@ -217,7 +217,7 @@ export function CompareClient({ initialGame = "gtav" }: { initialGame?: string }
               <h2>Температура и статус</h2>
               <p className="muted">Условия должны совпадать для честной оценки</p>
             </div>
-            <ArrowLeftRight size={19} color="#5aa7ff" />
+            <ArrowLeftRight size={19} color="#1BA1E4" />
           </div>
           <div className="temperature-pair">
             {[testA, testB].map((test, index) => (

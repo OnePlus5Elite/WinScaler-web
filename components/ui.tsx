@@ -29,7 +29,7 @@ export function Ring({
   value,
   size = 76,
   stroke = 7,
-  color = "#5aa7ff",
+  color = "#1BA1E4",
   label,
   suffix = "",
   className,
@@ -222,7 +222,7 @@ export function TestCard({
         <div className="test-card-shade" />
         <StatusPill status={statusFromFps(test.fpsAvg)} compact />
         {local ? (
-          <span className="demo-badge" style={{ color: "#5aa7ff" }}>
+          <span className="demo-badge" style={{ color: "#1BA1E4" }}>
             Локальный
           </span>
         ) : (
@@ -345,7 +345,7 @@ export function EmptyState({
 
 export function ProgressBar({
   value,
-  color = "#5aa7ff",
+  color = "#1BA1E4",
   style,
 }: {
   value: number;

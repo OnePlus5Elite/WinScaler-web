@@ -1327,7 +1327,7 @@ export const communityStats = [
 ];
 
 export const contributors: Contributor[] = [
-  { name: "Nova", role: "Конфигурации и GTA V", tests: 48, reputation: 4820, color: "#5aa7ff" },
+  { name: "Nova", role: "Конфигурации и GTA V", tests: 48, reputation: 4820, color: "#1BA1E4" },
   { name: "Kite", role: "Cyberpunk / FSR", tests: 39, reputation: 4210, color: "#52d68a" },
   { name: "Mira", role: "Soulslike", tests: 31, reputation: 3740, color: "#ffffff" },
   { name: "Route", role: "Симуляторы", tests: 27, reputation: 3105, color: "#52d68a" },

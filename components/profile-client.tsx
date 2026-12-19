@@ -318,7 +318,7 @@ export function ProfileClient() {
                 Привязаны к ID {user.emulatorId}
               </p>
             </div>
-            <Zap size={18} color="#5aa7ff" />
+            <Zap size={18} color="#1BA1E4" />
           </div>
           {myTests.length ? (
             <div className="history-list">
@@ -348,7 +348,7 @@ export function ProfileClient() {
               <h2>Активность</h2>
               <p className="muted">Коротко о профиле</p>
             </div>
-            <Sparkles size={18} color="#5aa7ff" />
+            <Sparkles size={18} color="#1BA1E4" />
           </div>
           <div className="grid-4">
             <div className="detail-stat">
@@ -417,14 +417,14 @@ export function ProfileClient() {
                 <h4>Все отчёты</h4>
                 <p>Реальные тесты WinScaler</p>
               </div>
-              <Sparkles size={15} color="#5aa7ff" />
+              <Sparkles size={15} color="#1BA1E4" />
             </Link>
             <Link className="history-item" href="/tests#connect">
               <div>
                 <h4>Автопубликация</h4>
                 <p>Только из подключённого эмулятора</p>
               </div>
-              <Zap size={15} color="#5aa7ff" />
+              <Zap size={15} color="#1BA1E4" />
             </Link>
           </div>
         </div>

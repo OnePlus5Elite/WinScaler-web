@@ -90,7 +90,7 @@ const KEYS = {
   comments: "gamebench:comments",
 };
 
-const COLORS = ["#5aa7ff", "#52d68a", "#ffffff", "#ff6b6b", "#5aa7ff"];
+const COLORS = ["#1BA1E4", "#52d68a", "#ffffff", "#ff6b6b", "#1BA1E4"];
 
 function readJson<T>(key: string, fallback: T): T {
   if (typeof window === "undefined") return fallback;
@@ -270,7 +270,7 @@ export function Providers({ children }: { children: ReactNode }) {
       emulatorId: "demo-nova",
       joined: "2026-01-18",
       reputation: 4820,
-      color: "#5aa7ff",
+      color: "#1BA1E4",
     };
     writeJson(KEYS.session, demo);
     setUser(demo);
