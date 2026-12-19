@@ -1,0 +1,23 @@
+# Hefesto: lo que no debe subir a GitHub
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.agent/
+.papelera/
+
+# Next.js / Node
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+
+# Forge: lo que no debe subir a GitHub
+dist/
+.cache/
+.parcel-cache/
+npm-debug.log*
