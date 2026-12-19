@@ -74,7 +74,7 @@ export function CompareClient({ initialGame = "gtav" }: { initialGame?: string }
 
   return (
     <>
-      <div className="compare-controls glass-card">
+      <div className="compare-controls glass-card glass">
         <div className="field">
           <label htmlFor="compare-game">
             <Gamepad2 size={12} /> Windows-игра
@@ -140,7 +140,7 @@ export function CompareClient({ initialGame = "gtav" }: { initialGame?: string }
       ) : null}
 
       {mismatches.length ? (
-        <div className="compare-warning glass-card">
+        <div className="compare-warning glass-card glass">
           <AlertTriangle size={17} />
           <div>
             <b>Условия запуска отличаются</b>
@@ -151,7 +151,7 @@ export function CompareClient({ initialGame = "gtav" }: { initialGame?: string }
           </div>
         </div>
       ) : (
-        <div className="compare-warning glass-card ok">
+        <div className="compare-warning glass-card glass ok">
           <FlaskConical size={17} />
           <div>
             <b>Условия совпадают</b>
@@ -161,7 +161,7 @@ export function CompareClient({ initialGame = "gtav" }: { initialGame?: string }
       )}
 
       <div className="grid-2">
-        <div className="compare-chart glass-card">
+        <div className="compare-chart glass-card glass">
           <div className="panel-head">
             <div>
               <h2>{game.title}: FPS</h2>
@@ -211,7 +211,7 @@ export function CompareClient({ initialGame = "gtav" }: { initialGame?: string }
           </div>
         </div>
 
-        <div className="panel glass-card">
+        <div className="panel glass-card glass">
           <div className="panel-head">
             <div>
               <h2>Температура и статус</h2>
@@ -276,7 +276,7 @@ export function CompareClient({ initialGame = "gtav" }: { initialGame?: string }
         </div>
       </div>
 
-      <div className="panel glass-card" style={{ marginTop: 16 }}>
+      <div className="panel glass-card glass" style={{ marginTop: 16 }}>
         <div className="panel-head">
           <div>
             <h2>Условия запуска</h2>

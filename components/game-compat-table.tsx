@@ -28,7 +28,7 @@ export function GameCompatTable({ results }: { results: DeviceResult[] }) {
   }, [results, sort]);
 
   return (
-    <div className="panel glass-card">
+    <div className="panel glass-card glass">
       <div className="panel-head">
         <div>
           <h2>Оценка совместимости</h2>

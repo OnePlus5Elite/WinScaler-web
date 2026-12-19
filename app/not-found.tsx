@@ -18,10 +18,10 @@ export default function NotFound() {
             реальных тестов WinScaler.
           </p>
           <div className="hero-actions" style={{ justifyContent: "center" }}>
-            <Link className="btn btn-gold" href="/">
+            <Link className="btn glass btn-gold" href="/">
               <ArrowLeft size={15} /> На главную
             </Link>
-            <Link className="btn btn-ghost" href="/tests">
+            <Link className="btn glass btn-ghost" href="/tests">
               <Search size={15} /> Все отчёты
             </Link>
           </div>

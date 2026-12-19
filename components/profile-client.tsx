@@ -65,14 +65,14 @@ export function ProfileClient() {
   if (!mounted) {
     return (
       <div className="profile-layout">
-        <div className="skeleton-card glass-card">
+        <div className="skeleton-card glass-card glass">
           <div className="skeleton skeleton-cover" />
           <div className="skeleton-lines">
             <span className="skeleton" />
             <span className="skeleton skeleton-short" />
           </div>
         </div>
-        <div className="skeleton-card glass-card">
+        <div className="skeleton-card glass-card glass">
           <div className="skeleton skeleton-cover" />
           <div className="skeleton-lines">
             <span className="skeleton" />
@@ -86,7 +86,7 @@ export function ProfileClient() {
   if (!user) {
     return (
       <div className="profile-layout">
-        <div className="auth-panel glass-card">
+        <div className="auth-panel glass-card glass">
           <span className="eyebrow">Аккаунт</span>
           <h2>{mode === "login" ? "Войти в WinScaler" : "Создать профиль"}</h2>
           <p>
@@ -184,19 +184,19 @@ export function ProfileClient() {
               <span className="form-note">
                 Пароль хешируется локально через SHA-256.
               </span>
-              <button className="btn btn-gold" type="submit">
+              <button className="btn glass btn-gold" type="submit">
                 {mode === "login" ? "Войти" : "Зарегистрироваться"}
               </button>
             </div>
           </form>
 
           <div className="divider">или</div>
-          <button className="btn btn-ghost btn-full" type="button" onClick={demoLogin}>
+          <button className="btn glass btn-ghost btn-full" type="button" onClick={demoLogin}>
             <Sparkles size={15} /> Включить демо-профиль Nova
           </button>
         </div>
 
-        <div className="side-panel glass-card">
+        <div className="side-panel glass-card glass">
           <h3>Зачем профиль</h3>
           <div className="settings-list">
             <div className="setting-row">
@@ -227,7 +227,7 @@ export function ProfileClient() {
               подготовлена схема Supabase.
             </span>
           </div>
-          <Link className="btn btn-ghost btn-small btn-full" href="/tests" style={{ marginTop: 12 }}>
+          <Link className="btn glass btn-ghost btn-small btn-full" href="/tests" style={{ marginTop: 12 }}>
             Посмотреть отчёты
           </Link>
         </div>
@@ -238,7 +238,7 @@ export function ProfileClient() {
   return (
     <div className="profile-layout">
       <div>
-        <div className="profile-panel glass-card">
+        <div className="profile-panel glass-card glass">
           <div className="panel-head">
             <div>
               <span className="eyebrow">Ваш профиль</span>
@@ -247,7 +247,7 @@ export function ProfileClient() {
                 <Mail size={12} /> {user.email}
               </p>
             </div>
-            <button className="btn btn-ghost btn-small" type="button" onClick={logout}>
+            <button className="btn glass btn-ghost btn-small" type="button" onClick={logout}>
               <LogOut size={14} /> Выйти
             </button>
           </div>
@@ -310,7 +310,7 @@ export function ProfileClient() {
           </p>
         </div>
 
-        <div className="panel glass-card" style={{ marginTop: 14 }}>
+        <div className="panel glass-card glass" style={{ marginTop: 14 }}>
           <div className="panel-head">
             <div>
               <h2>Мои отчёты</h2>
@@ -342,7 +342,7 @@ export function ProfileClient() {
           )}
         </div>
 
-        <div className="panel glass-card" style={{ marginTop: 14 }}>
+        <div className="panel glass-card glass" style={{ marginTop: 14 }}>
           <div className="panel-head">
             <div>
               <h2>Активность</h2>
@@ -372,7 +372,7 @@ export function ProfileClient() {
       </div>
 
       <aside className="sidebar">
-        <div className="profile-card glass-card">
+        <div className="profile-card glass-card glass">
           <span
             className="avatar"
             style={{ background: `${user.color}22`, color: user.color }}
@@ -407,7 +407,7 @@ export function ProfileClient() {
           </div>
         </div>
 
-        <div className="side-panel glass-card">
+        <div className="side-panel glass-card glass">
           <h3>
             <Zap size={15} /> Быстрые ссылки
           </h3>

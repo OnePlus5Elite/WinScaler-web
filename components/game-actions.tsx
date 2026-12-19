@@ -11,15 +11,15 @@ export function GameActions({ slug, title }: { slug: string; title: string }) {
 
   return (
     <div className="hero-actions" style={{ margin: "16px 0 0" }}>
-      <Link className="btn btn-gold btn-small" href="/tests#publish">
+      <Link className="btn glass btn-gold btn-small" href="/tests#publish">
         <FlaskConical size={14} /> Добавить отчёт
       </Link>
-      <Link className="btn btn-ghost btn-small" href="/compare">
+      <Link className="btn glass btn-ghost btn-small" href="/compare">
         <GitCompareArrows size={14} /> Сравнить
       </Link>
       <button
         type="button"
-        className={cn("btn btn-ghost btn-small", favorite && "btn-soft")}
+        className={cn("btn glass btn-ghost btn-small", favorite && "btn-soft")}
         onClick={() => {
           const active = toggleFavorite(slug);
           pushToast(
@@ -33,7 +33,7 @@ export function GameActions({ slug, title }: { slug: string; title: string }) {
       </button>
       <button
         type="button"
-        className="btn btn-ghost btn-small"
+        className="btn glass btn-ghost btn-small"
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(window.location.href);

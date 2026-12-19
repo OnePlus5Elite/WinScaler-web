@@ -4,6 +4,8 @@ import "./globals.css";
 import { Providers } from "@/components/providers";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { LiquidFX } from "@/components/liquid-fx";
+import { LiquidGlassMount } from "@/components/liquid-glass-mount";
 
 const displayFont = localFont({
   src: [
@@ -57,11 +59,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ru" className={`${displayFont.variable} ${bodyFont.variable}`}>
       <body>
-        <Providers>
-          <SiteHeader />
-          <main className="site-main">{children}</main>
-          <SiteFooter />
-        </Providers>
+        <div id="wall" aria-hidden="true" />
+        <div className="site-shell">
+          <Providers>
+            <LiquidGlassMount />
+            <LiquidFX />
+            <SiteHeader />
+            <main className="site-main">{children}</main>
+            <SiteFooter />
+          </Providers>
+        </div>
       </body>
     </html>
   );

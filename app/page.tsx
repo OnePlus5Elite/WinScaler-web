@@ -35,10 +35,10 @@ export default function HomePage() {
                 выдуманных результатов.
               </p>
               <div className="hero-actions">
-                <Link className="btn btn-gold" href="/tests">
+                <Link className="btn glass btn-gold" href="/tests">
                   Все отчёты <ArrowRight size={16} />
                 </Link>
-                <Link className="btn btn-ghost" href="/tests#connect">
+                <Link className="btn glass btn-ghost" href="/tests#connect">
                   <Zap size={16} /> Как публикуется
                 </Link>
               </div>
@@ -55,7 +55,7 @@ export default function HomePage() {
               </div>
             </Reveal>
 
-            <Reveal delay={0.12} className="hero-showcase glass-card">
+            <Reveal delay={0.12} className="hero-showcase glass-card glass">
               <div className="hero-showcase-main">
                 <img
                   src={asset(heroTest.cover)}
@@ -136,7 +136,7 @@ export default function HomePage() {
       <section className="section">
         <div className="container">
           <div className="grid-2">
-            <div className="panel glass-card">
+            <div className="panel glass-card glass">
               <div className="panel-head">
                 <div>
                   <h2>Что внутри отчёта</h2>
@@ -169,7 +169,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="panel glass-card">
+            <div className="panel glass-card glass">
               <div className="panel-head">
                 <div>
                   <h2>Честность данных</h2>
@@ -190,7 +190,7 @@ export default function HomePage() {
                 </span>
               </div>
               <Link
-                className="btn btn-soft btn-full"
+                className="btn glass btn-soft btn-full"
                 href="/tests#connect"
                 style={{ marginTop: 14 }}
               >
