@@ -371,7 +371,7 @@ export function PresetPublishForm() {
         </div>
         <div className="upload-row">
           <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={handleFile} />
-          <button type="button" className="btn btn-ghost btn-small" onClick={() => fileRef.current?.click()}>
+          <button type="button" className="btn glass btn-ghost btn-small" onClick={() => fileRef.current?.click()}>
             <Upload size={14} /> Загрузить JSON
           </button>
           <span className="dim">
@@ -385,7 +385,7 @@ export function PresetPublishForm() {
           <h3>Готовы поделиться?</h3>
           <p>Конфигурация появится в локальной библиотеке этого браузера.</p>
         </div>
-        <button className="btn btn-gold" type="submit" disabled={busy}>
+        <button className="btn glass btn-gold" type="submit" disabled={busy}>
           {busy ? "Публикация…" : "Опубликовать конфигурацию"}
         </button>
       </div>

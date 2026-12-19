@@ -62,7 +62,7 @@ export function PresetsExplorer() {
 
   return (
     <>
-      <div className="explorer-toolbar glass-card">
+      <div className="explorer-toolbar glass-card glass">
         <div className="search-box">
           <Search size={17} />
           <input
@@ -143,7 +143,7 @@ export function PresetsExplorer() {
           action={
             <button
               type="button"
-              className="btn btn-soft btn-small"
+              className="btn glass btn-soft btn-small"
               onClick={() => {
                 setQuery("");
                 setTag("all");

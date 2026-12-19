@@ -20,14 +20,14 @@ function ComparePanel({ a, b, onClose }: { a: Test; b: Test; onClose: () => void
     { label: "Длительность (мин)", va: Math.round(a.duration / 60), vb: Math.round(b.duration / 60), better: "max" as const },
   ];
   return (
-    <div className="compare-panel glass-card">
+    <div className="compare-panel glass-card glass">
       <div className="compare-panel-head">
         <div>
           <span className="eyebrow">Сравнение</span>
           <h3>{a.game} <span className="muted">vs</span> {b.game}</h3>
           <p className="muted">{a.device} · {a.winlatorVersion} / {b.winlatorVersion}</p>
         </div>
-        <button type="button" className="btn btn-ghost btn-small" onClick={onClose}><X size={14}/>Закрыть</button>
+        <button type="button" className="btn glass btn-ghost btn-small" onClick={onClose}><X size={14}/>Закрыть</button>
       </div>
       <div className="compare-bars">
         {rows.map((row) => {
@@ -118,7 +118,7 @@ export function TestsExplorer() {
 
   return (
     <>
-      <div className="explorer-toolbar glass-card">
+      <div className="explorer-toolbar glass-card glass">
         <div className="search-box">
           <Search size={17} />
           <input
@@ -143,9 +143,9 @@ export function TestsExplorer() {
 
       <div className="filter-row">
         <div className="chip-row">
-          <button type="button" className={cn("chip", game === "all" && "active")} onClick={() => setGame("all")}>Все игры</button>
+          <button type="button" className={cn("chip glass", game === "all" && "active")} onClick={() => setGame("all")}>Все игры</button>
           {games.map((g) => (
-            <button type="button" key={g} className={cn("chip", game === g && "active")} onClick={() => setGame(g)}>{g}</button>
+            <button type="button" key={g} className={cn("chip glass", game === g && "active")} onClick={() => setGame(g)}>{g}</button>
           ))}
         </div>
         <label className="fps-filter">
@@ -185,7 +185,7 @@ export function TestsExplorer() {
               <TestCard test={test} />
               <button
                 type="button"
-                className={cn("compare-toggle", compareIds.includes(test.id) && "active")}
+                className={cn("compare-toggle glass", compareIds.includes(test.id) && "active")}
                 onClick={() => toggleCompare(test.id)}
                 aria-pressed={compareIds.includes(test.id)}
               >
@@ -203,11 +203,11 @@ export function TestsExplorer() {
 
       {pages > 1 ? (
         <div className="pagination">
-          <button type="button" disabled={page === 1} onClick={() => setPage((value) => Math.max(1, value - 1))} aria-label="Предыдущая страница">←</button>
+          <button type="button" className="glass" disabled={page === 1} onClick={() => setPage((value) => Math.max(1, value - 1))} aria-label="Предыдущая страница">←</button>
           {Array.from({ length: pages }, (_, index) => index + 1).map((item) => (
-            <button type="button" key={item} className={cn(item === page && "active")} onClick={() => setPage(item)}>{item}</button>
+            <button type="button" key={item} className={cn("glass", item === page && "active")} onClick={() => setPage(item)}>{item}</button>
           ))}
-          <button type="button" disabled={page === pages} onClick={() => setPage((value) => Math.min(pages, value + 1))} aria-label="Следующая страница">→</button>
+          <button type="button" className="glass" disabled={page === pages} onClick={() => setPage((value) => Math.min(pages, value + 1))} aria-label="Следующая страница">→</button>
         </div>
       ) : null}
     </>

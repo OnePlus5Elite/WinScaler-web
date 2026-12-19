@@ -40,7 +40,7 @@ export default function TestsPage() {
       </section>
 
       <section className="section">
-        <div className="panel glass-card">
+        <div className="panel glass-card glass">
           <div className="panel-head">
             <div>
               <h2>Правила данных</h2>

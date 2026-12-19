@@ -46,7 +46,7 @@ export function LocalPresetDetail() {
   if (!mounted) {
     return (
       <div className="container">
-        <div className="empty-state glass-card">Загрузка конфигурации…</div>
+        <div className="empty-state glass-card glass">Загрузка конфигурации…</div>
       </div>
     );
   }
@@ -54,10 +54,10 @@ export function LocalPresetDetail() {
   if (!preset) {
     return (
       <div className="container">
-        <div className="empty-state glass-card">
+        <div className="empty-state glass-card glass">
           <h2>Конфигурация не найдена</h2>
           <p>Локальные конфигурации хранятся в этом браузере.</p>
-          <Link className="btn btn-gold btn-small" href="/presets">
+          <Link className="btn glass btn-gold btn-small" href="/presets">
             Вернуться к библиотеке
           </Link>
         </div>
@@ -120,7 +120,7 @@ export function LocalPresetDetail() {
 
       <section className="section">
         <div className="detail-layout">
-          <div className="panel glass-card">
+          <div className="panel glass-card glass">
             <div className="panel-head">
               <div>
                 <h2>Конфигурация Winlator</h2>
@@ -179,7 +179,7 @@ export function LocalPresetDetail() {
           </div>
 
           <aside className="sidebar">
-            <div className="download-box glass-card">
+            <div className="download-box glass-card glass">
               <h3>Скачать конфигурацию</h3>
               <p>
                 JSON с версиями Winlator и отдельными настройками контейнера,
@@ -191,13 +191,13 @@ export function LocalPresetDetail() {
                 <b>★ {rating.toFixed(1)}</b>
               </div>
             </div>
-            <div className="side-panel glass-card">
+            <div className="side-panel glass-card glass">
               <h3>Исходная игра</h3>
               <p className="muted" style={{ fontSize: 11 }}>
                 Откройте карточку Windows-игры и посмотрите отчёты других
                 устройств.
               </p>
-              <Link className="btn btn-ghost btn-small btn-full" href={`/games/${preset.gameSlug}`}>
+              <Link className="btn glass btn-ghost btn-small btn-full" href={`/games/${preset.gameSlug}`}>
                 Открыть игру
               </Link>
             </div>

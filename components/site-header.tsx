@@ -43,7 +43,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="site-header">
+      <header className="site-header glass">
         <div className="header-inner container">
           <Link className="brand" href="/" aria-label="WinScaler — на главную">
             <span className="brand-mark">
@@ -68,7 +68,7 @@ export function SiteHeader() {
           </nav>
 
           <div className="header-actions">
-            <Link className="profile-button" href="/profile" aria-label="Профиль">
+            <Link className="profile-button glass" href="/profile" aria-label="Профиль">
               {user ? (
                 <span
                   className="avatar avatar-small"
@@ -83,7 +83,7 @@ export function SiteHeader() {
             </Link>
             <button
               type="button"
-              className="menu-toggle"
+              className="menu-toggle glass"
               aria-label={open ? "Закрыть меню" : "Открыть меню"}
               aria-expanded={open}
               onClick={() => setOpen((value) => !value)}

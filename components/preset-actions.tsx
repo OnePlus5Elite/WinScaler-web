@@ -33,12 +33,12 @@ export function PresetActions({ preset }: { preset: Preset }) {
 
   return (
     <div className="hero-actions" style={{ margin: "16px 0 0" }}>
-      <button type="button" className="btn btn-gold btn-small" onClick={download}>
+      <button type="button" className="btn glass btn-gold btn-small" onClick={download}>
         <Download size={14} /> Скачать конфигурацию
       </button>
       <button
         type="button"
-        className={cn("btn btn-ghost btn-small", favorite && "btn-soft")}
+        className={cn("btn glass btn-ghost btn-small", favorite && "btn-soft")}
         onClick={() => {
           const active = toggleFavorite(key);
           pushToast(
@@ -52,7 +52,7 @@ export function PresetActions({ preset }: { preset: Preset }) {
       </button>
       <button
         type="button"
-        className="btn btn-ghost btn-small"
+        className="btn glass btn-ghost btn-small"
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(window.location.href);

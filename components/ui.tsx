@@ -177,7 +177,7 @@ export function StatCard({
 export function GameCard({ game, compact = false }: { game: Game; compact?: boolean }) {
   const meta = STATUS_META[game.status];
   return (
-    <Link className={cn("game-card glass-card", compact && "game-card-compact")} href={`/games/${game.slug}`}>
+    <Link className={cn("game-card glass-card glass", compact && "game-card-compact")} href={`/games/${game.slug}`}>
       <div className="game-card-cover">
         <GameCover src={game.cover} alt={game.title} />
         <div className="game-card-shade" />
@@ -216,7 +216,7 @@ export function TestCard({
 }) {
   const shot = test.screenshots[0] ?? test.cover;
   return (
-    <Link className="test-card glass-card" href={href ?? `/tests/${test.id}`}>
+    <Link className="test-card glass-card glass" href={href ?? `/tests/${test.id}`}>
       <div className="test-card-cover">
         <img src={asset(shot)} alt={`Скриншот ${test.game}`} loading="lazy" />
         <div className="test-card-shade" />
@@ -274,7 +274,7 @@ export function PresetCard({
   local?: boolean;
 }) {
   return (
-    <Link className="preset-card glass-card" href={href ?? `/presets/${preset.id}`}>
+    <Link className="preset-card glass-card glass" href={href ?? `/presets/${preset.id}`}>
       <div className="preset-card-cover">
         <GameCover src={preset.cover} alt={preset.game} />
         <div className="preset-card-shade" />
@@ -311,7 +311,7 @@ export function SkeletonGrid({ count = 6 }: { count?: number }) {
   return (
     <div className="skeleton-grid">
       {Array.from({ length: count }, (_, index) => (
-        <div className="skeleton-card glass-card" key={index}>
+        <div className="skeleton-card glass-card glass" key={index}>
           <div className="skeleton skeleton-cover" />
           <div className="skeleton-lines">
             <span className="skeleton" />
@@ -334,7 +334,7 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="empty-state glass-card">
+    <div className="empty-state glass-card glass">
       <span className="empty-mark">◇</span>
       <h3>{title}</h3>
       <p>{text}</p>

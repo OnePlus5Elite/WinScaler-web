@@ -132,7 +132,7 @@ export function TestDetail({ test }: { test: Test }) {
         <div className="test-detail-cover">
           <img src={asset(test.screenshots[0] ?? test.cover)} alt={test.game} />
         </div>
-        <div className="test-detail-summary glass-card">
+        <div className="test-detail-summary glass-card glass">
           <div className="game-hero-tags">
             <Tag tone={isLocal ? "blue" : "green"}>
               {isLocal ? "Локальный отчёт" : "Реальный отчёт WinScaler"}
@@ -184,7 +184,7 @@ export function TestDetail({ test }: { test: Test }) {
           <div className="hero-actions" style={{ margin: "0" }}>
             <button
               type="button"
-              className={cn("btn btn-ghost btn-small", favorite && "btn-soft")}
+              className={cn("btn glass btn-ghost btn-small", favorite && "btn-soft")}
               onClick={() => {
                 const active = toggleFavorite(favoriteKey);
                 pushToast(
@@ -196,10 +196,10 @@ export function TestDetail({ test }: { test: Test }) {
               <Heart size={14} fill={favorite ? "currentColor" : "none"} />
               {favorite ? "В избранном" : "В избранное"}
             </button>
-            <button type="button" className="btn btn-ghost btn-small" onClick={share}>
+            <button type="button" className="btn glass btn-ghost btn-small" onClick={share}>
               <Share2 size={14} /> Поделиться
             </button>
-            <button type="button" className="btn btn-ghost btn-small" onClick={download}>
+            <button type="button" className="btn glass btn-ghost btn-small" onClick={download}>
               <Download size={14} /> JSON
             </button>
           </div>
@@ -209,7 +209,7 @@ export function TestDetail({ test }: { test: Test }) {
       <section className="section">
         <div className="detail-layout">
           <div>
-            <div className="panel glass-card">
+            <div className="panel glass-card glass">
               <div className="panel-head">
                 <div>
                   <h2>Профиль производительности</h2>
@@ -299,7 +299,7 @@ export function TestDetail({ test }: { test: Test }) {
               </div>
             </div>
 
-            <div className="panel glass-card" style={{ marginTop: 14 }}>
+            <div className="panel glass-card glass" style={{ marginTop: 14 }}>
               <div className="panel-head">
                 <div>
                   <h2>Скриншоты и видео</h2>
@@ -328,7 +328,7 @@ export function TestDetail({ test }: { test: Test }) {
               </p>
             </div>
 
-            <div className="panel glass-card reaction-panel" style={{ marginTop: 14 }}>
+            <div className="panel glass-card glass reaction-panel" style={{ marginTop: 14 }}>
               <div className="reaction-head">
                 <div>
                   <h2>Оцените отчёт</h2>
@@ -343,7 +343,7 @@ export function TestDetail({ test }: { test: Test }) {
               <div className="reaction-buttons">
                 <button
                   type="button"
-                  className={cn("reaction-btn reaction-like", reaction === "like" && "active")}
+                  className={cn("reaction-btn glass reaction-like", reaction === "like" && "active")}
                   onClick={() => react("like")}
                   aria-pressed={reaction === "like"}
                 >
@@ -381,7 +381,7 @@ export function TestDetail({ test }: { test: Test }) {
           </div>
 
           <aside className="sidebar">
-            <div className="side-panel glass-card">
+            <div className="side-panel glass-card glass">
               <div className="panel-head" style={{ marginBottom: 8 }}>
                 <h3 style={{ margin: 0 }}>Условия запуска</h3>
               </div>
@@ -404,7 +404,7 @@ export function TestDetail({ test }: { test: Test }) {
               </div>
             </div>
 
-            <div className="side-panel glass-card">
+            <div className="side-panel glass-card glass">
               <h3>Автор</h3>
               <div className="contributor">
                 <span className="avatar" style={{ background: "#1BA1E422", color: "#1BA1E4" }}>
@@ -426,7 +426,7 @@ export function TestDetail({ test }: { test: Test }) {
                 </Tag>
               </div>
               <Link
-                className="btn btn-ghost btn-small btn-full"
+                className="btn glass btn-ghost btn-small btn-full"
                 href="/tests"
                 style={{ marginTop: 10 }}
               >
@@ -434,7 +434,7 @@ export function TestDetail({ test }: { test: Test }) {
               </Link>
             </div>
 
-            <div className="side-panel glass-card">
+            <div className="side-panel glass-card glass">
               <h3>
                 <MessageSquare size={15} /> Комментарии ({list.length})
               </h3>
@@ -450,7 +450,7 @@ export function TestDetail({ test }: { test: Test }) {
                 />
                 <button
                   type="button"
-                  className="btn btn-gold btn-small"
+                  className="btn glass btn-gold btn-small"
                   onClick={submitComment}
                   aria-label="Отправить комментарий"
                 >

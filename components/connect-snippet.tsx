@@ -87,7 +87,7 @@ export function ConnectSnippet() {
   }
 
   return (
-    <div className="connect-snippet glass-card">
+    <div className="connect-snippet glass-card glass">
       <div className="connect-snippet-head">
         <div>
           <span className="eyebrow">API / Автопубликация</span>
@@ -110,9 +110,9 @@ export function ConnectSnippet() {
           </select>
         </label>
         <div className="connect-tabs" role="tablist" aria-label="Формат">
-          <button type="button" role="tab" aria-selected={tab === "curl"} className={tab === "curl" ? "active" : ""} onClick={() => setTab("curl")}><Terminal size={14}/>cURL</button>
-          <button type="button" role="tab" aria-selected={tab === "json"} className={tab === "json" ? "active" : ""} onClick={() => setTab("json")}><FileJson size={14}/>JSON</button>
-          <button type="button" role="tab" aria-selected={tab === "meta"} className={tab === "meta" ? "active" : ""} onClick={() => setTab("meta")}><Zap size={14}/>Как это работает</button>
+          <button type="button" role="tab" aria-selected={tab === "curl"} className={tab === "curl" ? "active glass" : "glass"} onClick={() => setTab("curl")}><Terminal size={14}/>cURL</button>
+          <button type="button" role="tab" aria-selected={tab === "json"} className={tab === "json" ? "active glass" : "glass"} onClick={() => setTab("json")}><FileJson size={14}/>JSON</button>
+          <button type="button" role="tab" aria-selected={tab === "meta"} className={tab === "meta" ? "active glass" : "glass"} onClick={() => setTab("meta")}><Zap size={14}/>Как это работает</button>
         </div>
       </div>
 
@@ -120,7 +120,7 @@ export function ConnectSnippet() {
         <div className="code-block-bar">
           <div className="code-dots"><i/><i/><i/></div>
           <span className="code-lang">{tab === "curl" ? "bash" : tab === "json" ? "json" : "http"}</span>
-          <button type="button" className="code-copy" onClick={copy}>
+          <button type="button" className="code-copy glass" onClick={copy}>
             {copied ? <Check size={14}/> : <Copy size={14}/>}
             {copied ? "Скопировано" : "Копировать"}
           </button>
