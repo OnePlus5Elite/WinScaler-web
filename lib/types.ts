@@ -156,6 +156,7 @@ export interface SessionUser {
   joined: string;
   reputation: number;
   color: string;
+  provider?: "local" | "google" | "demo";
 }
 
 export interface CommunityComment {

@@ -15,6 +15,9 @@ import type {
   SessionUser,
   TestReaction,
 } from "@/lib/types";
+import { basePath } from "@/lib/asset";
+import { getSupabase } from "@/lib/supabase";
+import { normalizeAccountId } from "@/lib/utils";
 
 type ToastTone = "success" | "error" | "info";
 type TestReactionMap = Record<string, Record<string, TestReaction>>;
@@ -51,6 +54,8 @@ interface AppContextValue {
     password: string,
   ) => Promise<AuthResult>;
   demoLogin: () => void;
+  googleLogin: () => Promise<AuthResult>;
+  linkEmulatorId: (emulatorId: string) => Promise<AuthResult>;
   logout: () => void;
   userPresets: Preset[];
   addPreset: (preset: Preset) => void;
@@ -142,11 +147,51 @@ function normalizeUser(value: unknown): SessionUser | null {
     reputation:
       typeof user.reputation === "number" ? user.reputation : 0,
     color: typeof user.color === "string" ? user.color : COLORS[0],
+    provider:
+      user.provider === "google" || user.provider === "demo"
+        ? user.provider
+        : "local",
   };
 }
 
 function accountEmulatorId(account: StoredAccount): string {
   return account.emulatorId || account.id;
+}
+
+interface GoogleAuthUser {
+  id: string;
+  email?: string;
+  created_at?: string;
+  user_metadata?: Record<string, unknown>;
+}
+
+function googleEmulatorId(authUser: GoogleAuthUser): string {
+  const raw = authUser.user_metadata?.emulator_id;
+  if (typeof raw === "string" && /^[A-Za-z0-9._-]{3,64}$/.test(raw.trim())) {
+    return raw.trim().toLowerCase();
+  }
+  const clean = authUser.id.replace(/[^A-Za-z0-9._-]/g, "").slice(0, 42);
+  return `google-${clean || "account"}`.slice(0, 64);
+}
+
+function googleSession(authUser: GoogleAuthUser): SessionUser {
+  const metadata = authUser.user_metadata ?? {};
+  const name = [metadata.full_name, metadata.name, metadata.display_name]
+    .find(
+      (value): value is string =>
+        typeof value === "string" && value.trim().length >= 3,
+    )
+    ?.trim();
+  return {
+    id: `google-${authUser.id.slice(0, 12)}`,
+    name: name || authUser.email?.split("@")[0] || "Google пользователь",
+    email: authUser.email ?? "",
+    emulatorId: googleEmulatorId(authUser),
+    joined: (authUser.created_at ?? new Date().toISOString()).slice(0, 10),
+    reputation: 0,
+    color: COLORS[1],
+    provider: "google",
+  };
 }
 
 export function Providers({ children }: { children: ReactNode }) {
@@ -161,7 +206,8 @@ export function Providers({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
 
   useEffect(() => {
-    setUser(normalizeUser(readJson<unknown>(KEYS.session, null)));
+    const stored = normalizeUser(readJson<unknown>(KEYS.session, null));
+    setUser(stored);
     setUserPresets(readJson<Preset[]>(KEYS.userPresets, []));
     setPresetRatings(readJson<Record<string, number>>(KEYS.presetRatings, {}));
     setFavorites(readJson<string[]>(KEYS.favorites, []));
@@ -169,6 +215,18 @@ export function Providers({ children }: { children: ReactNode }) {
     setTestReactions(readJson<TestReactionMap>(KEYS.testReactions, {}));
     setComments(readJson<Record<string, CommunityComment[]>>(KEYS.comments, {}));
     setMounted(true);
+
+    const supabase = getSupabase();
+    if (supabase) {
+      void supabase.auth.getSession().then(({ data }) => {
+        const authUser = data.session?.user;
+        if (!authUser) return;
+        if (stored && stored.provider !== "google") return;
+        const session = googleSession(authUser);
+        writeJson(KEYS.session, session);
+        setUser(session);
+      });
+    }
   }, []);
 
   const pushToast = useCallback((text: string, tone: ToastTone = "success") => {
@@ -248,6 +306,7 @@ export function Providers({ children }: { children: ReactNode }) {
         joined: new Date().toISOString().slice(0, 10),
         reputation: 0,
         color: COLORS[accounts.length % COLORS.length],
+        provider: "local",
       };
       const account: StoredAccount = {
         ...session,
@@ -270,14 +329,67 @@ export function Providers({ children }: { children: ReactNode }) {
       emulatorId: "demo-nova",
       joined: "2026-01-18",
       reputation: 4820,
+<<<<<<< HEAD
       color: "#1BA1E4",
+=======
+      color: "#5aa7ff",
+      provider: "demo",
+>>>>>>> 5cd1131 (Добавляет вход через Google и привязку ID WinScaler)
     };
     writeJson(KEYS.session, demo);
     setUser(demo);
     pushToast("Включён демо-профиль Nova");
   }, [pushToast]);
 
+  const googleLogin = useCallback(async (): Promise<AuthResult> => {
+    const supabase = getSupabase();
+    if (!supabase) {
+      return {
+        ok: false,
+        error:
+          "Google-вход недоступен: задайте NEXT_PUBLIC_SUPABASE_URL и NEXT_PUBLIC_SUPABASE_ANON_KEY.",
+      };
+    }
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: `${window.location.origin}${basePath}/profile/`,
+      },
+    });
+    if (error) return { ok: false, error: error.message };
+    return { ok: true };
+  }, []);
+
+  const linkEmulatorId = useCallback(
+    async (value: string): Promise<AuthResult> => {
+      if (!user) return { ok: false, error: "Сначала войдите в профиль." };
+      const clean = normalizeAccountId(value);
+      if (!/^[A-Za-z0-9._-]{3,64}$/.test(clean)) {
+        return {
+          ok: false,
+          error: "ID WinScaler: 3–64 символа, латиница, цифры, точка, дефис или _.",
+        };
+      }
+      if (user.provider === "google") {
+        const supabase = getSupabase();
+        if (supabase) {
+          const { error } = await supabase.auth.updateUser({
+            data: { emulator_id: clean },
+          });
+          if (error) return { ok: false, error: error.message };
+        }
+      }
+      const next = { ...user, emulatorId: clean };
+      writeJson(KEYS.session, next);
+      setUser(next);
+      pushToast("ID WinScaler привязан к профилю");
+      return { ok: true };
+    },
+    [pushToast, user],
+  );
+
   const logout = useCallback(() => {
+    void getSupabase()?.auth.signOut();
     if (typeof window !== "undefined") window.localStorage.removeItem(KEYS.session);
     setUser(null);
     pushToast("Вы вышли из аккаунта", "info");
@@ -426,6 +538,8 @@ export function Providers({ children }: { children: ReactNode }) {
       login,
       register,
       demoLogin,
+      googleLogin,
+      linkEmulatorId,
       logout,
       userPresets,
       addPreset,
@@ -454,6 +568,8 @@ export function Providers({ children }: { children: ReactNode }) {
       login,
       register,
       demoLogin,
+      googleLogin,
+      linkEmulatorId,
       logout,
       userPresets,
       addPreset,
