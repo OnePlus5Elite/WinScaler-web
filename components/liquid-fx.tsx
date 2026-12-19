@@ -89,15 +89,18 @@ export function LiquidFX() {
     let raf = 0;
     let targetScale = 0;
     let currentScale = 0;
+    let lastScale = 0;
 
     const animate = () => {
-      currentScale += (targetScale - currentScale) * 0.18;
-      setDisplacement(currentScale);
-      if (Math.abs(targetScale - currentScale) > 0.05 || targetScale > 0) {
+      const diff = targetScale - currentScale;
+      currentScale = Math.abs(diff) <= 0.05 ? targetScale : currentScale + diff * 0.18;
+      if (Math.abs(currentScale - lastScale) > 0.01) {
+        setDisplacement(currentScale);
+        lastScale = currentScale;
+      }
+      if (currentScale !== targetScale) {
         raf = window.requestAnimationFrame(animate);
       } else {
-        currentScale = 0;
-        setDisplacement(0);
         raf = 0;
       }
     };
