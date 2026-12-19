@@ -330,22 +330,83 @@ h4 {
   border-radius: 12px;
   font-size: 13px;
   font-weight: 700;
-  transition: 180ms ease;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, color 220ms ease, filter 220ms ease;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.header-cta > *,
+.btn > * {
+  position: relative;
+  z-index: 2;
+}
+
+.header-cta::before,
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  background:
+    radial-gradient(60% 80% at 20% 30%, rgba(255, 255, 255, 0.55), transparent 60%),
+    radial-gradient(50% 70% at 75% 65%, rgba(126, 220, 255, 0.55), transparent 62%),
+    radial-gradient(40% 60% at 50% 50%, rgba(27, 161, 228, 0.35), transparent 70%);
+  transform: translateX(-35%) rotate(0deg) scale(1);
+  opacity: 0;
+  filter: blur(10px);
+  transition: opacity 260ms ease;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.header-cta::after,
+.btn::after {
+  content: "";
+  position: absolute;
+  top: -120%;
+  left: -30%;
+  width: 55%;
+  height: 320%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: translateX(-160%) rotate(18deg);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.header-cta:hover::before,
+.btn:hover::before {
+  opacity: 0.9;
+  animation: liquidDrift 2.8s ease-in-out infinite;
+}
+
+.header-cta:hover::after,
+.btn:hover::after {
+  opacity: 1;
+  animation: liquidSheen 1.4s ease;
+}
+
+.header-cta:active,
+.btn:active {
+  transform: translateY(1px) scale(0.985);
 }
 
 .header-cta,
 .btn-gold {
   color: #041018;
-  background: linear-gradient(180deg, #35BDF5 0%, #1BA1E4 100%);
-  box-shadow: 0 8px 20px rgba(27, 161, 228, 0.22);
-  border-color: rgba(125, 211, 255, 0.35);
+  background: linear-gradient(120deg, #1BA1E4 0%, #55D0FF 35%, #1BA1E4 70%, #1290ce 100%);
+  background-size: 220% 220%;
+  box-shadow: 0 8px 22px rgba(27, 161, 228, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  border-color: rgba(125, 211, 255, 0.4);
+  animation: liquidGradient 6s ease infinite;
 }
 
 .header-cta:hover,
 .btn-gold:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.04);
-  box-shadow: 0 10px 24px rgba(27, 161, 228, 0.30);
+  transform: translateY(-2px);
+  filter: saturate(1.08) brightness(1.03);
+  box-shadow: 0 12px 30px rgba(27, 161, 228, 0.36), 0 0 0 1px rgba(125, 211, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .btn-ghost {
@@ -354,21 +415,49 @@ h4 {
   border-color: var(--line);
 }
 
+.btn-ghost::before {
+  background:
+    radial-gradient(60% 80% at 25% 35%, rgba(27, 161, 228, 0.35), transparent 60%),
+    radial-gradient(50% 70% at 75% 65%, rgba(87, 215, 255, 0.25), transparent 62%);
+}
+
 .btn-ghost:hover {
-  border-color: var(--line-strong);
-  background: rgba(27, 161, 228, 0.07);
+  border-color: rgba(27, 161, 228, 0.35);
+  background: rgba(27, 161, 228, 0.08);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18), inset 0 0 0 1px rgba(27, 161, 228, 0.12);
+  transform: translateY(-1px);
 }
 
 .btn-soft {
-  color: var(--gold-2);
-  background: rgba(27, 161, 228, 0.09);
-  border-color: rgba(27, 161, 228, 0.18);
+  color: #cfefff;
+  background: linear-gradient(120deg, rgba(27, 161, 228, 0.16), rgba(27, 161, 228, 0.08), rgba(85, 208, 255, 0.14));
+  background-size: 200% 200%;
+  border-color: rgba(27, 161, 228, 0.22);
+  animation: liquidGradient 7s ease infinite;
+}
+
+.btn-soft:hover {
+  border-color: rgba(27, 161, 228, 0.38);
+  box-shadow: 0 8px 20px rgba(27, 161, 228, 0.12);
+  transform: translateY(-1px);
 }
 
 .btn-danger {
   color: #ffb3b3;
   background: rgba(255, 107, 107, 0.08);
   border-color: rgba(255, 107, 107, 0.22);
+}
+
+.btn-danger::before {
+  background:
+    radial-gradient(60% 80% at 25% 35%, rgba(255, 120, 120, 0.35), transparent 60%),
+    radial-gradient(50% 70% at 75% 65%, rgba(255, 80, 80, 0.2), transparent 62%);
+}
+
+.btn-danger:hover {
+  border-color: rgba(255, 107, 107, 0.4);
+  background: rgba(255, 107, 107, 0.12);
+  transform: translateY(-1px);
 }
 
 .btn-small {
@@ -380,6 +469,42 @@ h4 {
 
 .btn-full {
   width: 100%;
+}
+
+@keyframes liquidDrift {
+  0% {
+    transform: translateX(-30%) translateY(0%) rotate(0deg) scale(1);
+  }
+  35% {
+    transform: translateX(8%) translateY(-6%) rotate(8deg) scale(1.05);
+  }
+  70% {
+    transform: translateX(-10%) translateY(6%) rotate(-6deg) scale(0.98);
+  }
+  100% {
+    transform: translateX(-30%) translateY(0%) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes liquidSheen {
+  0% {
+    transform: translateX(-160%) rotate(18deg);
+  }
+  100% {
+    transform: translateX(260%) rotate(18deg);
+  }
+}
+
+@keyframes liquidGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 .profile-button {
@@ -1920,13 +2045,47 @@ h4 {
   color: var(--muted);
   font-size: 12px;
   font-weight: 700;
-  transition: 180ms ease;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, color 220ms ease, background 220ms ease;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.reaction-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.reaction-btn::before {
+  content: "";
+  position: absolute;
+  inset: -45% -20%;
+  background:
+    radial-gradient(60% 80% at 25% 35%, rgba(27, 161, 228, 0.32), transparent 60%),
+    radial-gradient(50% 70% at 75% 65%, rgba(126, 220, 255, 0.22), transparent 62%);
+  transform: translateX(-35%);
+  opacity: 0;
+  filter: blur(8px);
+  transition: opacity 220ms ease;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.reaction-btn:hover::before {
+  opacity: 1;
+  animation: liquidDrift 2.6s ease-in-out infinite;
 }
 
 .reaction-btn:hover {
-  border-color: var(--line-strong);
+  border-color: rgba(27, 161, 228, 0.35);
   color: var(--text);
   background: rgba(27, 161, 228, 0.07);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+}
+
+.reaction-btn:active {
+  transform: translateY(1px) scale(0.985);
 }
 
 .reaction-btn b {
@@ -3855,4 +4014,229 @@ textarea {
   .compare-bar-row .compare-bar-track.right { grid-area: b; }
   .fps-filter { width:100%; justify-content:space-between; }
   .fps-filter input[type=range] { flex:1; width:auto; }
+}
+
+/* Liquid feel for secondary interactive controls */
+.chip,
+.connect-tabs button,
+.compare-toggle,
+.code-copy,
+.pagination button,
+.profile-button,
+.menu-toggle,
+.mobile-drawer nav a {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, color 220ms ease, background 220ms ease;
+}
+
+.chip::before,
+.connect-tabs button::before,
+.compare-toggle::before,
+.code-copy::before,
+.pagination button::before,
+.profile-button::before,
+.menu-toggle::before {
+  content: "";
+  position: absolute;
+  inset: -45% -20%;
+  background:
+    radial-gradient(60% 80% at 25% 35%, rgba(27, 161, 228, 0.34), transparent 60%),
+    radial-gradient(50% 70% at 75% 65%, rgba(126, 220, 255, 0.24), transparent 62%);
+  transform: translateX(-35%);
+  opacity: 0;
+  filter: blur(8px);
+  transition: opacity 220ms ease;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.chip > *,
+.connect-tabs button > *,
+.compare-toggle > *,
+.code-copy > *,
+.pagination button > *,
+.profile-button > * {
+  position: relative;
+  z-index: 1;
+}
+
+.chip:hover::before,
+.connect-tabs button:hover::before,
+.compare-toggle:hover::before,
+.code-copy:hover::before,
+.pagination button:hover:not(:disabled):not(.active)::before,
+.profile-button:hover::before,
+.menu-toggle:hover::before {
+  opacity: 1;
+  animation: liquidDrift 2.6s ease-in-out infinite;
+}
+
+.chip:hover,
+.connect-tabs button:hover,
+.compare-toggle:hover,
+.code-copy:hover,
+.pagination button:hover:not(:disabled),
+.profile-button:hover,
+.menu-toggle:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+}
+
+.chip:active,
+.connect-tabs button:active,
+.compare-toggle:active,
+.code-copy:active,
+.pagination button:active:not(:disabled),
+.profile-button:active,
+.menu-toggle:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.chip.active,
+.connect-tabs button.active,
+.compare-toggle.active,
+.pagination button.active {
+  background: linear-gradient(120deg, rgba(27, 161, 228, 0.28), rgba(27, 161, 228, 0.12), rgba(85, 208, 255, 0.2));
+  background-size: 200% 200%;
+  animation: liquidGradient 6s ease infinite;
+  box-shadow: 0 0 0 1px rgba(27, 161, 228, 0.18), 0 8px 18px rgba(27, 161, 228, 0.1);
+}
+
+.chip.active::before,
+.connect-tabs button.active::before,
+.compare-toggle.active::before,
+.pagination button.active::before {
+  opacity: 0.55;
+  animation: liquidDrift 3s ease-in-out infinite;
+}
+
+.profile-button {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, color 220ms ease, background 220ms ease;
+}
+
+.profile-button:hover {
+  border-color: rgba(27, 161, 228, 0.35);
+  background: rgba(27, 161, 228, 0.08);
+}
+
+.menu-toggle {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, color 220ms ease, background 220ms ease;
+  color: var(--muted);
+}
+
+.menu-toggle:hover {
+  color: var(--text);
+  border-color: rgba(27, 161, 228, 0.35);
+  background: rgba(27, 161, 228, 0.08);
+}
+
+.mobile-drawer nav a {
+  display: block;
+}
+
+.mobile-drawer nav a:hover,
+.mobile-drawer nav a.active {
+  transform: translateX(2px);
+}
+
+.connect-endpoint {
+  position: relative;
+  overflow: hidden;
+}
+
+.connect-endpoint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(51, 217, 164, 0.12) 45%, transparent 70%);
+  transform: translateX(-120%);
+  animation: liquidSheen 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.text-link {
+  position: relative;
+}
+
+.text-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #55D0FF, #1BA1E4, transparent);
+  background-size: 200% 100%;
+  transform: scaleX(0.2);
+  opacity: 0;
+  transform-origin: left;
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+
+.text-link:hover::after {
+  opacity: 1;
+  transform: scaleX(1);
+  animation: liquidGradient 1.8s linear infinite;
+}
+
+.btn:focus-visible,
+.chip:focus-visible,
+.connect-tabs button:focus-visible,
+.compare-toggle:focus-visible,
+.code-copy:focus-visible,
+.pagination button:focus-visible,
+.profile-button:focus-visible,
+.menu-toggle:focus-visible,
+.text-link:focus-visible {
+  outline: 2px solid rgba(85, 208, 255, 0.7);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-cta,
+  .btn,
+  .btn-gold,
+  .btn-soft,
+  .chip,
+  .connect-tabs button,
+  .compare-toggle,
+  .code-copy,
+  .pagination button,
+  .profile-button,
+  .menu-toggle,
+  .connect-endpoint::after,
+  .text-link::after,
+  .reaction-btn,
+  .reaction-btn::before {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .header-cta::before,
+  .btn::before,
+  .header-cta::after,
+  .btn::after,
+  .chip::before,
+  .connect-tabs button::before,
+  .compare-toggle::before,
+  .code-copy::before,
+  .pagination button::before,
+  .profile-button::before,
+  .menu-toggle::before {
+    animation: none !important;
+  }
+  .header-cta:hover,
+  .btn:hover,
+  .chip:hover,
+  .connect-tabs button:hover,
+  .compare-toggle:hover,
+  .code-copy:hover,
+  .pagination button:hover,
+  .profile-button:hover,
+  .menu-toggle:hover,
+  .reaction-btn:hover {
+    transform: none;
+  }
 }
